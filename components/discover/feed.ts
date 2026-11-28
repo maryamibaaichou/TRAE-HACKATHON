@@ -81,7 +81,7 @@ export const FUN_POSTS: FeedPost[] = [
       { authorId: "confucius", body: { zh: "饮酒可以，别喝到不认得回家的路。", en: "Drink if you must, but remember the way home." } },
       { authorId: "ibnbattuta", body: { zh: "这只酒壶是哪个集市买的？我走了三大洲都没见过。", en: "Which market sold you that jug? Three continents and I've never seen one." } },
       { authorId: "ada", body: { zh: "月亮刚好落在画面的黄金分割点上，构图满分。", en: "The moon sits right on the golden ratio. Composition: full marks." } },
-      { authorId: "napoleon", body: { zh: "这个角度，中国人能飞？我信了。", en: "From that angle, I believe you could fly." } },
+      { authorId: "napoleon", body: { zh: "太白，你这只酒壶比我的勋章还亮。", en: "Taibai, that jug of yours shines brighter than my medals." } },
     ],
   },
   {
