@@ -60,7 +60,7 @@ export function OptionalReview({
 
   return (
     <details className="group mt-4">
-      <summary className="cursor-pointer list-none text-[12px] text-muted transition-colors hover:text-jade">
+      <summary className="cursor-pointer list-none text-[12px] text-[#888888] transition-colors hover:text-[#07C160]">
         {STUDIO_COPY.writeOwn[lang]}
       </summary>
       <div className="mt-3">
@@ -69,7 +69,7 @@ export function OptionalReview({
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           rows={4}
-          className={`${inputClass} resize-y font-display text-sm`}
+          className={`${inputClass} resize-y text-sm`}
           placeholder={t("draftPlaceholder", lang)}
         />
         <div className="mt-2 flex items-center gap-3">
@@ -81,12 +81,12 @@ export function OptionalReview({
           >
             {loading ? t("thinking", lang) : t("submitDraft", lang)}
           </button>
-          <span className="text-[11px] text-muted">
+          <span className="text-[11px] text-[#888888]">
             {draft.trim().length} {STUDIO_COPY.characters[lang]}
           </span>
         </div>
         {error ? (
-          <p role="alert" className="mt-2 text-sm text-silk">
+          <p role="alert" className="mt-2 text-sm text-[#FA5151]">
             {error}
           </p>
         ) : null}

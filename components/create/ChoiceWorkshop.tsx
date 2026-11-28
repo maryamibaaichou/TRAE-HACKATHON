@@ -5,7 +5,7 @@ import type { Lang, Persona } from "@/lib/types";
 import { pick } from "@/lib/i18n";
 import { getWorkshop, type WorkshopOption, type WorkshopStep } from "@/lib/workshops";
 import { OptionalReview } from "./OptionalReview";
-import { STUDIO_COPY, cardClass, eyebrowClass, factCardClass, ghostButton, primaryButton } from "./ui";
+import { STUDIO_COPY, cardClass, eyebrowClass, factCardClass, ghostButton, nameClass, primaryButton } from "./ui";
 
 interface Answer {
   step: WorkshopStep;
@@ -70,16 +70,16 @@ export function ChoiceWorkshop({ persona, lang }: { persona: Persona; lang: Lang
           <img
             src={persona.portrait}
             alt={pick(persona.name, lang)}
-            className="size-11 shrink-0 rounded-[2px] border border-gold/30 object-cover"
+            className="size-11 shrink-0 rounded-[2px] border border-[#E5E5E5] object-cover"
           />
           <div>
             <p className={eyebrowClass}>{workshop.title[lang]}</p>
-            <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+            <p className="mt-1 text-sm leading-relaxed text-[#3d3d3d]">
               {workshop.objective[lang]}
             </p>
           </div>
         </div>
-        <p className="mt-3 border-l border-gold/50 pl-3 text-[13px] italic text-muted">
+        <p className="mt-3 border-l border-[#576B95] pl-3 text-[13px] italic text-[#888888]">
           {workshop.framing[lang]}
         </p>
 
@@ -88,7 +88,7 @@ export function ChoiceWorkshop({ persona, lang }: { persona: Persona; lang: Lang
             <span
               key={item.id}
               className={`h-1 flex-1 rounded-full ${
-                finished || index < stepIndex ? "bg-jade" : index === stepIndex ? "bg-gold" : "bg-gold/20"
+                finished || index < stepIndex ? "bg-[#07C160]" : index === stepIndex ? "bg-[#07C160]" : "bg-[#E5E5E5]"
               }`}
             />
           ))}
@@ -96,7 +96,7 @@ export function ChoiceWorkshop({ persona, lang }: { persona: Persona; lang: Lang
 
         {!finished && step ? (
           <div className="mt-5">
-            <p className="font-display text-[17px] leading-relaxed text-ink">
+            <p className="text-[17px] leading-relaxed text-[#191919]">
               {step.prompt[lang]}
             </p>
             <div className="mt-4 space-y-2">
@@ -110,8 +110,8 @@ export function ChoiceWorkshop({ persona, lang }: { persona: Persona; lang: Lang
                     aria-pressed={active}
                     className={`w-full rounded-sm border px-4 py-3 text-left text-[14px] leading-relaxed transition-colors duration-200 ${
                       active
-                        ? "border-jade bg-jade/10 text-ink"
-                        : "border-gold/30 bg-ivory/60 text-ink-soft hover:border-jade hover:text-jade"
+                        ? "border-[#07C160] bg-[#07C160]/10 text-[#191919]"
+                        : "border-[#E5E5E5] bg-white text-[#3d3d3d] hover:border-[#07C160] hover:text-[#07C160]"
                     }`}
                   >
                     {option.label[lang]}
@@ -135,13 +135,13 @@ export function ChoiceWorkshop({ persona, lang }: { persona: Persona; lang: Lang
         {!finished ? (
           picked ? (
             <div>
-              <p className={eyebrowClass}>{pick(persona.name, lang)}</p>
-              <p className="mt-2 font-display text-[16px] leading-relaxed text-ink">
+              <p className={`text-[14px] font-semibold ${nameClass}`}>{pick(persona.name, lang)}</p>
+              <p className="mt-2 text-[16px] leading-relaxed text-[#191919]">
                 {picked.reaction[lang]}
               </p>
               <div className={`${factCardClass} mt-4 p-4`}>
                 <p className={eyebrowClass}>{STUDIO_COPY.historyNote[lang]}</p>
-                <p className="mt-2 text-[13px] leading-relaxed text-ink-soft">
+                <p className="mt-2 text-[13px] leading-relaxed text-[#3d3d3d]">
                   {picked.note[lang]}
                 </p>
               </div>
@@ -150,18 +150,18 @@ export function ChoiceWorkshop({ persona, lang }: { persona: Persona; lang: Lang
               </button>
             </div>
           ) : (
-            <div className="flex h-full items-center justify-center py-10 text-center text-sm text-muted">
+            <div className="flex h-full items-center justify-center py-10 text-center text-sm text-[#888888]">
               {workshop.objective[lang]}
             </div>
           )
         ) : (
           <div>
             <p className={eyebrowClass}>{STUDIO_COPY.artefact[lang]}</p>
-            <h3 className="mt-2 font-display text-xl text-ink">
+            <h3 className="mt-2 text-xl text-[#191919]">
               {workshop.finale.title[lang]}
             </h3>
             {poem ? (
-              <p className="mt-4 whitespace-pre-line font-display text-[17px] leading-8 text-ink">
+              <p className="mt-4 whitespace-pre-line text-[17px] leading-8 text-[#191919]">
                 {poem}
               </p>
             ) : (
@@ -169,20 +169,20 @@ export function ChoiceWorkshop({ persona, lang }: { persona: Persona; lang: Lang
                 <p className={eyebrowClass}>{STUDIO_COPY.yourChoices[lang]}</p>
                 <ul className="mt-2 space-y-1.5">
                   {answers.map((answer) => (
-                    <li key={answer.step.id} className="flex items-start gap-2 text-sm text-ink-soft">
-                      <span className="mt-2 size-1 shrink-0 rounded-full bg-gold" aria-hidden />
+                    <li key={answer.step.id} className="flex items-start gap-2 text-sm text-[#3d3d3d]">
+                      <span className="mt-2 size-1 shrink-0 rounded-full bg-[#07C160]" aria-hidden />
                       {answer.option.label[lang]}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 font-display text-[15px] leading-relaxed text-ink">
+                <p className="mt-3 text-[15px] leading-relaxed text-[#191919]">
                   {answers[answers.length - 1]?.option.reaction[lang]}
                 </p>
               </div>
             )}
             <div className={`${factCardClass} mt-5 p-4`}>
               <p className={eyebrowClass}>{STUDIO_COPY.historyNote[lang]}</p>
-              <p className="mt-2 text-[13px] leading-relaxed text-ink-soft">
+              <p className="mt-2 text-[13px] leading-relaxed text-[#3d3d3d]">
                 {workshop.finale.takeaway[lang]}
               </p>
             </div>
