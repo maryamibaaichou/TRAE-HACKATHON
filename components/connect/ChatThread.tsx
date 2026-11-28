@@ -71,7 +71,7 @@ export function ChatThread({ target }: { target: ChatTarget }) {
   return (
     <section className="flex h-full min-h-0 flex-col bg-[var(--wx-bg)]" aria-label={title}>
       {/* title bar */}
-      <header className="relative flex h-14 shrink-0 items-center justify-center border-b border-[var(--wx-line)] bg-[var(--wx-bg)] px-24">
+      <header className="relative flex h-14 shrink-0 items-center justify-center border-b border-[var(--wx-line)] bg-[var(--wx-bg)] pl-32 pr-12 min-[600px]:px-24">
         <div className="min-w-0 text-center">
           <h2 className="truncate text-[17px] font-semibold leading-tight">{title}</h2>
           <p className="truncate text-[11.5px] text-[var(--wx-sub)]">

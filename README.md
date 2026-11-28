@@ -23,26 +23,27 @@ npm run typecheck
 npm run lint
 npm test
 npm run build
-npm run start -- --port 3010 --hostname 127.0.0.1
+npm run start -- --port 3011 --hostname 127.0.0.1
 ```
 
 `npm test` runs both the Vitest AI/memory/persona suite and the Node weaving suite. A configured provider status alone does not prove live inference: inspect an actual POST response for `source: "live"` and its engine metadata.
 
-The release demo runs at http://127.0.0.1:3010. Port 3010 keeps the isolated release separate from teammates' development servers.
+The release demo runs at http://127.0.0.1:3011. Port 3011 keeps the isolated release separate from teammates' development servers.
 
 ## Release verification — 28 November 2026
 
-- Integrated D1 `d60a03c`, D2 `a3be78b` (PR #1), and D3 `a05d83c` (PR #2), with final integration fixes.
+- Integrated D1 `d60a03c`, D2 `61f9b80` (PR #1), and D3 `a05d83c` (PR #2), with final integration fixes.
 - Typecheck, lint and the standard Turbopack production build passed.
-- 76 Vitest tests and 7 weaving tests passed: 83 total.
+- 78 Vitest tests and 7 weaving tests passed: 85 total.
 - Real Chromium journey used genuine Qwen `qwen-plus` inference for Chinese DM, English memory recall, multi-character group discussion and creative critique. No model requests were mocked in this journey.
-- Observed end-to-end times: DM 4.607 s; memory recall 4.305 s; group 4.475 s; critique 6.077 s. These are individual observations, not a latency guarantee.
+- Observed end-to-end times: DM 5.593 s; memory recall 4.029 s; group 4.610 s; critique 6.128 s. These are individual observations, not a latency guarantee.
 - Historical context card shown from curated data; memory survived reload; UI language changed; drafts survived screen navigation; motif changes updated the cloth; Ada/A-Jin shared loom state; SVG and 1600px PNG downloaded and opened successfully.
 - Discover, Connect and Create had no horizontal page overflow at 1440×900, 1280×800 and 390×844. Zero browser page errors during the full journey.
+- Final group-chat polish verified with genuine Ada/A-Jin replies, separate speaker bubbles, deduplicated @mentions and mobile rendering. Hyphenated A-Jin attribution is covered by regression tests.
 - A real in-flight response was discarded after conversation reset, leaving the fresh thread usable.
 - Local environment permissions are 0600. The configured secret was checked against tracked files and browser bundles without displaying it.
 
-Evidence: [live measurements](docs/verification.json), [Discover](docs/screenshots/final/discover-desktop.png), [group chat](docs/screenshots/final/group-live-desktop.png), [critique](docs/screenshots/final/studio-live-desktop.png), [loom](docs/screenshots/final/weaving-desktop.png), [mobile](docs/screenshots/final/create-390.png), [mobile loom](docs/screenshots/final/weaving-mobile-detail.png).
+Evidence: [live measurements](docs/verification.json), [Discover](docs/screenshots/final/discover-desktop.png), [group chat](docs/screenshots/final/group-live-desktop.png), [mobile group chat](docs/screenshots/final/group-live-mobile.png), [critique](docs/screenshots/final/studio-live-desktop.png), [loom](docs/screenshots/final/weaving-desktop.png), [mobile](docs/screenshots/final/create-390.png), [mobile loom](docs/screenshots/final/weaving-mobile-detail.png).
 
 ## Three-minute demonstration
 
@@ -56,7 +57,7 @@ Evidence: [live measurements](docs/verification.json), [Discover](docs/screensho
 ## Submission checklist
 
 - [x] Three modules integrated; CreateScreen mounted.
-- [x] Production build, typecheck, lint, 83 tests and live browser journey verified.
+- [x] Production build, typecheck, lint, 85 tests and live browser journey verified.
 - [x] Live/scripted provenance visible; fictional dialogue and A-Jin labelled.
 - [x] Both exports and mobile layouts verified; evidence captured.
 - [ ] Submit the repository URL and the required competition materials through the organiser's portal.

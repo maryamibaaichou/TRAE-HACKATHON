@@ -6,22 +6,34 @@
     {
       "test": "dufu-zh",
       "source": "live",
-      "latencyMs": 4607
+      "latencyMs": 5593
     },
     {
       "test": "memory-recall-en",
       "source": "live",
-      "latencyMs": 4305
+      "latencyMs": 4029
     },
     {
       "test": "group-en",
       "source": "live",
-      "latencyMs": 4475
+      "latencyMs": 4610
     },
     {
       "test": "studio-en",
       "source": "live",
-      "latencyMs": 6077
+      "latencyMs": 6128
     }
-  ]
+  ],
+  "automatedTests": {
+    "vitest": 78,
+    "weaving": 7,
+    "total": 85
+  },
+  "finalGroupPresentation": {
+    "source": "live",
+    "engine": "openai:qwen-plus",
+    "separateSpeakerBubbles": true,
+    "mentionDeduplication": true,
+    "mobileOverflow": false
+  }
 }
