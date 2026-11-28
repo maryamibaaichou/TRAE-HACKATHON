@@ -75,6 +75,8 @@ describe("enrichment in the release engine", () => {
   it("carries disputed evidence and voice guidance into the existing prompts", () => {
     expect(buildChatSystem(PERSONA_MAP.confucius, "en")).toContain("Tradition / debated interpretation");
     expect(buildGroupSystem("en")).toContain("Tradition / debated interpretation");
+    expect(buildGroupSystem("en")).not.toContain("no speaker-name prefix");
+    expect(buildChatSystem(PERSONA_MAP.dufu, "en")).toContain("no speaker-name prefix");
     expect(buildChatSystem(PERSONA_MAP.dufu, "en")).not.toContain("You quote one line of your own poetry");
     expect(SOURCED_FACTS["weave-satin"].basis).toBe("traditional");
     expect(SOURCED_FACTS["ada-cards-1836"].source.url).not.toContain("sci-hub");

@@ -135,6 +135,11 @@ Reply as the persona to the USER's last message. Answer only in ${languageName(l
 }
 
 export function buildGroupSystem(lang: Lang): string {
+  // The shared direct-message contract must not forbid the speaker prefixes
+  // that group rendering and response validation require.
+  const contract = CHAT_CONTRACT
+    .replace("2–4 sentences", "2–3 short speaker-labelled lines")
+    .replace("no lists, no speaker-name prefix", "one speaker per line, prefixed with the participant's exact UI-language name and an em dash");
   const roster = PERSONAS.map(
     (p) =>
       `- ${p.name[lang]} (${p.era.en}): ${p.systemVoice} Signature facts: ${p.facts
@@ -163,7 +168,7 @@ Rules:
 
 UI LANGUAGE: ${languageName(lang)} — write only in this language.
 
-${CHAT_CONTRACT}`;
+${contract}`;
 }
 
 export function buildGroupUser(

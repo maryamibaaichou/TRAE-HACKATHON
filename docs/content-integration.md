@@ -47,9 +47,11 @@ Real in-app-browser checks, without mocked model requests:
 - New posts, ten discoveries, source links and evidence labels display in Chinese and English.
 - Confucius, Napoleon, Du Fu and Ibn Battuta workshops complete. Du Fu yields four lines labelled as pastiche. A completed Confucius workshop and optional draft survive a switch to another persona.
 - Ada's target and A-Jin's commission both reach their success states. Ada/A-Jin share the existing cloth controls.
-- A new Confucius opener returned a live English reply and a curated source card. A group request reached the provider deadline and rendered the explicitly labelled scripted fallback with separate speaker bubbles. Live availability is not guaranteed; no fallback was counted as a live success.
+- A new Confucius opener returned a live English reply and a curated source card. A group request failed live speaker-format validation and rendered the explicitly labelled scripted fallback with separate speaker bubbles. Live availability is not guaranteed; no fallback was counted as a live success.
 - Discover and Connect show no horizontal page overflow at 390 × 844 and 1440 × 900. The updated weaving screen also has no page overflow at 390 × 844. No browser console errors were observed.
 
-The final focused fallback regression covers Ada/A-Jin speaker attribution, the distinction between external cards and instructions in memory, and the existing fictional-persona guard. All six scenario paths are exercised in both languages by integration tests.
+A final browser retest confirmed that the focused Ada/A-Jin fallback answers the exact loom/computer question with three correctly attributed bubbles and the relevant curated reference. Optional writing also completed with a labelled demo critique, three criteria and an enabled submit button afterwards. Neither scripted result was counted as live inference.
+
+The final focused fallback regression covers Ada/A-Jin speaker attribution, the distinction between external cards and instructions in memory, and the existing fictional-persona guard. The group prompt also removes the shared direct-message prohibition on speaker prefixes, which contradicted the group contract. All six scenario paths are exercised in both languages by integration tests.
 
 The P0 provider/store/client changes were preserved in the working release and are owned by the parallel reliability task. The historical evidence review does not claim universal source verification, and this pass does not supersede that task's fault-injection evidence.
