@@ -2,6 +2,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { Lang } from "@/lib/types";
 import { tx } from "@/components/shell/copy";
@@ -33,7 +34,8 @@ export function PhotoGrid({ images, lang }: { images: string[]; lang: Lang }) {
         ))}
       </div>
 
-      {open !== null ? (
+      {/* Portal to <body>: the screen transition uses transform, which would trap a fixed overlay. */}
+      {open !== null && typeof document !== "undefined" ? createPortal(
         <div
           className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90"
           role="dialog"
@@ -83,7 +85,8 @@ export function PhotoGrid({ images, lang }: { images: string[]; lang: Lang }) {
               </button>
             </>
           ) : null}
-        </div>
+        </div>,
+        document.body,
       ) : null}
     </>
   );
