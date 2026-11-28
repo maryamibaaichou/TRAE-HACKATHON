@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Lang, Persona, StudioFeedback } from "@/lib/types";
-import { t } from "@/lib/i18n";
+import { pick, t } from "@/lib/i18n";
 import { withDeadline } from "@/lib/ai/deadline";
 import { FeedbackPanel } from "./FeedbackPanel";
 import { STUDIO_COPY, inputClass, primaryButton } from "./ui";
@@ -64,6 +64,15 @@ export function OptionalReview({
         {STUDIO_COPY.writeOwn[lang]}
       </summary>
       <div className="mt-3">
+        {persona.challenge ? (
+          <div className="mb-3 space-y-2 text-[13px] leading-relaxed text-[#3d3d3d]">
+            <p className="font-medium">{pick(persona.challenge.title, lang)}</p>
+            <p>{pick(persona.challenge.prompt, lang)}</p>
+            <ul className="list-inside list-disc">
+              {persona.challenge.constraints.map((constraint, index) => <li key={index}>{pick(constraint, lang)}</li>)}
+            </ul>
+          </div>
+        ) : null}
         <textarea
           aria-label={t("yourDraft", lang)}
           value={draft}

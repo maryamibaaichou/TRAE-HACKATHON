@@ -17,7 +17,7 @@ export const STUDIO_COPY = {
   restart: { zh: "再走一次", en: "Try again" },
   artefact: { zh: "你们的成果", en: "What you made together" },
   yourChoices: { zh: "你的选择", en: "Your choices" },
-  writeOwn: { zh: "想自己写一句？请 TA 点评", en: "Prefer your own words? Ask for a reading" },
+  writeOwn: { zh: "另试文字委托，获得可选点评", en: "Try a separate writing commission" },
   historyNote: { zh: "史实注脚", en: "Historical note" },
   noResult: { zh: "还没有点评。写完草稿，请 TA 读一读。", en: "No critique yet. Write a draft and ask for a reading." },
 } satisfies Record<string, L>;
