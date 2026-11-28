@@ -9,20 +9,22 @@ export function TopBar() {
   const { lang, setLang } = useApp();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gold/25 bg-ivory/85 backdrop-blur-md supports-[backdrop-filter]:bg-ivory/70">
-      <div className="mx-auto flex h-16 w-full max-w-[1320px] items-center gap-4 px-4 min-[900px]:px-6">
+    <header className="sticky top-0 z-40 border-b border-[var(--wx-line)] bg-white/95 backdrop-blur-md">
+      <div className="mx-auto flex h-14 w-full max-w-[1280px] items-center gap-3 px-4 min-[900px]:px-6">
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="group flex min-w-0 items-baseline gap-3 text-left"
+          className="flex min-w-0 items-center gap-2.5 text-left"
           aria-label={t("appName", lang)}
         >
-          <span className="seal-stamp size-8 shrink-0 self-center rounded-[3px] text-[15px]">时</span>
-          <span className="flex min-w-0 flex-col leading-none">
-            <span className="text-[9.5px] uppercase tracking-[0.46em] text-gold">TIMEBRIDGE</span>
-            <span className="mt-1 font-display text-[22px] tracking-[0.12em] text-ink">时空知己</span>
+          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--wx-green)] text-[15px] font-semibold text-white">
+            时
           </span>
-          <span className="hidden truncate border-l border-gold/30 pl-3 font-display text-sm italic text-ink-soft min-[1100px]:inline">
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="text-[17px] font-semibold">时空知己</span>
+            <span className="text-[10px] tracking-[0.28em] text-[var(--wx-sub)]">TIMEBRIDGE</span>
+          </span>
+          <span className="ml-2 hidden truncate border-l border-[var(--wx-line)] pl-3 text-[13px] text-[var(--wx-sub)] min-[1100px]:inline">
             {t("tagline", lang)}
           </span>
         </button>
@@ -34,7 +36,7 @@ export function TopBar() {
           <LangToggle lang={lang} setLang={setLang} />
         </div>
       </div>
-      <div className="border-t border-gold/15 px-4 py-1.5 min-[700px]:hidden">
+      <div className="border-t border-[var(--wx-line)] bg-[var(--wx-soft)] px-4 py-1.5 min-[700px]:hidden">
         <Disclaimer compact />
       </div>
     </header>
@@ -50,7 +52,7 @@ function LangToggle({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void 
     <div
       role="radiogroup"
       aria-label={t("language", lang)}
-      className="flex items-center rounded-full border border-gold/40 bg-paper p-0.5 text-xs"
+      className="flex items-center rounded-full bg-[var(--wx-bg)] p-0.5 text-[13px]"
     >
       {options.map((o) => {
         const active = o.id === lang;
@@ -61,8 +63,8 @@ function LangToggle({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void 
             role="radio"
             aria-checked={active}
             onClick={() => setLang(o.id)}
-            className={`min-w-9 rounded-full px-2.5 py-1 tracking-[0.12em] transition-colors duration-200 ${
-              active ? "bg-jade text-[#f7f2e6]" : "text-ink-soft hover:text-jade"
+            className={`min-w-10 rounded-full px-3 py-1 font-medium transition-colors duration-150 ${
+              active ? "bg-white text-[var(--wx-green)] shadow-sm" : "text-[var(--wx-sub)] hover:text-[var(--wx-text)]"
             }`}
           >
             {o.label}

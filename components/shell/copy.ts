@@ -21,6 +21,9 @@ const LOCAL: Record<string, L> = {
   readMore: { zh: "了解更多", en: "Read more" },
   primaryNav: { zh: "主导航", en: "Primary navigation" },
   basis: { zh: "依据", en: "Basis" },
+  aboutHeading: { zh: "简介", en: "About" },
+  typing: { zh: "对方正在输入…", en: "Typing…" },
+  pinned: { zh: "置顶", en: "Pinned" },
 };
 
 /** Starter lines for the group room (the personas carry their own DM starters). */

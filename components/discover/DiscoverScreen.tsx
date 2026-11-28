@@ -21,55 +21,71 @@ function interleave(): PersonaPost[] {
 
 const FEED = interleave();
 
+/** Moments page: cover header with the user's avatar, the six personas, then the feed. */
 export function DiscoverScreen() {
-  const { lang, openConversation } = useApp();
+  const { lang, openConversation, memory } = useApp();
+  // Show the remembered name on the cover, like a real Moments page.
+  const myName = memory.find((m) => m.label.en === "Name")?.value || t("you", lang);
   const [profile, setProfile] = useState<PersonaId | null>(null);
 
   return (
-    <div className="tb-discover">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.42em] text-gold">TIMEBRIDGE · {t("todayInHistory", lang)}</p>
-          <h1 className="mt-2 font-display text-[40px] leading-none text-ink min-[600px]:text-[46px]">{t("discoverTitle", lang)}</h1>
-          <p className="mt-3 max-w-xl font-display text-[16px] leading-relaxed text-ink-soft">{t("discoverSub", lang)}</p>
+    <div className="mx-auto w-full max-w-[680px] overflow-hidden bg-white min-[900px]:rounded-xl min-[900px]:shadow-[0_1px_0_var(--wx-line)]">
+      {/* title bar */}
+      <div className="flex h-12 items-center justify-center border-b border-[var(--wx-line)]">
+        <h1 className="text-[17px] font-semibold">{t("discoverTitle", lang)}</h1>
+      </div>
+
+      {/* cover */}
+      <div className="relative">
+        <div
+          className="h-[220px] w-full bg-[#cfd8d3] bg-cover bg-center min-[600px]:h-[260px]"
+          style={{
+            backgroundImage: "url(/moments/cover.jpg), linear-gradient(180deg, #e8eee9 0%, #c7d3cc 55%, #a9b9b0 100%)",
+          }}
+          role="img"
+          aria-label={t("tagline", lang)}
+        />
+        <div className="absolute -bottom-6 right-4 flex items-end gap-3">
+          <span className="mb-8 max-w-[200px] truncate text-[17px] font-semibold text-white [text-shadow:0_1px_3px_rgba(0,0,0,.55)]">
+            {myName}
+          </span>
+          <span className="grid size-[68px] place-items-center rounded-[8px] border-[3px] border-white bg-[var(--wx-green)] text-[24px] font-semibold text-white shadow-sm">
+            {myName.slice(0, 1)}
+          </span>
         </div>
-        <span className="inline-flex items-center gap-2 rounded-full border border-jade/30 bg-jade/5 px-3 py-1 text-[12px] tracking-[0.12em] text-jade">
-          <span className="size-1.5 rounded-full bg-jade" aria-hidden />
+      </div>
+
+      <p className="px-4 pb-1 pt-9 text-[13.5px] leading-relaxed text-[var(--wx-sub)] min-[600px]:px-5">
+        {t("discoverSub", lang)}
+        <span className="ml-2 inline-flex items-center rounded-[3px] bg-[#e8f8ef] px-1.5 text-[12px] text-[var(--wx-green)]">
           {t("track", lang)}
         </span>
-      </header>
+      </p>
 
-      <section className="mt-9" aria-label={tx("tablePersonas", lang)}>
-        <div className="mb-4 flex items-center gap-4">
-          <h2 className="shrink-0 font-display text-[15px] tracking-[0.2em] text-ink-soft">{tx("tablePersonas", lang)}</h2>
-          <div className="gold-rule flex-1" />
-        </div>
-        <div className="tb-strip -mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 min-[1200px]:mx-0 min-[1200px]:grid min-[1200px]:grid-cols-6 min-[1200px]:overflow-visible min-[1200px]:px-0">
-          {PERSONAS.map((p, i) => (
-            <PersonaPlate key={p.id} persona={p} lang={lang} index={i} onOpen={() => setProfile(p.id)} />
+      {/* the six */}
+      <section className="border-b-8 border-[var(--wx-soft)] px-2 pb-3 pt-2" aria-label={tx("tablePersonas", lang)}>
+        <h2 className="px-2 py-1 text-[13px] font-normal text-[var(--wx-sub)]">{tx("tablePersonas", lang)}</h2>
+        <div className="tb-strip flex justify-between gap-1 overflow-x-auto">
+          {PERSONAS.map((p) => (
+            <PersonaPlate key={p.id} persona={p} lang={lang} onOpen={() => setProfile(p.id)} />
           ))}
         </div>
       </section>
 
-      <section className="mx-auto mt-10 max-w-[700px]" aria-label={tx("momentsHeading", lang)}>
-        <div className="mb-5 flex items-center gap-4">
-          <div className="gold-rule flex-1" />
-          <h2 className="font-display text-[15px] tracking-[0.2em] text-ink-soft">{tx("momentsHeading", lang)}</h2>
-          <div className="gold-rule flex-1" />
-        </div>
-        <div className="flex flex-col gap-6">
-          {FEED.map((post, i) => (
-            <PostCard
-              key={post.id}
-              post={post}
-              lang={lang}
-              index={i}
-              onOpenProfile={() => setProfile(post.personaId)}
-              onOpenChat={() => openConversation(post.personaId)}
-            />
-          ))}
-        </div>
-        <p className="mt-10 text-center font-display text-[15px] italic text-muted">{t("feedEnd", lang)}</p>
+      {/* feed */}
+      <section aria-label={tx("momentsHeading", lang)}>
+        {FEED.map((post) => (
+          <PostCard
+            key={post.id}
+            post={post}
+            lang={lang}
+            onOpenProfile={() => setProfile(post.personaId)}
+            onOpenChat={() => openConversation(post.personaId)}
+          />
+        ))}
+        <p className="border-t border-[var(--wx-line)] bg-[var(--wx-soft)] px-4 py-6 text-center text-[13px] text-[var(--wx-faint)]">
+          {t("feedEnd", lang)}
+        </p>
       </section>
 
       <PersonaSheet persona={profile ? PERSONA_MAP[profile] : null} onClose={() => setProfile(null)} />

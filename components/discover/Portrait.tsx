@@ -2,30 +2,34 @@
 import type { Persona, Lang } from "@/lib/types";
 import { pick } from "@/lib/i18n";
 
-/** Round portrait avatar with a gold hairline; falls back to the persona seal. */
+/** WeChat-style avatar: rounded square (or circle), falls back to the persona seal. */
 export function Avatar({
   persona,
   lang,
   size = 40,
+  round = false,
   className = "",
 }: {
   persona: Persona;
   lang: Lang;
   size?: number;
+  round?: boolean;
   className?: string;
 }) {
   return (
     <span
-      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-ivory-deep ring-1 ring-gold/45 ring-offset-1 ring-offset-paper ${className}`}
+      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-[var(--wx-bg)] ${
+        round ? "rounded-full" : "rounded-[6px]"
+      } ${className}`}
       style={{ width: size, height: size }}
     >
-      <span className="absolute font-display text-ink-soft" style={{ fontSize: size * 0.42 }} aria-hidden>
+      <span className="absolute font-semibold text-[var(--wx-sub)]" style={{ fontSize: size * 0.42 }} aria-hidden>
         {persona.seal}
       </span>
       <img
         src={persona.portrait}
         alt={pick(persona.name, lang)}
-        className="relative size-full object-cover [filter:sepia(0.12)_saturate(0.95)]"
+        className="relative size-full object-cover object-[50%_20%]"
         loading="lazy"
       />
     </span>
@@ -37,9 +41,30 @@ export function AvatarStack({ personas, lang, size = 28 }: { personas: Persona[]
   return (
     <span className="flex items-center">
       {personas.map((p, i) => (
-        <span key={p.id} style={{ marginLeft: i === 0 ? 0 : -size * 0.32, zIndex: personas.length - i }} className="relative">
-          <Avatar persona={p} lang={lang} size={size} />
+        <span
+          key={p.id}
+          style={{ marginLeft: i === 0 ? 0 : -size * 0.3, zIndex: personas.length - i }}
+          className="relative rounded-full ring-2 ring-white"
+        >
+          <Avatar persona={p} lang={lang} size={size} round />
         </span>
+      ))}
+    </span>
+  );
+}
+
+/** 3x3 group avatar, like a WeChat group chat icon. */
+export function GroupAvatar({ personas, lang, size = 44 }: { personas: Persona[]; lang: Lang; size?: number }) {
+  const cell = (size - 6) / 3;
+  return (
+    <span
+      className="grid shrink-0 grid-cols-3 content-center justify-center gap-[1.5px] overflow-hidden rounded-[6px] bg-[#dcdcdc] p-[1.5px]"
+      style={{ width: size, height: size }}
+      title={personas.map((p) => pick(p.name, lang)).join(lang === "zh" ? "、" : ", ")}
+      aria-hidden
+    >
+      {personas.slice(0, 6).map((p) => (
+        <img key={p.id} src={p.portrait} alt="" className="object-cover object-[50%_20%]" style={{ width: cell, height: cell }} />
       ))}
     </span>
   );
