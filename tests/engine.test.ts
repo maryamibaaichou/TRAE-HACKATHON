@@ -37,6 +37,18 @@ afterEach(() => {
 });
 
 describe("live inference path (mocked provider)", () => {
+  it("resolves enriched fact ids from curated content while ignoring model card text", async () => {
+    const fetchMock = vi.fn(async () => completion({
+      reply: "A poem can leave a record of asking, without proving the gift arrived.",
+      factRef: "dufu-seedlings", contextCard: { title: "Invented", body: "Model text" },
+    }));
+    const result = await live(fetchMock, null);
+    const fact = PERSONA_MAP.dufu.facts.find((item) => item.id === "dufu-seedlings")!;
+    expect(result.source).toBe("live");
+    expect(result.contextCard?.body).toBe(fact.body.en);
+    expect(result.contextCard?.sourceNote).toContain("Text / object evidence");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
   it("sends exactly one structured request per turn and reports live", async () => {
     const fetchMock = vi.fn(async (_url: string, _init: RequestInit) =>
       completion({ reply: "A live reply from the poet.", mood: "warm", followUps: ["a", "b", "c"] }),

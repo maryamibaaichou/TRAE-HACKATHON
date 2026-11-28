@@ -13,6 +13,12 @@ export const STUDIO_COPY = {
   characters: { zh: "字", en: "chars" },
   trackText: { zh: "文字", en: "Words" },
   trackWeaving: { zh: "织造", en: "Loom" },
+  continue: { zh: "继续", en: "Continue" },
+  restart: { zh: "再走一次", en: "Try again" },
+  artefact: { zh: "你们的成果", en: "What you made together" },
+  yourChoices: { zh: "你的选择", en: "Your choices" },
+  writeOwn: { zh: "想自己写一句？请 TA 点评", en: "Prefer your own words? Ask for a reading" },
+  historyNote: { zh: "史实注脚", en: "Historical note" },
   noResult: { zh: "还没有点评。写完草稿，请 TA 读一读。", en: "No critique yet. Write a draft and ask for a reading." },
 } satisfies Record<string, L>;
 

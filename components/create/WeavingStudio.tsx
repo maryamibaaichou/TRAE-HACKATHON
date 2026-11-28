@@ -6,6 +6,7 @@ import { Download, Shuffle, Sparkles } from "lucide-react";
 import type { Lang, Persona, WeaveParams } from "@/lib/types";
 import { pick, t } from "@/lib/i18n";
 import { WEAVE_MAX, WEAVE_MIN, WEAVE_MOTIFS, generatePattern } from "@/lib/weaving";
+import { WEAVE_GOALS } from "@/lib/workshops";
 import { PunchCards } from "./PunchCards";
 import {
   STUDIO_COPY,
@@ -193,6 +194,40 @@ export function WeavingStudio({
   const limitMatch = conflict[0] ? pick(conflict[0], lang).match(/\d+/) : null;
   const intentionLimit = limitMatch ? Number(limitMatch[0]) : 0;
   const intentionCount = Array.from(intention.trim()).length;
+  // A concrete commission instead of an open-ended canvas: Ada reproduces a
+  // sample by changing instructions, A-Jin fills a client's motif and colour.
+  const goal = WEAVE_GOALS[ada ? "ada" : "artisan"];
+  const target = goal.target;
+  const targetPattern = useMemo(
+    () =>
+      ada
+        ? generatePattern({
+            intention,
+            warp: target.warp,
+            weft: target.weft,
+            motif: target.motif,
+            palette: colors,
+            seed,
+          })
+        : null,
+    [ada, intention, target.warp, target.weft, target.motif, colors, seed],
+  );
+  const checks = [
+    { label: t(MOTIF_LABEL[target.motif], lang), ok: motif === target.motif },
+    ...(ada
+      ? [
+          { label: `${t("warp", lang)} ${target.warp}`, ok: warp === target.warp },
+          { label: `${t("weft", lang)} ${target.weft}`, ok: weft === target.weft },
+        ]
+      : [
+          {
+            label: (PALETTES.find((item) => item.id === target.palette) ?? PALETTES[0]).name[lang],
+            ok: paletteId === target.palette,
+          },
+        ]),
+  ];
+  const achieved = checks.every((check) => check.ok);
+
   const patternWidth = CANVAS - PAD * 2;
   const cellW = patternWidth / pattern.cols;
   const cellH = patternWidth / pattern.rows;
@@ -431,6 +466,68 @@ export function WeavingStudio({
       </aside>
 
       <div className="min-w-0 space-y-5">
+        <div
+          className={`${cardClass} p-5 sm:p-6 ${
+            achieved ? "border-jade/60" : ""
+          }`}
+        >
+          <p className={eyebrowClass}>{goal.title[lang]}</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+            {goal.objective[lang]}
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-4">
+            {ada && targetPattern ? (
+              <svg
+                viewBox={`0 0 ${targetPattern.cols} ${targetPattern.rows}`}
+                className="h-24 w-24 shrink-0 rounded-[2px] border border-gold/40 bg-paper"
+                role="img"
+                aria-label={goal.title[lang]}
+              >
+                {targetPattern.cells.map((row, r) =>
+                  row.map((value, c) =>
+                    value === 0 ? null : (
+                      <rect
+                        key={`${r}-${c}`}
+                        x={c}
+                        y={r}
+                        width={1}
+                        height={1}
+                        fill={value === 2 ? colors.accent : colors.warp}
+                      />
+                    ),
+                  ),
+                )}
+              </svg>
+            ) : null}
+            <ul className="min-w-40 flex-1 space-y-1.5">
+              {checks.map((check) => (
+                <li
+                  key={check.label}
+                  className={`flex items-center gap-2 text-[13px] ${
+                    check.ok ? "text-jade" : "text-muted"
+                  }`}
+                >
+                  <span
+                    className={`size-1.5 rounded-full ${
+                      check.ok ? "bg-jade" : "bg-gold/40"
+                    }`}
+                    aria-hidden
+                  />
+                  {check.label}
+                  <span className="ml-auto text-[11px]">
+                    {check.ok ? "✓" : "—"}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {achieved ? (
+            <p className="mt-4 border-l-2 border-jade bg-jade/5 p-3 text-sm leading-relaxed text-ink">
+              {goal.success[lang]}
+            </p>
+          ) : null}
+        </div>
+
         <div className={`${cardClass} p-5 sm:p-6`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className={eyebrowClass}>

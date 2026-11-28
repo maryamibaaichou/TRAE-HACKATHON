@@ -303,7 +303,7 @@ export async function runChat(req: ChatRequest): Promise<ChatResult> {
 
   if (live) return live;
 
-  return scriptedChat(target, lastUser.text, lang);
+  return scriptedChat(target, lastUser.text, lang, history);
 }
 
 /* ----------------------------------------------------------------- studio */

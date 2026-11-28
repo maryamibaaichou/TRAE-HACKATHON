@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run && node --test lib/weaving/__tests__/*.test.mjs",
+    "test": "vitest run && node --test lib/weaving/__tests__/*.test.mjs lib/workshops/__tests__/*.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

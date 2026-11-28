@@ -1,4 +1,9 @@
 import type { Persona, PersonaId } from "@/lib/types";
+import { SOCIAL_POSTS } from "@/lib/content/posts";
+import { SOURCED_FACTS } from "@/lib/content/sources";
+import { toFactCard, toPersonaPost } from "@/lib/content/content.types";
+import { SCENARIOS } from "@/lib/content/scenarios";
+import { VOICE_CARDS } from "@/lib/content/voiceCards";
 
 /**
  * Six personas, one shared engine.
@@ -91,7 +96,7 @@ export const PERSONAS: Persona[] = [
         comments: [
           {
             authorId: "napoleon",
-            body: { zh: "十条干肉办一所学校？我的军校一年要三千法郎。", en: "A school for ten strips of meat? My academy cost 3,000 francs a year." },
+            body: { zh: "十条干肉办一所学校？我的军校要先算军饷，再算学费。", en: "A school for ten strips of meat? My academies require a budget before a lesson." },
           },
           {
             authorId: "dufu",
@@ -720,12 +725,12 @@ export const PERSONAS: Persona[] = [
       },
       {
         id: "ada-3",
-        title: { zh: "雅卡尔织机，1804", en: "The Jacquard loom, 1804" },
+        title: { zh: "雅卡尔织机与穿孔控制", en: "Jacquard weaving and punched-card control" },
         body: {
           zh: "雅卡尔织机用打孔卡片控制经线提升，从而织出复杂提花。打孔卡片后来被视为程序存储与二进制输入的先行形式。",
           en: "The Jacquard loom used punched cards to control warp lifts and produce complex figured cloth. The cards became a precursor of stored instructions and binary input.",
         },
-        year: "1804",
+        year: "1801–1805",
         sourceNote: { zh: "技术史通识", en: "Standard history of technology" },
       },
     ],
@@ -996,6 +1001,38 @@ export const PERSONAS: Persona[] = [
     },
   },
 ];
+
+// Enrich the existing personas once, keeping the original contracts and legacy fact ids.
+const POST_FACT_ALIASES: Record<string, string> = {
+  "conf-post-1": "conf-tuition", "nap-post-1": "nap-glory",
+  "du-post-1": "dufu-roof", "ada-post-2": "ada-bernoulli", "ibn-post-3": "ibn-rihla",
+};
+const FACT_ALIASES: Record<string, string> = {
+  "conf-1": "conf-no-class", "conf-3": "conf-transmit",
+  "nap-1": "nap-code", "nap-2": "nap-height", "nap-3": "nap-louisiana",
+  "du-2": "dufu-count", "du-3": "dufu-roof",
+  "ibn-1": "ibn-rihla", "ibn-3": "ibn-paper",
+  "ada-1": "ada-notes-length", "ada-2": "ada-weave", "art-1": "weave-jinguan",
+};
+for (const persona of PERSONAS) {
+  const prefix = { confucius: "conf-", napoleon: "nap-", dufu: "dufu-", ibnbattuta: "ibn-", ada: "ada-", artisan: "weave-" }[persona.id];
+  const extraFacts = Object.values(SOURCED_FACTS).filter((f) => f.id.startsWith(prefix));
+  const aliases = new Set(persona.facts.map((f) => FACT_ALIASES[f.id]).filter(Boolean));
+  persona.facts = [
+    ...persona.facts.map((old) => FACT_ALIASES[old.id]
+      ? { ...toFactCard(SOURCED_FACTS[FACT_ALIASES[old.id]]), id: old.id }
+      : old),
+    ...extraFacts.filter((f) => !aliases.has(f.id) && !persona.facts.some((old) => old.id === f.id)).map(toFactCard),
+  ];
+  const posts = SOCIAL_POSTS.filter((post) => post.personaId === persona.id);
+  persona.posts = [...posts.map((post) => toPersonaPost(post, SOURCED_FACTS[post.factId])), ...persona.posts.filter((old) => !posts.some((post) => post.id === old.id))];
+  persona.posts = persona.posts.map((post) => POST_FACT_ALIASES[post.id]
+    ? { ...post, fact: toFactCard(SOURCED_FACTS[POST_FACT_ALIASES[post.id]]) }
+    : post);
+  const scenario = SCENARIOS.find((s) => s.personaId === persona.id);
+  if (scenario) persona.starters = [scenario.opener, ...persona.starters];
+  persona.systemVoice += `\n${VOICE_CARDS[persona.id].prompt}`;
+}
 
 export const PERSONA_MAP: Record<PersonaId, Persona> = PERSONAS.reduce(
   (acc, p) => {

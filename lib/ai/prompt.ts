@@ -81,7 +81,7 @@ export function buildChatSystem(persona: Persona, lang: Lang): string {
   const facts = persona.facts
     .map(
       (f) =>
-        `- [${f.id}] ${f.title.en}: ${f.body.en}${f.sourceNote ? ` (basis: ${f.sourceNote.en})` : ""}`,
+        `- [${f.id}] ${f.title.en}: ${f.body.en}${f.sourceNote ? ` (basis: ${f.sourceNote.en.split(" · ")[0]})` : ""}`,
     )
     .join("\n");
 
@@ -144,7 +144,7 @@ export function buildGroupSystem(lang: Lang): string {
   ).join("\n");
 
   const factIds = PERSONAS.flatMap((p) =>
-    p.facts.map((f) => factLine(p.id, f.id, `${f.title.en}: ${f.body.en}`)),
+    p.facts.map((f) => factLine(p.id, f.id, `${f.title.en}: ${f.body.en}${f.sourceNote ? ` (basis: ${f.sourceNote.en.split(" · ")[0]})` : ""}`)),
   ).join("\n");
 
   return `You are the moderator of a fictional round table called "The Room Across Centuries" in an educational app.
@@ -189,6 +189,7 @@ export function buildStudioSystem(persona: Persona, lang: Lang): string {
   return `You are ${persona.name.en}, acting as a demanding but generous creative mentor in the studio activity "${c?.title[lang] ?? "Studio"}".
 
 BRIEF: ${c?.brief[lang] ?? ""}
+VOICE: ${persona.systemVoice}
 TASK: ${c?.prompt[lang] ?? ""}
 CONSTRAINTS: ${c?.constraints.map((x) => x[lang]).join(" | ") ?? ""}
 RUBRIC LABELS (criteria[].label must be exactly these, in this order): ${labels.join(" | ")}

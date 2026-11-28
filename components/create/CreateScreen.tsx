@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import type { PersonaId, StudioFeedback } from "@/lib/types";
+import type { PersonaId } from "@/lib/types";
 import { PERSONAS } from "@/lib/personas";
 import { pick, t } from "@/lib/i18n";
 import { useApp } from "@/lib/store";
-import { TextStudio } from "./TextStudio";
+import { ChoiceWorkshop } from "./ChoiceWorkshop";
 import { WeavingStudio } from "./WeavingStudio";
 import { STUDIO_COPY, eyebrowClass } from "./ui";
 
@@ -23,11 +23,6 @@ export function CreateScreen({
 } = {}) {
   const { lang } = useApp();
   const [activeId, setActiveId] = useState<PersonaId>(initialPersona ?? "confucius");
-  const [drafts, setDrafts] = useState<Partial<Record<PersonaId, string>>>({});
-  const [critiques, setCritiques] = useState<
-    Partial<Record<PersonaId, StudioFeedback>>
-  >({});
-
   const persona = PERSONAS.find((item) => item.id === activeId) ?? PERSONAS[0];
 
   return (
@@ -125,23 +120,14 @@ export function CreateScreen({
       </div>
 
       <div className="mt-8">
-        {persona.track === "text" ? (
-          <TextStudio
-            key={persona.id}
-            persona={persona}
-            lang={lang}
-            draft={drafts[persona.id] ?? ""}
-            onDraftChange={(value) =>
-              setDrafts((previous) => ({ ...previous, [persona.id]: value }))
-            }
-            critique={critiques[persona.id]}
-            onCritique={(value) =>
-              setCritiques((previous) => ({ ...previous, [persona.id]: value }))
-            }
-          />
-        ) : (
+        {PERSONAS.filter((item) => item.track === "text").map((item) => (
+          <div key={item.id} hidden={persona.id !== item.id}>
+            <ChoiceWorkshop persona={item} lang={lang} />
+          </div>
+        ))}
+        {persona.track === "weaving" ? (
           <WeavingStudio persona={persona} lang={lang} />
-        )}
+        ) : null}
       </div>
     </section>
   );

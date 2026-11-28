@@ -6,6 +6,10 @@ export const pick = (value: L, lang: Lang) => value[lang];
 type Dict = Record<string, L>;
 
 export const UI: Dict = {
+  discoveries: { zh: "跨越文明的小发现", en: "Discoveries across cultures" },
+  discoveryQuestion: { zh: "想一想", en: "Consider" },
+  discoveryTask: { zh: "动手试试", en: "Try it" },
+  sourceReference: { zh: "查看参考资料", en: "Open reference" },
   appName: { zh: "时空知己", en: "TimeBridge" },
   appLatin: { zh: "TIMEBRIDGE", en: "时空知己" },
   tagline: {
@@ -128,8 +132,8 @@ export const UI: Dict = {
     en: "The warp sets the road, the pattern book the words. A broken thread is no disaster — unweave to it and begin again.",
   },
   cardsExplainer: {
-    zh: "打孔位置 = 抬起这根经线。把“花本”读成一串 0 与 1，就是 1804 年雅卡尔织机的思路。",
-    en: "A punched hole means “lift this warp”. Read the pattern book as 0s and 1s and you have the idea behind the 1804 Jacquard loom.",
+    zh: "打孔位置 = 抬起这根经线。把“花本”读成一串 0 与 1，可以帮助理解十九世纪初雅卡尔装置的控制思路；它并非存储程序计算机。",
+    en: "A punched hole means “lift this warp”. Read the pattern book as 0s and 1s and you can explore early nineteenth-century Jacquard control; this is not a stored-program computer.",
   },
   loomExplainer: {
     zh: "综片与花本预先记录提经顺序，纹样因此可以重复，而不必每次重画。",

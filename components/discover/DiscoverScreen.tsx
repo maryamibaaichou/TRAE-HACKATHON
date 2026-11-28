@@ -9,6 +9,7 @@ import { PersonaPlate } from "@/components/discover/PersonaPlate";
 import { PostCard } from "@/components/discover/PostCard";
 import { PersonaSheet } from "@/components/discover/PersonaSheet";
 import { tx } from "@/components/shell/copy";
+import { CulturalDiscoveries } from "@/components/discover/CulturalDiscoveries";
 
 /** Interleave posts by index so the feed mixes voices: p1[0], p2[0], …, p1[1], … */
 function interleave(): PersonaPost[] {
@@ -71,6 +72,8 @@ export function DiscoverScreen() {
           ))}
         </div>
       </section>
+
+      <CulturalDiscoveries lang={lang} />
 
       {/* feed */}
       <section aria-label={tx("momentsHeading", lang)}>
