@@ -27,7 +27,7 @@ export function PunchCards({
     <div className={`${cardClass} p-5`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className={eyebrowClass}>{t("punchCards", lang)}</p>
-        <div className="inline-flex rounded-[2px] border border-gold/30 p-0.5">
+        <div className="inline-flex rounded-full border border-gold/40 bg-paper p-0.5">
           {(
             [
               { id: "cards", label: t("punchCards", lang) },
@@ -39,10 +39,10 @@ export function PunchCards({
               type="button"
               onClick={() => setView(item.id)}
               aria-pressed={view === item.id}
-              className={`rounded-[2px] px-3 py-1 text-[11px] transition-colors duration-200 ${
+              className={`rounded-full px-3 py-1 text-[11px] transition-colors duration-200 ${
                 view === item.id
-                  ? "bg-ink text-ivory"
-                  : "text-ink-soft hover:text-ink"
+                  ? "bg-jade text-[#f7f2e6]"
+                  : "text-ink-soft hover:text-jade"
               }`}
             >
               {item.label}

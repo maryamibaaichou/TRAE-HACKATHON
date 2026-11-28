@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Check, Copy, PenLine } from "lucide-react";
 import type { Lang, StudioFeedback } from "@/lib/types";
 import { t } from "@/lib/i18n";
-import { STUDIO_COPY, cardClass, eyebrowClass, ghostButton } from "./ui";
+import { STUDIO_COPY, cardClass, eyebrowClass, factCardClass, ghostButton } from "./ui";
 
 function toPercent(value: number): number {
   // The API may score out of 100 or out of 10; both render honestly.
@@ -41,7 +41,7 @@ export function FeedbackPanel({
     <div className={`${cardClass} fade-up p-5 sm:p-6`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className={eyebrowClass}>{t("feedback", lang)}</p>
-        <span className="inline-flex items-center gap-1.5 text-[10px] tracking-[0.18em] text-muted-foreground">
+        <span className="inline-flex items-center gap-1.5 text-[10px] tracking-[0.18em] text-muted">
           <span
             className={`size-1.5 rounded-full ${
               feedback.source === "scripted" ? "bg-gold" : "bg-jade"
@@ -99,7 +99,7 @@ export function FeedbackPanel({
           <div key={`${criterion.label}-${index}`}>
             <div className="flex items-baseline justify-between gap-3">
               <span className="text-xs font-medium text-ink">{criterion.label}</span>
-              <span className="text-[11px] tabular-nums text-muted-foreground">
+              <span className="text-[11px] tabular-nums text-muted">
                 {Math.round(criterion.score)}
               </span>
             </div>
@@ -116,7 +116,7 @@ export function FeedbackPanel({
         ))}
       </div>
 
-      <div className="mt-6 rounded-[2px] border border-gold/30 bg-ivory-deep/60 p-4">
+      <div className={`${factCardClass} mt-6 p-4`}>
         <p className={eyebrowClass}>{t("coachNote", lang)}</p>
         <p className="mt-2 text-sm leading-relaxed text-ink">
           {feedback.coachNote}
