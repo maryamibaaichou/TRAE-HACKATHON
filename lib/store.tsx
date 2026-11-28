@@ -11,7 +11,6 @@ import React, {
 } from "react";
 import type {
   ChatMessage,
-  ChatResult,
   ChatTarget,
   Lang,
   MemoryNote,
@@ -21,6 +20,7 @@ import type {
 import { PERSONAS, GROUP_TITLE, GROUP_INTRO } from "@/lib/personas";
 import { extractMemory, mergeMemory, memoryToPrompt } from "@/lib/memory";
 import { t } from "@/lib/i18n";
+import { requestChat } from "@/lib/chat-client";
 
 const STORAGE_KEY = "timebridge.state.v1";
 
@@ -107,13 +107,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   );
   const [thinking, setThinking] = useState<Partial<Record<ChatTarget, boolean>>>({});
   const [source, setSource] = useState<"live" | "scripted" | null>(null);
-  /** Bumped on reset so an in-flight reply is discarded instead of landing in the new thread. */
-  const epochRef = useRef<Partial<Record<ChatTarget, number>>>({});
+  /** Exact request ownership prevents stale replies/finalizers affecting a newer turn. */
+  const requestsRef = useRef<Partial<Record<ChatTarget, AbortController>>>({});
   const [memory, setMemory] = useState<MemoryNote[]>([]);
 
   const convRef = useRef(conversations);
   const memoryRef = useRef(memory);
   const langRef = useRef(lang);
+
+  useEffect(() => () => {
+    for (const controller of Object.values(requestsRef.current)) controller?.abort();
+    requestsRef.current = {};
+  }, []);
 
   useEffect(() => {
     convRef.current = conversations;
@@ -209,7 +214,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const send = useCallback(async (target: ChatTarget, raw: string) => {
     const text = raw.trim().slice(0, 600);
-    if (!text) return;
+    if (!text || requestsRef.current[target]) return;
+    const controller = new AbortController();
+    requestsRef.current[target] = controller;
+    const requestLang = langRef.current;
+    const ownsRequest = () => requestsRef.current[target] === controller;
 
     const userMsg: ChatMessage = {
       id: uid(),
@@ -221,29 +230,29 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const withUser = [...(convRef.current[target] ?? []), userMsg];
     commit(target, withUser);
     setThinking((prev) => ({ ...prev, [target]: true }));
-    const epoch = epochRef.current[target] ?? 0;
-
-    const history = withUser.slice(-16).map((m) => ({
-      role: m.role,
-      personaId: m.personaId,
-      text: m.text,
-    }));
 
     try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          target,
-          history,
-          lang: langRef.current,
-          memory: memoryToPrompt(memoryRef.current),
-        }),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = (await res.json()) as ChatResult;
+      // Capture memory when the user speaks, independently of network completion.
+      const note = extractMemory(text);
+      if (note) {
+        memoryRef.current = mergeMemory(memoryRef.current, note);
+        setMemory(memoryRef.current);
+      }
+
+      const history = withUser.slice(-16).map((m) => ({
+        role: m.role,
+        personaId: m.personaId,
+        text: m.text,
+      }));
+
+      const data = await requestChat({
+        target,
+        history,
+        lang: requestLang,
+        memory: memoryToPrompt(memoryRef.current),
+      }, controller.signal);
       // The thread was reset while this request was in flight: discard the reply.
-      if ((epochRef.current[target] ?? 0) !== epoch) return;
+      if (!ownsRequest()) return;
 
       const personaMsg: ChatMessage = {
         id: uid(),
@@ -263,34 +272,36 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       commit(target, [...(convRef.current[target] ?? []), personaMsg]);
       setSource(data.source);
     } catch {
-      if ((epochRef.current[target] ?? 0) !== epoch) return;
+      if (!ownsRequest()) return;
       const fallback: ChatMessage = {
         id: uid(),
         role: "persona",
         personaId: target !== "group" ? (target as PersonaId) : undefined,
-        text: t("errorGeneric", langRef.current),
+        text: t("errorGeneric", requestLang),
         source: "scripted",
         createdAt: Date.now(),
       };
       commit(target, [...(convRef.current[target] ?? []), fallback]);
+      setSource("scripted");
     } finally {
       // Do not clear "thinking" for a newer request started after a reset.
-      if ((epochRef.current[target] ?? 0) === epoch) {
+      if (ownsRequest()) {
+        delete requestsRef.current[target];
         setThinking((prev) => ({ ...prev, [target]: false }));
       }
     }
-
-    const note = extractMemory(text);
-    if (note) {
-      setMemory((prev) => mergeMemory(prev, note));
-    }
   }, [commit]);
 
-  const clearMemory = useCallback(() => setMemory([]), []);
+  const clearMemory = useCallback(() => {
+    memoryRef.current = [];
+    setMemory([]);
+  }, []);
 
   const resetConversation = useCallback(
     (target: ChatTarget) => {
-      epochRef.current = { ...epochRef.current, [target]: (epochRef.current[target] ?? 0) + 1 };
+      const pending = requestsRef.current[target];
+      delete requestsRef.current[target];
+      pending?.abort();
       commit(target, seedConversations(langRef.current)[target] ?? []);
       setThinking((prev) => ({ ...prev, [target]: false }));
     },
