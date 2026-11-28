@@ -11,7 +11,11 @@ import { FactCard } from "./FactCard";
 export function CulturalDiscoveries({ lang }: { lang: Lang }) {
   return (
     <section className="border-b-8 border-[var(--wx-soft)] px-4 py-4 min-[600px]:px-5" aria-labelledby="cultural-discoveries">
-      <h2 id="cultural-discoveries" className="mb-2 text-[15px] font-semibold text-[var(--wx-blue)]">{t("discoveries", lang)}</h2>
+      <details>
+      <summary className="cursor-pointer text-[var(--wx-blue)]">
+        <h2 id="cultural-discoveries" className="inline text-[15px] font-semibold">{t("discoveries", lang)}<span className="ml-2 text-[12px] font-normal text-[var(--wx-sub)]">{t("discoveryCount", lang)}</span></h2>
+      </summary>
+      <p className="py-2 text-[13px] text-[var(--wx-sub)]">{t("discoveryIndexHint", lang)}</p>
       {DISCOVERIES.map((discovery) => (
         <details key={discovery.id} className="border-b border-[var(--wx-line)] py-2 last:border-b-0">
           <summary className="cursor-pointer text-[14px] font-medium leading-relaxed">{pick(discovery.title, lang)}</summary>
@@ -25,6 +29,7 @@ export function CulturalDiscoveries({ lang }: { lang: Lang }) {
           </div>
         </details>
       ))}
+      </details>
     </section>
   );
 }

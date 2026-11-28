@@ -27,7 +27,7 @@ export interface Workshop {
   objective: L;
   framing: L;
   steps: WorkshopStep[];
-  finale: { title: L; takeaway: L };
+  finale: { title: L; takeaway: L; reflection?: L };
 }
 
 const confucius: Workshop = {
@@ -90,8 +90,8 @@ const confucius: Workshop = {
     {
       id: "second",
       prompt: {
-        zh: "你听他说完：家中已经断粮。接下来呢？",
-        en: "You hear him out: his family had no food. What now?",
+        zh: "你现在得知：他家中已经断粮。接下来呢？",
+        en: "You now learn that his family had no food. What now?",
       },
       options: [
         {
@@ -135,9 +135,10 @@ const confucius: Workshop = {
   ],
   finale: {
     title: { zh: "夫子把问题还给了你", en: "The Master hands it back" },
+    reflection: { zh: "如果祭品的主人也在挨饿，你会改变哪一个判断？为什么？", en: "If the owner of the offering were also hungry, which judgement would you change, and why?" },
     takeaway: {
-      zh: "《论语》不是答案集，更像一套提问的方法：先听，再看处境，最后才下判断。你刚刚走的就是这条路。",
-      en: "The Analects is not an answer book but a way of asking: listen first, weigh the circumstances, judge last. You just walked that path.",
+      zh: "这里采用一种《论语》式的追问：先听，再看处境，最后才下判断。回看你的选择：你在哪一步做到了，哪一步还值得重想？",
+      en: "This exercise uses an Analects-inspired way of asking: listen, weigh circumstances, then judge. Look back at your choices: where did you follow that approach, and what would you reconsider?",
     },
   },
 };
@@ -246,7 +247,8 @@ const napoleon: Workshop = {
     },
   ],
   finale: {
-    title: { zh: "胜利之后，还有账要算", en: "After victory, the bill" },
+    title: { zh: "你的战役，以及它的代价", en: "Your campaign, its costs" },
+    reflection: { zh: "你接受了哪一种代价？承担它的人，和做决定的人相同吗？", en: "Which cost did you accept, and would the person bearing it be the person who made the decision?" },
     takeaway: {
       zh: "奥斯特里茨（1805-12-02）是拿破仑最辉煌的胜利，但冒险一直在消耗人力与外交空间。1806年开始的大陆封锁影响了欧洲贸易，也给帝国治理增加了压力；不能用单一原因解释他的覆败。",
       en: "Austerlitz (2 Dec 1805) was his finest victory, yet each gamble spent men and diplomatic room. The Continental System introduced in 1806 disrupted trade and strained imperial rule; it is one factor among many in his eventual defeat.",
@@ -371,6 +373,7 @@ const dufu: Workshop = {
   ],
   finale: {
     title: { zh: "你们合写的四句", en: "Four lines you wrote together" },
+    reflection: { zh: "改一个词，让最后一句更像你自己的经历。它改变了怎样的心境？", en: "Change one word so the last line reflects your own experience. How does that change the mood?" },
     takeaway: {
       zh: "杜甫写诗，意象先行：景物不是背景，而是他把时代与遭遇装进去的容器。以上是拟作，不是杜甫原句。",
       en: "Du Fu begins with images: scenery is not backdrop but the vessel for an age and a life. These lines are pastiche, not his original verse.",
@@ -459,6 +462,7 @@ const ibn: Workshop = {
   ],
   finale: {
     title: { zh: "你的旅程被写进了游记", en: "Your journey enters the Rihla" },
+    reflection: { zh: "你选择的路线中，哪一段最需要别的史料来印证？你会寻找什么证据？", en: "Which part of your chosen route most needs another source, and what evidence would you seek?" },
     takeaway: {
       zh: "《伊本·白图泰游记》由伊本·朱赞记录整理，是了解 14 世纪伊斯兰世界的一手材料，但其中也有夸张与传闻，需要和其他史料互证。",
       en: "The Rihla, compiled by Ibn Juzayy, is a first-hand source on the fourteenth-century Islamic world — but it also carries exaggeration and hearsay, and must be cross-checked.",
@@ -487,14 +491,14 @@ export interface WeaveGoal {
 
 export const WEAVE_GOALS: Record<"ada" | "artisan", WeaveGoal> = {
   ada: {
-    title: { zh: "复刻这块打孔卡片", en: "Reproduce this punched card" },
+    title: { zh: "配置这组织造指令", en: "Configure these weaving instructions" },
     objective: {
-      zh: "左边是织好的样本。调整指令，让你的布和它完全一致。",
-      en: "A finished sample on the left. Change the instructions until your cloth matches exactly.",
+      zh: "把指令设为菱格、18根经线、12行纬线。对照卡片观察布面：孔位决定提经，预览采用简化表现。",
+      en: "Set lozenge, 18 warp threads and 12 weft rows. Compare the cards with the cloth: holes select warp lifts, and the previews use simplified visual styles.",
     },
     success: {
-      zh: "完全吻合。机器只听指令，而你已经会写指令了。",
-      en: "An exact match. The machine only obeys instructions — and you can write them now.",
+      zh: "指令设置已符合要求。再改一个参数，观察卡片和布面怎样一起改变；点选卡片孔位可以追踪对应的经线。",
+      en: "The settings match. Change one parameter and watch the cards and cloth change together; select a card position to trace its warp thread.",
     },
     target: { motif: "lozenge", warp: 18, weft: 12 },
   },

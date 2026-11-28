@@ -7,8 +7,8 @@ export type { ChatTarget, ChatResult, FactCard, L, Mood, PersonaId, PersonaPost 
  * TIMEBRIDGE enrichment content — shared contracts.
  *
  * Everything here is additive: nothing in `lib/types.ts` changes.
- * All dialogue is a fictional interpretation. Every historical claim is
- * backed by an entry in `SOURCED_FACTS` with a reference a teacher can look up.
+ * All dialogue is a fictional interpretation. Entries in `SOURCED_FACTS`
+ * carry supplied references and explicit qualifications from integration review.
  */
 
 /** How solid the basis of a claim is. */

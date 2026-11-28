@@ -14,13 +14,11 @@ import { STUDIO_COPY, inputClass, primaryButton } from "./ui";
 export function OptionalReview({
   persona,
   lang,
-  seedText,
 }: {
   persona: Persona;
   lang: Lang;
-  seedText?: string;
 }) {
-  const [draft, setDraft] = useState(seedText ?? "");
+  const [draft, setDraft] = useState("");
   const [feedback, setFeedback] = useState<StudioFeedback | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

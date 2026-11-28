@@ -547,8 +547,8 @@ export const SCENARIOS: Scenario[] = [
         mood: "inspired",
         factId: "weave-mawangdui",
         text: u(
-          "长沙的同行能织一件纱衣，四十九克。一整件。比一枚鸡蛋重不了多少。",
-          "The weavers of Changsha make a gauze robe of forty-nine grams. A whole robe. Not much heavier than an egg.",
+          "你们在长沙马王堆出土的西汉纱衣，四十九克。一整件。这是特别的出土物，可别当成我穿的衣裳，也不是人人的日常。",
+          "That Western Han gauze robe you excavated at Mawangdui in Changsha weighs forty-nine grams. A whole robe. An exceptional surviving object — not my robe, and not everyone's everyday clothing.",
         ),
         note: u("不解释技术，只报数字。", "No technical lecture — one number."),
       },

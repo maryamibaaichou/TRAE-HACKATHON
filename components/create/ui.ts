@@ -19,6 +19,17 @@ export const STUDIO_COPY = {
   yourChoices: { zh: "你的选择", en: "Your choices" },
   writeOwn: { zh: "另试文字委托，获得可选点评", en: "Try a separate writing commission" },
   historyNote: { zh: "史实注脚", en: "Historical note" },
+  reflect: { zh: "带走一个问题", en: "Take a question with you" },
+  discussChoices: { zh: "与 TA 讨论我的选择", en: "Discuss my choices" },
+  discussPrompt: { zh: "我在这个工坊作出了这些选择。请质疑其中一个，帮我比较另一种做法。", en: "These were my choices in the workshop. Challenge one of them and help me compare another option." },
+  editPoem: { zh: "修改你们合写的诗", en: "Revise the poem you made together" },
+  comparePoem: { zh: "对照最初的拟作", en: "Compare with the starting pastiche" },
+  modeEthics: { zh: "伦理", en: "Ethics" },
+  modeStrategy: { zh: "策略", en: "Strategy" },
+  modePoetry: { zh: "诗歌", en: "Poetry" },
+  modeTravel: { zh: "旅行", en: "Travel" },
+  modeCode: { zh: "指令", en: "Code" },
+  modeWeaving: { zh: "织造", en: "Weaving" },
   noResult: { zh: "还没有点评。写完草稿，请 TA 读一读。", en: "No critique yet. Write a draft and ask for a reading." },
 } satisfies Record<string, L>;
 

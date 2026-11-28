@@ -9,6 +9,11 @@ import { ChoiceWorkshop } from "./ChoiceWorkshop";
 import { WeavingStudio } from "./WeavingStudio";
 import { STUDIO_COPY, eyebrowClass, nameClass } from "./ui";
 
+const MODE_LABELS: Record<PersonaId, keyof typeof STUDIO_COPY> = {
+  confucius: "modeEthics", napoleon: "modeStrategy", dufu: "modePoetry",
+  ibnbattuta: "modeTravel", ada: "modeCode", artisan: "modeWeaving",
+};
+
 /**
  * The single Create screen, rendered inside Dev 2's AppShell <main>.
  * WeChat Moments styling: round avatar row, link-blue names, green active ring.
@@ -72,11 +77,8 @@ export function CreateScreen({
                   {pick(item.name, lang)}
                 </span>
                 <span className="mt-0.5 text-[10px] text-[#B2B2B2]">
-                  {item.id === "artisan"
-                    ? t("fictionalTag", lang)
-                    : item.track === "text"
-                      ? STUDIO_COPY.trackText[lang]
-                      : STUDIO_COPY.trackWeaving[lang]}
+                  {STUDIO_COPY[MODE_LABELS[item.id]][lang]}
+                  {item.id === "artisan" ? ` · ${t("fictionalTag", lang)}` : ""}
                 </span>
               </button>
             );

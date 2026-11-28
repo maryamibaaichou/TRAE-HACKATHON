@@ -6,6 +6,14 @@ export const pick = (value: L, lang: Lang) => value[lang];
 type Dict = Record<string, L>;
 
 export const UI: Dict = {
+  learningHeading: { zh: "让历史成为你能追问的对话", en: "History you can question" },
+  learningPurpose: { zh: "向六位故人提一个今天的问题，对照史料看他们为何意见不同，再一起做一件作品。", en: "Ask six historical voices a modern question, compare their answers with referenced history, then make something together." },
+  learningDiscover: { zh: "看动态与依据", en: "Explore the evidence" },
+  learningConnect: { zh: "比较不同观点", en: "Compare perspectives" },
+  learningCreate: { zh: "做出自己的作品", en: "Make an artefact" },
+  startQuestion: { zh: "从一个问题开始", en: "Start with a question" },
+  discoveryCount: { zh: "10 个故事，点开探索", en: "10 stories to explore" },
+  discoveryIndexHint: { zh: "选一个问题，比较不同文明的线索，再动手试试。", en: "Choose a question, compare evidence across cultures, then try a small activity." },
   discoveries: { zh: "跨越文明的小发现", en: "Discoveries across cultures" },
   discoveryQuestion: { zh: "想一想", en: "Consider" },
   discoveryTask: { zh: "动手试试", en: "Try it" },
@@ -87,8 +95,8 @@ export const UI: Dict = {
 
   createTitle: { zh: "共创", en: "Create" },
   createSub: {
-    zh: "六位故人，两种工坊：文字，和一条会思考的织机。",
-    en: "Six figures, two studios: words, and a loom that thinks.",
+    zh: "六个互动工坊：伦理、策略、诗歌、旅行、指令与织造。每个选择，都留下一个可以解释的作品。",
+    en: "Six interactive workshops: ethics, strategy, poetry, travel, code and weaving. Make choices, create an artefact, and explain what changed.",
   },
   chooseGuide: { zh: "选择一位共作者", en: "Choose a co-author" },
   textTrack: { zh: "文字工坊", en: "Writing studio" },

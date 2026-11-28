@@ -16,7 +16,7 @@ import { CulturalDiscoveries } from "@/components/discover/CulturalDiscoveries";
 
 /** Moments page: cover header with the user's avatar, the six personas, then the feed. */
 export function DiscoverScreen() {
-  const { lang, openConversation, memory } = useApp();
+  const { lang, openConversation, send, memory } = useApp();
   // Display name on the cover and in comments (the remembered real name still goes to the AI as memory).
   const myName = tx("nickname", lang);
   const memoryLines = memory.map((m) => `${m.label.en}: ${m.value}`);
@@ -33,7 +33,7 @@ export function DiscoverScreen() {
       {/* cover */}
       <div className="relative">
         <div
-          className="h-[220px] w-full bg-[#cfd8d3] bg-cover bg-center min-[600px]:h-[260px]"
+          className="h-[140px] w-full bg-[#cfd8d3] bg-cover bg-center min-[600px]:h-[170px]"
           style={{
             backgroundImage: "url(/moments/cover.jpg), linear-gradient(180deg, #e8eee9 0%, #c7d3cc 55%, #a9b9b0 100%)",
           }}
@@ -48,12 +48,17 @@ export function DiscoverScreen() {
         </div>
       </div>
 
-      <p className="px-4 pb-1 pt-9 text-[13.5px] leading-relaxed text-[var(--wx-sub)] min-[600px]:px-5">
-        {t("discoverSub", lang)}
-        <span className="ml-2 inline-flex items-center rounded-[3px] bg-[#e8f8ef] px-1.5 text-[12px] text-[var(--wx-green)]">
-          {t("track", lang)}
-        </span>
-      </p>
+      <section className="px-4 pb-2 pt-9 min-[600px]:px-5" aria-labelledby="learning-purpose">
+        <h2 id="learning-purpose" className="text-[18px] font-semibold">{t("learningHeading", lang)}</h2>
+        <p className="mt-1 text-[13.5px] leading-relaxed text-[var(--wx-sub)]">{t("learningPurpose", lang)}</p>
+        <ol className="my-3 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-[var(--wx-blue)]">
+          {["learningDiscover", "learningConnect", "learningCreate"].map((key, index) => <li key={key}>{index + 1}. {t(key, lang)}</li>)}
+        </ol>
+        <button type="button" className="min-h-11 rounded-lg bg-[var(--wx-green)] px-4 text-[14px] font-medium text-white" onClick={() => {
+          openConversation("confucius");
+          void send("confucius", PERSONA_MAP.confucius.starters[0][lang]);
+        }}>{t("startQuestion", lang)}</button>
+      </section>
 
       {/* the six */}
       <section className="border-b-8 border-[var(--wx-soft)] px-2 pb-3 pt-2" aria-label={tx("tablePersonas", lang)}>

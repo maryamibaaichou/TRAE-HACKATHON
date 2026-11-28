@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Lang, Persona } from "@/lib/types";
 import { pick } from "@/lib/i18n";
+import { useApp } from "@/lib/store";
 import { getWorkshop, type WorkshopOption, type WorkshopStep } from "@/lib/workshops";
 import { OptionalReview } from "./OptionalReview";
 import { STUDIO_COPY, cardClass, eyebrowClass, factCardClass, ghostButton, nameClass, primaryButton } from "./ui";
@@ -15,14 +16,16 @@ interface Answer {
 /**
  * One shared interactive workshop for Confucius, Napoleon, Du Fu and Ibn Battuta.
  * Choose, get an in-character reaction plus a historical note, and finish with
- * an artefact. No typing, no scores — the persona is a collaborator.
+ * an artefact, with an editable poem and optional discussion of the choices.
  */
 export function ChoiceWorkshop({ persona, lang }: { persona: Persona; lang: Lang }) {
+  const { openConversation, send } = useApp();
   const workshop = getWorkshop(persona.id);
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [pickedId, setPickedId] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
+  const [poemEdits, setPoemEdits] = useState<Partial<Record<Lang, string>>>({});
 
   if (!workshop) return null;
 
@@ -52,6 +55,7 @@ export function ChoiceWorkshop({ persona, lang }: { persona: Persona; lang: Lang
     setAnswers([]);
     setPickedId(null);
     setFinished(false);
+    setPoemEdits({});
   }
 
   const poem =
@@ -161,9 +165,16 @@ export function ChoiceWorkshop({ persona, lang }: { persona: Persona; lang: Lang
               {workshop.finale.title[lang]}
             </h3>
             {poem ? (
-              <p className="mt-4 whitespace-pre-line text-[17px] leading-8 text-[#191919]">
-                {poem}
-              </p>
+              <div className="mt-4">
+                <label className={eyebrowClass} htmlFor="workshop-poem">{STUDIO_COPY.editPoem[lang]}</label>
+                <textarea id="workshop-poem" rows={4} value={poemEdits[lang] ?? poem}
+                  onChange={(event) => setPoemEdits((previous) => ({ ...previous, [lang]: event.target.value }))}
+                  className="mt-2 w-full rounded-md border border-[#E5E5E5] bg-[#F7F7F7] p-3 text-[16px] leading-8" />
+                <details className="mt-2 text-[12px] text-[#888888]">
+                  <summary className="cursor-pointer">{STUDIO_COPY.comparePoem[lang]}</summary>
+                  <p className="mt-2 whitespace-pre-line text-[14px] leading-7">{poem}</p>
+                </details>
+              </div>
             ) : (
               <div className="mt-4">
                 <p className={eyebrowClass}>{STUDIO_COPY.yourChoices[lang]}</p>
@@ -186,7 +197,17 @@ export function ChoiceWorkshop({ persona, lang }: { persona: Persona; lang: Lang
                 {workshop.finale.takeaway[lang]}
               </p>
             </div>
-            <OptionalReview persona={persona} lang={lang} seedText={poem ?? undefined} />
+            <div className="mt-4 rounded-md bg-[#F7F7F7] p-4">
+              <p className={eyebrowClass}>{STUDIO_COPY.reflect[lang]}</p>
+              <p className="mt-2 text-[14px] leading-relaxed">{(workshop.finale.reflection ?? workshop.finale.takeaway)[lang]}</p>
+              <button type="button" className={`${primaryButton} mt-3`} onClick={() => {
+                const choices = answers.map((answer) => answer.option.label[lang]).join("; ");
+                const artefact = poem ? `\n${poemEdits[lang] ?? poem}` : "";
+                openConversation(persona.id);
+                void send(persona.id, `${workshop.title[lang]}: ${choices}${artefact}\n${STUDIO_COPY.discussPrompt[lang]}`);
+              }}>{STUDIO_COPY.discussChoices[lang]}</button>
+            </div>
+            <OptionalReview persona={persona} lang={lang} />
           </div>
         )}
       </div>

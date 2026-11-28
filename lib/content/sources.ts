@@ -334,11 +334,11 @@ const IBN_BATTUTA: SourcedFact[] = [
   ),
   f(
     "ibn-paper",
-    ["“手掌大的纸，盖着苏丹的印”", "“Paper the size of the palm, stamped with the sultan's seal”"],
+    ["《游记》中的纸币", "Paper currency in the Rihla"],
     ["《游记》的中国部分描述了带印玺的纸币。这是旅行文本对元代货币的描述；伊本·白图泰的中国行程细节仍有讨论。", "The China section of the Rihla describes paper currency bearing official seals. This is what the travel text reports about Yuan money; details of Ibn Battuta’s Chinese itinerary remain debated."],
-    ["《游记》吉布译本第4卷", "Rihla, trans. Gibb, vol. IV"],
+    ["《游记》中国部分；具体页码尚未核实", "Rihla, China section; exact page not verified"],
     "约1345",
-    { work: "Travels in Asia and Africa", author: "H. A. R. Gibb (trans.)", locator: "vol. IV, pp. 812–817", url: "https://bridgingcultures-muslimjourneys.org/items/show/84" },
+    { work: "Rihla (The Travels of Ibn Battuta)", locator: "China section; exact edition and page not verified" },
     "primary",
   ),
   f(
