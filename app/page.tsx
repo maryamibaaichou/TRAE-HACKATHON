@@ -1,108 +1,86 @@
-import { Navbar } from "@/components/site/navbar";
-import { Footer } from "@/components/site/footer";
-import { AiDemo } from "@/components/site/ai-demo";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Sparkles, Zap, Shield, Layers } from "lucide-react";
-import Link from "next/link";
+"use client";
 
-const features = [
-  {
-    icon: Zap,
-    title: "Lightning Fast",
-    desc: "Next.js 16 + Turbopack for instant dev feedback and fast production builds.",
-  },
-  {
-    icon: Layers,
-    title: "shadcn/ui Components",
-    desc: "A complete set of accessible, customizable UI components ready to compose.",
-  },
-  {
-    icon: Sparkles,
-    title: "AI-Ready API",
-    desc: "A pre-wired /api/generate route with a mock fallback — plug in any LLM.",
-  },
-  {
-    icon: Shield,
-    title: "Type-Safe",
-    desc: "TypeScript everywhere with strict config and ESLint preconfigured.",
-  },
-];
+import { AppProvider, useApp } from "@/lib/store";
+import { PERSONAS } from "@/lib/personas";
+import { t } from "@/lib/i18n";
 
-export default function HomePage() {
+function Foundation() {
+  const { lang, setLang } = useApp();
+
   return (
-    <div className="flex min-h-screen flex-col">
-      <Navbar />
-
-      <main className="flex-1">
-        {/* Hero */}
-        <section className="container py-20 sm:py-28">
-          <div className="mx-auto max-w-3xl text-center">
-            <Badge variant="secondary" className="mb-4">
-              TRAE AI Coding Hackathon Starter
-            </Badge>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-              Ship your{" "}
-              <span className="bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
-                AI app
-              </span>{" "}
-              in one afternoon.
-            </h1>
-            <p className="mt-6 text-lg text-muted-foreground">
-              A production-ready Next.js starter with Tailwind, shadcn/ui, and a
-              drop-in AI API route. Focus on your idea — the boilerplate is done.
+    <main className="flex-1">
+      <div className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-24">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.42em] text-gold">
+              TimeBridge · {t("appLatin", lang)}
             </p>
-            <div className="mt-8 flex items-center justify-center gap-3">
-              <Button
-                size="lg"
-                nativeButton={false}
-                render={<Link href="#demo" />}
-              >
-                Try the Demo
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                nativeButton={false}
-                render={
-                  <a
-                    href="https://ui.shadcn.com"
-                    target="_blank"
-                    rel="noreferrer"
-                  />
-                }
-              >
-                Docs
-              </Button>
+            <h1 className="mt-3 font-display text-4xl text-ink sm:text-6xl">
+              {t("appName", lang)}
+            </h1>
+            <p className="mt-3 font-display text-lg text-ink-soft">
+              {t("tagline", lang)}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setLang(lang === "zh" ? "en" : "zh")}
+            className="rounded-sm border border-gold/40 px-3 py-1.5 text-xs tracking-[0.2em] text-ink-soft transition-colors hover:border-gold"
+          >
+            {lang === "zh" ? "EN" : "中文"}
+          </button>
+        </div>
+
+        <div className="gold-rule my-10" />
+
+        <p className="max-w-2xl font-display text-xl leading-relaxed text-ink-soft">
+          {lang === "zh"
+            ? "共享基础已就绪：契约、六位人物、双语气质与设计令牌。三个模块正在并行开工。"
+            : "Shared foundation is live: contracts, six personas, bilingual voice and design tokens. Three modules are now in parallel build."}
+        </p>
+
+        <div className="mt-12 grid gap-5 sm:grid-cols-3">
+          {[
+            { k: "navDiscover" as const, owner: "D2" },
+            { k: "navConnect" as const, owner: "D2" },
+            { k: "navCreate" as const, owner: "D3" },
+          ].map((item) => (
+            <div key={item.k} className="paper-panel rounded-sm p-6">
+              <p className="text-[10px] uppercase tracking-[0.32em] text-gold">
+                {item.owner}
+              </p>
+              <h2 className="mt-3 font-display text-2xl">{t(item.k, lang)}</h2>
             </div>
-          </div>
-        </section>
+          ))}
+        </div>
 
-        {/* Features */}
-        <section id="features" className="container py-16">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {features.map((f) => (
-              <Card key={f.title}>
-                <CardContent className="p-6">
-                  <f.icon className="size-8 text-primary" />
-                  <h3 className="mt-4 text-lg font-semibold">{f.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{f.desc}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
+        <div className="mt-12 flex gap-3">
+          {PERSONAS.slice(0, 6).map((p) => (
+            <div
+              key={p.id}
+              className="size-12 overflow-hidden rounded-full border border-gold/40"
+              title={p.name[lang]}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={p.portrait}
+                alt={p.name[lang]}
+                className="size-full object-cover"
+              />
+            </div>
+          ))}
+        </div>
 
-        {/* Demo */}
-        <section className="container py-16">
-          <div className="mx-auto max-w-2xl">
-            <AiDemo />
-          </div>
-        </section>
-      </main>
+        <p className="mt-10 text-xs text-muted">{t("disclaimerShort", lang)}</p>
+      </div>
+    </main>
+  );
+}
 
-      <Footer />
-    </div>
+export default function Page() {
+  return (
+    <AppProvider>
+      <Foundation />
+    </AppProvider>
   );
 }
