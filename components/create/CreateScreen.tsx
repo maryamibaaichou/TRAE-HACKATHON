@@ -7,7 +7,7 @@ import { pick, t } from "@/lib/i18n";
 import { useApp } from "@/lib/store";
 import { ChoiceWorkshop } from "./ChoiceWorkshop";
 import { AdaWorkshop } from "./AdaWorkshop";
-import { WeavingStudio } from "./WeavingStudio";
+import { AjinWorkshop } from "./AjinWorkshop";
 import { STUDIO_COPY, eyebrowClass, nameClass } from "./ui";
 
 /**
@@ -88,10 +88,10 @@ export function CreateScreen({
       <div className="mt-6">
         {persona.id === "ada" ? (
           <AdaWorkshop key={persona.id} persona={persona} lang={lang} />
-        ) : persona.track === "text" ? (
-          <ChoiceWorkshop key={persona.id} persona={persona} lang={lang} />
+        ) : persona.id === "artisan" ? (
+          <AjinWorkshop key={persona.id} persona={persona} lang={lang} />
         ) : (
-          <WeavingStudio persona={persona} lang={lang} />
+          <ChoiceWorkshop key={persona.id} persona={persona} lang={lang} />
         )}
       </div>
     </section>

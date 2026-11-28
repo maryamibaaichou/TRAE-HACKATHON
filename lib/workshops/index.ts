@@ -477,37 +477,3 @@ export function getWorkshop(personaId: PersonaId): Workshop | undefined {
   return WORKSHOPS[personaId];
 }
 
-/** Weaving goals for Ada and A-Jin, checked against the live loom config. */
-export interface WeaveGoal {
-  title: L;
-  objective: L;
-  success: L;
-  target: { motif: "cloud" | "lozenge" | "bird" | "wave" | "star"; warp: number; weft: number; palette?: string };
-}
-
-export const WEAVE_GOALS: Record<"ada" | "artisan", WeaveGoal> = {
-  ada: {
-    title: { zh: "复刻这块打孔卡片", en: "Reproduce this punched card" },
-    objective: {
-      zh: "左边是织好的样本。调整指令，让你的布和它完全一致。",
-      en: "A finished sample on the left. Change the instructions until your cloth matches exactly.",
-    },
-    success: {
-      zh: "完全吻合。机器只听指令，而你已经会写指令了。",
-      en: "An exact match. The machine only obeys instructions — and you can write them now.",
-    },
-    target: { motif: "lozenge", warp: 18, weft: 12 },
-  },
-  artisan: {
-    title: { zh: "锦院的委托", en: "A commission from the weaving house" },
-    objective: {
-      zh: "客人要一段送别的锦：云气纹，蜀锦朱砂色。织对这两样，就能交付。",
-      en: "A client wants a farewell brocade: cloud motif, Shu cinnabar. Get those two right and it is ready to deliver.",
-    },
-    success: {
-      zh: "纹样和丝色都对了。这段锦，可以包起来送人了。",
-      en: "Motif and colour are both right. This cloth can be wrapped and given away.",
-    },
-    target: { motif: "cloud", warp: 16, weft: 16, palette: "cinnabar" },
-  },
-};
