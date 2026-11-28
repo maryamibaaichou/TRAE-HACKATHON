@@ -35,7 +35,7 @@ function greetingFor(id: PersonaId, lang: Lang): ChatMessage {
     role: "persona",
     personaId: id,
     text: p.greeting[lang],
-    createdAt: Date.now(),
+    createdAt: 0,
   };
 }
 
@@ -51,7 +51,7 @@ function seedConversations(lang: Lang): Conversations {
         lang === "zh"
           ? "诸位远客，先通姓名，再论是非。"
           : "Let us give names before we argue.",
-      createdAt: Date.now(),
+      createdAt: 0,
     },
     {
       id: "greet-group-2",
@@ -61,7 +61,7 @@ function seedConversations(lang: Lang): Conversations {
         lang === "zh"
           ? "我带了一叠打孔卡片。有人会说这是编织。"
           : "I brought a deck of punched cards. Someone will call it knitting.",
-      createdAt: Date.now(),
+      createdAt: 0,
     },
     {
       id: "greet-group-3",
@@ -71,7 +71,7 @@ function seedConversations(lang: Lang): Conversations {
         lang === "zh"
           ? "那就把它记作一个补给问题。"
           : "Then log it as a supply problem.",
-      createdAt: Date.now(),
+      createdAt: 0,
     },
   ];
   return out;
