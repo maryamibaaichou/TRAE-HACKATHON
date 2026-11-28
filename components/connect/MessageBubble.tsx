@@ -12,7 +12,7 @@ const ALIASES: [string, Persona][] = PERSONAS.flatMap((p) => {
   return [...names].filter((n) => n.length >= 2).map((n) => [n, p] as [string, Persona]);
 });
 const ALIAS_MAP = new Map(ALIASES);
-const LINE_RE = /^\s*([^—–:：\-]{1,28}?)\s*(?:——|—|–|-|:|：)\s*(.+)$/;
+const LINE_RE = /^\s*(.{1,60}?)\s*(?:——|—|–|:|：|\s-\s)\s*(.+)$/;
 const MENTION_RE = new RegExp(`(@(?:${ALIASES.map(([n]) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")}))`, "g");
 
 /** Split a group-room reply ("Name — line" per speaker) into one turn per persona. */
