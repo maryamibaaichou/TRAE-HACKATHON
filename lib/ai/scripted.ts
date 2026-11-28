@@ -47,7 +47,6 @@ const SCRIPTED: Record<PersonaId, { beats: Beat[]; fallback: Beat }> = {
           en: "Ren recurs throughout the Analects, tied to loving others and to self-restraint in ritual — not a single slogan.",
         },
         mood: "warm",
-        factId: "conf-1",
         followUps: [
           { zh: "如果对方不领情呢？", en: "What if they refuse the kindness?" },
           { zh: "仁和礼，哪个在先？", en: "Ren or ritual — which comes first?" },
@@ -271,8 +270,8 @@ const SCRIPTED: Record<PersonaId, { beats: Beat[]; fallback: Beat }> = {
     ],
     fallback: {
       text: {
-        zh: "你方才那句话里，有一个画面我一直没忘。它是什么颜色的？先别解释，只说颜色和声音。",
-        en: "There is an image in your last sentence I cannot forget. What colour is it? Do not explain — just the colour and the sound.",
+        zh: "你方才那句话里，有一个画面我一直没忘。它是什么颜色的？先别解释颜色，只说声音——是楼道的灯在响，还是水在滴。细节会替你走到道理前面。",
+        en: "There is an image in your last sentence I cannot forget. What colour is it? Do not explain — just the sound: a stairwell light clicking, or water dripping. The detail will reach the meaning before you do.",
       },
       mood: "curious",
       followUps: [
@@ -830,7 +829,6 @@ export function scriptedStudio(
   const lower = draft.toLowerCase();
 
   let bonus = 0;
-  const notes: string[] = [];
 
   const hasDigit = /\d/.test(draft);
   const hasConcrete = /[，。].{0,6}(灯|水|手|门|碗|雨|线|盐|面包|桌|杯|鞋|窗|伞|菜|汤)/.test(draft);
@@ -860,26 +858,70 @@ export function scriptedStudio(
   const base = lengthScore(draft) + bonus;
   const score = Math.max(52, Math.min(94, base));
 
-  if (chars < 30) {
-    notes.push(zh ? copy.thin : "This is still a sketch. Add one concrete thing and one move.");
-  } else if (hasDigit || hasConcrete) {
-    notes.push(zh ? copy.concrete : "The concrete detail is doing real work — keep it and cut one abstraction.");
-  } else {
-    notes.push(zh ? copy.voice : "The voice is close; give it one object to hold.");
-  }
+  const specificityComment = zh
+    ? chars < 30
+      ? copy.thin
+      : hasDigit || hasConcrete
+        ? copy.concrete
+        : copy.voice
+    : chars < 30
+      ? "Still a sketch. Add one concrete object before asking for meaning."
+      : hasDigit || hasConcrete
+        ? "That concrete detail is doing real work. Keep it and cut one abstraction."
+        : "The voice is close. Give it one object to hold.";
+
+  const constraintComment = (() => {
+    if (persona.id === "dufu") {
+      const lines = draft.split("\n").filter((l) => l.trim()).length;
+      return lines === 3
+        ? zh
+          ? "三行成立，结构干净。"
+          : "Three lines — the structure holds."
+        : zh
+          ? "不是三行。数一数，再删。"
+          : "Not three lines. Count, then cut.";
+    }
+    if (persona.id === "napoleon") {
+      const measures = (lower.match(/第[一二三]条|article\s*(i{1,3}|[123])/g) || []).length;
+      if (measures < 3) {
+        return zh ? "措施不足三条，或编号不清。" : "Fewer than three clear measures.";
+      }
+      return /代价|cost/.test(lower)
+        ? zh
+          ? "三条措施与代价都写到了，可以执行。"
+          : "Three measures and a cost — this could be enforced."
+        : zh
+          ? "缺一条代价。没有代价的法令不会被执行。"
+          : "No cost named. A decree without a cost is not enforced.";
+    }
+    if (persona.id === "confucius") {
+      const gesture = /(递|让|等|问|hand|yield|wait|ask)/i.test(draft);
+      return gesture
+        ? zh
+          ? "动作出现了，结尾也留了问。"
+          : "A gesture appears, and the ending leaves a question."
+        : zh
+          ? "还缺一个具体动作：递、让、等、问。"
+          : "Add one gesture: hand over, yield, wait, ask.";
+    }
+    return /(以为|原以为|assumed|thought)/i.test(draft)
+      ? zh
+        ? "结尾承认了误解，这是旅行者的诚实。"
+        : "The ending admits a misjudgement — that is a traveller's honesty."
+      : zh
+        ? "结尾还没有承认误解。"
+        : "The ending does not yet admit a misjudgement.";
+  })();
+
+  const voiceComment = zh
+    ? copy.voice
+    : "The persona's voice is recognisable; trim one abstraction and let the last line do less.";
 
   const criteria = copy.criteria.map((label, i) => ({
     label,
     score: Math.max(45, Math.min(96, score + (i === 0 ? 2 : i === 2 ? -3 : 0))),
-    comment: zh ? notes[0] : notes[0],
+    comment: i === 0 ? specificityComment : i === 1 ? constraintComment : voiceComment,
   }));
-
-  if (persona.id === "dufu" && draft.split("\n").filter((l) => l.trim()).length !== 3) {
-    criteria[1].comment = zh ? "不是三行。数一数，再删。" : "Not three lines. Count, then cut.";
-  }
-  if (persona.id === "napoleon" && !/代价|cost/i.test(lower)) {
-    criteria[2].comment = zh ? "没有写代价。法令会停在纸上。" : "No cost named. The decree dies on paper.";
-  }
 
   return {
     score,

@@ -21,15 +21,15 @@ Owners: **D1** = AI/Content/Integration · **D2** = Frontend/Social · **D3** = 
 
 | # | Feature | Files | Status |
 | --- | --- | --- | --- |
-| A1 | Persona prompt builder (6 voices) | `lib/ai/prompt.ts` | wip |
-| A2 | Provider adapter + JSON repair | `lib/ai/provider.ts` | wip |
-| A3 | One chat engine, group mode, validation | `lib/ai/engine.ts` | todo |
-| A4 | Scripted fallback, labelled | `lib/ai/scripted.ts` | todo |
-| A5 | `POST /api/chat` + status | `app/api/chat/route.ts` | todo |
-| A6 | `POST /api/studio` critique | `app/api/studio/route.ts` | todo |
-| A7 | Memory extraction / prompt injection | `lib/memory.ts`, `lib/store.tsx` | wip |
+| A1 | Persona prompt builder (6 voices) | `lib/ai/prompt.ts` | done |
+| A2 | Provider adapter + JSON repair | `lib/ai/provider.ts` | done |
+| A3 | One chat engine, group mode, validation | `lib/ai/engine.ts` | done |
+| A4 | Scripted fallback, labelled | `lib/ai/scripted.ts` | done |
+| A5 | `POST /api/chat` + status | `app/api/chat/route.ts` | done |
+| A6 | `POST /api/studio` critique | `app/api/studio/route.ts` | done |
+| A7 | Memory extraction / prompt injection | `lib/memory.ts`, `lib/store.tsx` | wip (browser pass pending) |
 | A8 | Fact-card discipline + disclaimers | `lib/personas.ts`, `lib/i18n.ts` | done |
-| A9 | Unit tests: engine fallback, memory, weaving | `tests/*` | todo |
+| A9 | Unit tests: engine live/fallback, memory, personas | `tests/*` | done (weaving test belongs to D3) |
 | A10 | Integration, conflict resolution, submission | repo-wide | todo |
 
 ## D2 — Frontend & social experience (`feat/social-experience`)
