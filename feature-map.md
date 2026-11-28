@@ -57,7 +57,7 @@ Owners: **D1** = AI/Content/Integration · **D2** = Frontend/Social · **D3** = 
 | C4 | Deterministic weaving engine | `lib/weaving/index.ts` | done |
 | C5 | Weaving canvas (SVG threads, palette, motif) | `components/create/WeavingStudio.tsx` | done |
 | C6 | Punch cards + lift plan visualisation | `components/create/PunchCards.tsx` | done |
-| C7 | Ada ⇄ A-Jin framing switch | `components/create/WeavingStudio.tsx` | done |
+| C7 | Ada: three-level punched-card puzzle (instructions, data, debugging) | `components/create/AdaWorkshop.tsx`, `lib/workshops/ada.ts` | done |
 | C8 | Save pattern (PNG/SVG download) | `components/create/WeavingStudio.tsx` | done |
 | C9 | Studio integration with chat (optional "take it to the studio") | `components/create/*` | todo |
 
