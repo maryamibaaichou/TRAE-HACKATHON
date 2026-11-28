@@ -76,6 +76,20 @@ describe("live inference path (mocked provider)", () => {
     expect(zh.contextCard?.body).toBe(curated.body.zh);
   });
 
+  it("accepts an English answer containing a remembered Chinese name", async () => {
+    const reply = "Your name is 林桥 — you introduced yourself as 我叫林桥. What are you studying?";
+    const fetchMock = vi.fn(async () => completion({ reply, mood: "warm" }));
+    const result = await live(fetchMock, null, "en");
+    expect(result.source).toBe("live");
+    expect(result.reply).toBe(reply);
+  });
+
+  it("rejects a Chinese direct reply when English was requested", async () => {
+    const fetchMock = vi.fn(async () => completion({ reply: "你叫林桥，你是成都的大学生。今天想聊些什么？" }));
+    const result = await live(fetchMock, null, "en");
+    expect(result.source).toBe("scripted");
+  });
+
   it("never shows a fact card written by the model", async () => {
     const fetchMock = vi.fn(async () =>
       completion({

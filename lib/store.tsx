@@ -178,6 +178,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           out[p.id] = [greetingFor(p.id, next)];
         }
       }
+      const group = out.group;
+      if (group?.every((message) => message.id.startsWith("greet-"))) {
+        out.group = seedConversations(next).group;
+      }
       return out;
     });
   }, []);
@@ -239,7 +243,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as ChatResult;
       // The thread was reset while this request was in flight: discard the reply.
-      if (epochRef.current[target] !== epoch) return;
+      if ((epochRef.current[target] ?? 0) !== epoch) return;
 
       const personaMsg: ChatMessage = {
         id: uid(),
@@ -259,7 +263,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       commit(target, [...(convRef.current[target] ?? []), personaMsg]);
       setSource(data.source);
     } catch {
-      if (epochRef.current[target] !== epoch) return;
+      if ((epochRef.current[target] ?? 0) !== epoch) return;
       const fallback: ChatMessage = {
         id: uid(),
         role: "persona",
@@ -271,7 +275,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       commit(target, [...(convRef.current[target] ?? []), fallback]);
     } finally {
       // Do not clear "thinking" for a newer request started after a reset.
-      if (epochRef.current[target] === epoch) {
+      if ((epochRef.current[target] ?? 0) === epoch) {
         setThinking((prev) => ({ ...prev, [target]: false }));
       }
     }

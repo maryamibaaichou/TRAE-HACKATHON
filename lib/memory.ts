@@ -83,6 +83,11 @@ const EXTRACTORS: Extractor[] = [
     group: 1,
   },
   {
+    re: /\bI(?:'m| am) a student in\s+([^.,!?;，。！？；]{1,32})/i,
+    label: { zh: "所在", en: "Based in" },
+    group: 1,
+  },
+  {
     re: /我(?:喜欢|热爱|最爱)\s*([^，。,.!?！？]{1,30})/,
     label: { zh: "喜欢", en: "Likes" },
     group: 1,

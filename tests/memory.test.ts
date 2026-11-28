@@ -53,6 +53,7 @@ describe("memory extraction (English)", () => {
     expect(extractMemory("I like weaving and old maps")?.label.en).toBe("Likes");
     expect(extractMemory("I'm from Chengdu")?.value).toBe("Chengdu");
     expect(extractMemory("I live in Beijing")?.label.en).toBe("Based in");
+    expect(extractMemory("I'm a student in Chengdu.")?.value).toBe("Chengdu");
   });
 
   it("returns null for small talk", () => {

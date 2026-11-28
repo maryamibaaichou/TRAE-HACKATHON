@@ -131,7 +131,7 @@ export function buildChatUser(
 Conversation so far:
 ${turns}
 
-Reply as the persona to the USER's last message.`;
+Reply as the persona to the USER's last message. Answer only in ${languageName(lang)}, even when earlier turns use another language. User names may retain their original spelling.`;
 }
 
 export function buildGroupSystem(lang: Lang): string {
@@ -144,7 +144,7 @@ export function buildGroupSystem(lang: Lang): string {
   ).join("\n");
 
   const factIds = PERSONAS.flatMap((p) =>
-    p.facts.map((f) => factLine(p.id, f.id, f.title.en)),
+    p.facts.map((f) => factLine(p.id, f.id, `${f.title.en}: ${f.body.en}`)),
   ).join("\n");
 
   return `You are the moderator of a fictional round table called "The Room Across Centuries" in an educational app.
@@ -179,7 +179,7 @@ export function buildGroupUser(
     })
     .join("\n");
   const mem = memory?.length ? `\nUser memory: ${memory.join("; ")}` : "";
-  return `UI language: ${languageName(lang)}${mem}\n\nRoom transcript:\n${turns}\n\nContinue the conversation.`;
+  return `UI language: ${languageName(lang)}${mem}\n\nRoom transcript:\n${turns}\n\nContinue the conversation. Answer only in ${languageName(lang)}, even when earlier turns use another language.`;
 }
 
 export function buildStudioSystem(persona: Persona, lang: Lang): string {

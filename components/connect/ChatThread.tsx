@@ -187,6 +187,7 @@ export function ChatThread({ target }: { target: ChatTarget }) {
           />
           <button
             type="submit"
+            aria-label={t("send", lang)}
             disabled={thinking || !draft.trim()}
             className="inline-flex h-[44px] items-center gap-1.5 rounded-sm bg-gold px-4 font-display text-[15px] text-[#fffaf0] transition-colors duration-200 hover:bg-[#9a7234] disabled:cursor-not-allowed disabled:opacity-45"
           >

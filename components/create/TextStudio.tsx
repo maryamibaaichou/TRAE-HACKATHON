@@ -19,8 +19,8 @@ import {
 
 function limitFrom(constraints: { zh: string; en: string }[], lang: Lang): number {
   for (const constraint of constraints) {
-    const match = pick(constraint, lang).match(/\d+/);
-    if (match) return Number(match[0]);
+    const match = pick(constraint, lang).match(/\d+/g);
+    if (match) return Math.max(...match.map(Number));
   }
   return 0;
 }

@@ -95,7 +95,7 @@ function matchesLanguage(text: string, lang: Lang): boolean {
   const cjk = (text.match(/[\u4e00-\u9fff]/g) ?? []).length;
   const latin = (text.match(/[A-Za-z]/g) ?? []).length;
   if (lang === "zh") return cjk >= 4 && cjk >= latin * 0.15;
-  return cjk <= 4 || cjk < latin * 0.08;
+  return cjk <= 6 || cjk < latin * 0.25;
 }
 
 /* ---------------------------------------------------------- curated facts */
