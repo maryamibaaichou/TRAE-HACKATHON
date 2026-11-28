@@ -214,6 +214,19 @@ describe("live inference path (mocked provider)", () => {
     expect(result.contextCard?.title).toBe(PERSONA_MAP.napoleon.facts[1].title.en);
   });
 
+  it("removes registry ids from group prose while retaining its curated card", async () => {
+    vi.stubEnv("OPENAI_API_KEY", "test-key");
+    vi.stubGlobal("fetch", vi.fn(async () => completion({
+      reply: "Confucius — Let us hear both students (confucius:conf-tuition, confucius:conf-same-question).\nNapoleon Bonaparte — Citizen, compare the measures (napoleon:nap-metre, napoleon:nap-spy).",
+      factRef: "confucius:conf-tuition",
+    })));
+    const result = await runChat({ target: "group", lang: "en", history: [{ role: "user", text: "Discuss learning" }] });
+    expect(result.source).toBe("live");
+    expect(result.reply).not.toMatch(/conf-tuition|conf-same-question|nap-metre|nap-spy|\(\s*,/);
+    expect(result.reply.split("\n")).toHaveLength(2);
+    expect(result.contextCard?.title).toBe(PERSONA_MAP.confucius.facts.find((fact) => fact.id === "conf-tuition")!.title.en);
+  });
+
   it("accepts a plain-prose reply when the model skips the JSON contract", async () => {
     const fetchMock = vi.fn(async () => completion("The poet answers without any JSON at all."));
     const result = await live(fetchMock, null);

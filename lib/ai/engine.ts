@@ -46,6 +46,9 @@ export class ValidationError extends Error {
 const URL_RE = /(?:https?:\/\/|www\.)\s*\S+/gi;
 /** Fact ids such as "[nap-2]" belong in factRef, never in spoken text. */
 const FACT_ID_RE = /\s*\[\s*(?:[a-z]+-)?[a-z]+-\d+\s*\]/gi;
+const KNOWN_FACT_ID_RE = new RegExp(`\\b(?:${Object.values(PERSONA_MAP).flatMap((persona) =>
+  persona.facts.map((fact) => `(?:${persona.id}:)?${fact.id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`),
+).sort((a, b) => b.length - a.length).join("|")})\\b`, "gi");
 
 function reject(kind: "chat" | "group" | "studio", reason: string): null {
   // Server-side only, no content: makes a silent fallback diagnosable.
@@ -58,6 +61,8 @@ function scrub(text: string): string {
   return text
     .replace(URL_RE, "")
     .replace(FACT_ID_RE, "")
+    .replace(KNOWN_FACT_ID_RE, "")
+    .replace(/\(\s*[,;，；\s]*\)|\[\s*[,;，；\s]*\]/g, "")
     .split("\n")
     .map((line) => line.replace(/[ \t]{2,}/g, " ").trimEnd())
     .join("\n")
@@ -169,7 +174,9 @@ interface NormalizedChat {
 
 /** Accepts either the contracted JSON object or a bare prose reply. */
 function readChatPayload(text: string): NormalizedChat | null {
-  const bare = scrub(text.replace(/^```(?:json)?/i, "").replace(/```$/, ""));
+  // Parse the contract before scrubbing prose, so factRef remains available to
+  // the curated resolver even when the same token is removed from dialogue.
+  const bare = text.replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
   // A double-encoded reply arrives as a quoted JSON string; unwrap it.
   if (/^".{1,1200}"$/.test(bare)) {
     try {
@@ -195,8 +202,9 @@ function readChatPayload(text: string): NormalizedChat | null {
     };
   }
   // Tolerate a model that answered in plain prose instead of JSON.
-  if (!bare || /[{}]/.test(bare) || bare.length > MAX_REPLY) return null;
-  return { reply: bare, mood: "curious", followUps: [] };
+  const prose = scrub(bare);
+  if (!prose || /[{}]/.test(prose) || prose.length > MAX_REPLY) return null;
+  return { reply: prose, mood: "curious", followUps: [] };
 }
 
 function tidyDirectReply(reply: string, persona: PersonaId): string {
