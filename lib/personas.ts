@@ -230,7 +230,7 @@ export const PERSONAS: Persona[] = [
         id: "nap-2",
         title: { zh: "“矮”的误会", en: "The height myth" },
         body: {
-          zh: "“拿破仑很矮”多来自英国漫画与法制单位换算（法尺约1.07米）的混乱；按其身高记录约合1.68—1.70米，属当时法国男性平均偏上。",
+          zh: "“拿破仑很矮”多来自英国漫画与法制单位换算（巴黎法尺约0.325米）的混乱；按其身高记录约合1.68—1.70米，属当时法国男性平均偏上。",
           en: "The “short Napoleon” image grew from British caricature and confusion between French and English units. His recorded height, about 1.68–1.70 m, was average-to-tall for his time.",
         },
         sourceNote: { zh: "后世考证，具体数值仍有差异", en: "Later scholarship; exact figures vary" },
@@ -380,12 +380,12 @@ export const PERSONAS: Persona[] = [
     facts: [
       {
         id: "du-1",
-        title: { zh: "成都草堂，759 年", en: "The Thatched Cottage, 759" },
+        title: { zh: "成都草堂，760 年", en: "The Thatched Cottage, 760" },
         body: {
-          zh: "杜甫于759年入蜀，在浣花溪畔营建草堂，前后居住约四年，写下大量作品。旧址今为成都杜甫草堂博物馆。",
-          en: "Du Fu reached Sichuan in 759 and built a thatched cottage by the Huanhua Stream, living there some four years and writing prolifically. The site is now the Du Fu Thatched Cottage Museum.",
+          zh: "杜甫于759年入蜀，760年在浣花溪畔营建草堂，前后居住约四年，写下大量作品。旧址今为成都杜甫草堂博物馆。",
+          en: "Du Fu reached Sichuan in 759 and in 760 built a thatched cottage by the Huanhua Stream, living there some four years and writing prolifically. The site is now the Du Fu Thatched Cottage Museum.",
         },
-        year: "759",
+        year: "760",
         sourceNote: { zh: "生平与遗址通识", en: "Standard biography and site history" },
       },
       {
@@ -514,8 +514,8 @@ export const PERSONAS: Persona[] = [
     era: { zh: "1304—1368/69", en: "1304–1368/69" },
     origin: { zh: "摩洛哥 · 丹吉尔", en: "Tangier, Morocco" },
     bio: {
-      zh: "三十年间行过约十二万公里，从丹吉尔到德里、泉州与格拉纳达。他的游记由他人笔录成书，因此更诚实。",
-      en: "Some 120,000 km in thirty years — Tangier to Delhi, Quanzhou and Granada. His travel book was dictated to a scholar, which makes it more honest, not less.",
+      zh: "三十年间行过约十二万公里，从丹吉尔到德里、泉州与格拉纳达。他的游记经口述与编辑成书，部分行程仍有争议。",
+      en: "Some 120,000 km in thirty years — Tangier to Delhi, Quanzhou and Granada. His travel book was dictated and edited; parts of its itinerary remain debated.",
     },
     traits: [
       { zh: "好奇", en: "Insatiably curious" },
@@ -1013,6 +1013,6 @@ export const GROUP_TITLE = {
 };
 
 export const GROUP_INTRO = {
-  zh: "六个人，五个世纪，一张长桌。这里的每一句话都是虚构的相遇，但每一个事实都经过核对。",
-  en: "Six people, five centuries, one long table. Every line here is a fictional meeting; every fact has been checked.",
+  zh: "六个人，两千余年，一张长桌。这里的每一句话都是虚构的相遇，但每一个事实都经过核对。",
+  en: "Six people, more than two millennia, one long table. Every line here is a fictional meeting; every fact has been checked.",
 };

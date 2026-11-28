@@ -29,8 +29,8 @@ export const UI: Dict = {
 
   discoverTitle: { zh: "发现", en: "Discover" },
   discoverSub: {
-    zh: "跨越五个世纪的动态。点赞、追问，或者只是看看他们在想什么。",
-    en: "Five centuries of moments. Like, ask, or simply see what they are thinking.",
+    zh: "跨越两千余年的动态。点赞、追问，或者只是看看他们在想什么。",
+    en: "More than two millennia of moments. Like, ask, or simply see what they are thinking.",
   },
   contextCard: { zh: "史实卡片", en: "Fact card" },
   likes: { zh: "次共鸣", en: "resonances" },
@@ -47,7 +47,7 @@ export const UI: Dict = {
   },
   conversations: { zh: "会话", en: "Conversations" },
   groupRoom: { zh: "跨越时空的会客厅", en: "The Room Across Centuries" },
-  groupSub: { zh: "六人 · 五个世纪", en: "Six voices · five centuries" },
+  groupSub: { zh: "六人 · 两千余年", en: "Six voices · more than two millennia" },
   dmSub: { zh: "私聊", en: "Direct" },
   typeMessage: { zh: "写下你的问题……", en: "Write your question…" },
   send: { zh: "发送", en: "Send" },
@@ -58,8 +58,8 @@ export const UI: Dict = {
     en: "No shared memory yet. Tell them your name, or what you care about.",
   },
   memoryHint: {
-    zh: "这些细节会随对话带入下一次回信，只保存在你的浏览器里。",
-    en: "These details travel into the next reply, stored only in your browser.",
+    zh: "这些细节保存在你的浏览器里，并随后续请求发送给模型；你可以随时清空。",
+    en: "Saved in this browser and sent to the model with later requests. You can clear them at any time.",
   },
   memoryClear: { zh: "清空记忆", en: "Clear memory" },
   memorySaved: { zh: "已记住", en: "Remembered" },
@@ -67,8 +67,8 @@ export const UI: Dict = {
   scripted: { zh: "剧本演示模式", en: "Scripted demo" },
   live: { zh: "实时推理", en: "Live inference" },
   scriptedNote: {
-    zh: "当前未配置模型密钥，回复来自经过校对的情景脚本——所有史实卡片仍然有效。",
-    en: "No model key configured. Replies come from a reviewed scenario script — the fact cards remain valid.",
+    zh: "实时模型当前不可用，此回复来自预设情景脚本；史实卡片取自整理的人物资料。",
+    en: "Live inference is unavailable for this reply. It uses a scripted scenario and curated historical context.",
   },
   liveNote: {
     zh: "回复由共享 AI 引擎实时生成，围绕人物设定与下方史实卡片。",

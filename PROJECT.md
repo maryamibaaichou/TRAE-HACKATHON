@@ -1,7 +1,7 @@
 # TIMEBRIDGE · 时空知己
 
 > History without borders.
-> A premium, fictional historical social network where six figures across five centuries talk, misunderstand each other, and make things with the user.
+> A premium, fictional historical social network where six figures across more than two millennia talk, misunderstand each other, and make things with the user.
 
 Track: **屏幕里的故人 — Interactive AI Humanities Experience**
 Team: Sichuan University TRAE Hackathon · 3 developers
@@ -11,7 +11,7 @@ Status: foundation published · modules in parallel development
 
 ## 1. The product in one paragraph
 
-Students do not lack historical facts; they lack **connection** between civilisations and discoveries. TimeBridge turns history into a social feed you can enter: you scroll a WeChat-style feed of Confucius, Napoleon, Du Fu, Ibn Battuta, Ada Lovelace and a fictional Han-era Chengdu weaver; you open a chat where they answer in character, misunderstand your century, and leave a checked **fact card** behind; and you make something with them in one reusable studio — a text challenge or an interactive weaving engine that links Han drawlooms to Jacquard punch cards and computation.
+Students do not lack historical facts; they lack **connection** between civilisations and discoveries. TimeBridge turns history into a social feed you can enter: you scroll a WeChat-style feed of Confucius, Napoleon, Du Fu, Ibn Battuta, Ada Lovelace and a fictional Han-era Chengdu weaver; you open a chat where they answer in character, misunderstand your century, and leave a checked **fact card** behind; and you make something with them in one reusable studio — a text challenge or an interactive weaving engine that compares Han pattern weaving with Jacquard punch cards and computation.
 
 Every historical conversation is a **fictional interpretation**, labelled in the UI. Fact cards name their basis and never invent citations.
 

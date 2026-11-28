@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/sonner";
 export const metadata: Metadata = {
   title: "时空知己 · TimeBridge",
   description:
-    "A fictional historical social network where six figures across five centuries talk, disagree and create with you. 屏幕里的故人 · 交互式 AI 人文体验。",
+    "A fictional historical social network where six figures across more than two millennia talk, disagree and create with you. 屏幕里的故人 · 交互式 AI 人文体验。",
 };
 
 export default function RootLayout({

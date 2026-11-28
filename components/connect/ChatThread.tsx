@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { RotateCcw, Send } from "lucide-react";
-import type { ChatTarget, L } from "@/lib/types";
+import type { ChatTarget, L, Lang } from "@/lib/types";
 import { PERSONAS, PERSONA_MAP, GROUP_INTRO } from "@/lib/personas";
 import { useApp, GROUP_TITLE } from "@/lib/store";
 import { pick, t } from "@/lib/i18n";
@@ -10,8 +10,7 @@ import { Avatar, AvatarStack } from "@/components/discover/Portrait";
 import { MessageBubble } from "@/components/connect/MessageBubble";
 import { GROUP_STARTERS, tx } from "@/components/shell/copy";
 
-function SourceBadge() {
-  const { lang, source } = useApp();
+function SourceBadge({ lang, source }: { lang: Lang; source?: "live" | "scripted" }) {
   if (!source) return null;
   const live = source === "live";
   return (
@@ -28,8 +27,9 @@ function SourceBadge() {
 }
 
 export function ChatThread({ target }: { target: ChatTarget }) {
-  const { lang, source, messagesFor, send, isThinking, resetConversation } = useApp();
+  const { lang, messagesFor, send, isThinking, resetConversation } = useApp();
   const messages = messagesFor(target);
+  const source = [...messages].reverse().find((message) => message.source)?.source;
   const thinking = isThinking(target);
   const persona = target === "group" ? null : PERSONA_MAP[target];
   const [draft, setDraft] = useState("");
@@ -77,7 +77,7 @@ export function ChatThread({ target }: { target: ChatTarget }) {
             {persona ? `${pick(persona.era, lang)} · ${pick(persona.origin, lang)}` : t("groupSub", lang)}
           </p>
         </div>
-        <SourceBadge />
+        <SourceBadge lang={lang} source={source} />
         <button
           type="button"
           onClick={() => resetConversation(target)}
