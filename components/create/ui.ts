@@ -19,6 +19,12 @@ export const STUDIO_COPY = {
   yourChoices: { zh: "你的选择", en: "Your choices" },
   writeOwn: { zh: "想自己写一句？请 TA 点评", en: "Prefer your own words? Ask for a reading" },
   historyNote: { zh: "史实注脚", en: "Historical note" },
+  target: { zh: "目标纹样", en: "Target cloth" },
+  yourMachine: { zh: "你的机器", en: "Your machine" },
+  nextLevel: { zh: "下一关", en: "Next level" },
+  seeEnding: { zh: "看结语", en: "Read the ending" },
+  pickCard: { zh: "选一张卡，让机器跑", en: "Pick a card and run the machine" },
+  pickThread: { zh: "换一批丝", en: "Change the thread" },
   noResult: { zh: "还没有点评。写完草稿，请 TA 读一读。", en: "No critique yet. Write a draft and ask for a reading." },
 } satisfies Record<string, L>;
 
