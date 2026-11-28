@@ -27,7 +27,7 @@ Owners: **D1** = AI/Content/Integration · **D2** = Frontend/Social · **D3** = 
 | A4 | Scripted fallback, labelled | `lib/ai/scripted.ts` | done |
 | A5 | `POST /api/chat` + status | `app/api/chat/route.ts` | done |
 | A6 | `POST /api/studio` critique | `app/api/studio/route.ts` | done |
-| A7 | Memory extraction / prompt injection | `lib/memory.ts`, `lib/store.tsx` | wip (browser pass pending) |
+| A7 | Memory extraction / prompt injection / reset-safe threads | `lib/memory.ts`, `lib/store.tsx` | done (browser pass pending) |
 | A8 | Fact-card discipline + disclaimers | `lib/personas.ts`, `lib/i18n.ts` | done |
 | A9 | Unit tests: engine live/fallback, memory, personas | `tests/*` | done (weaving test belongs to D3) |
 | A10 | Integration, conflict resolution, submission | repo-wide | todo |

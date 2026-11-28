@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PERSONAS, PERSONA_MAP } from "@/lib/personas";
+import { RUBRIC } from "@/lib/ai/prompt";
 import { scriptedChat, scriptedStudio } from "@/lib/ai/scripted";
 import type { Lang } from "@/lib/types";
 
@@ -24,8 +25,7 @@ describe("scripted chat fallback", () => {
   it("uses persona-specific facts, not invented ones", () => {
     const result = scriptedChat("napoleon", "你真的很矮吗", "en");
     expect(result.contextCard?.title).toContain("height");
-    const persona = PERSONA_MAP.napoleon;
-    const titles = persona.facts.map((f) => f.title.en);
+    const titles = PERSONA_MAP.napoleon.facts.map((f) => f.title.en);
     expect(titles).toContain(result.contextCard?.title);
   });
 
@@ -39,8 +39,7 @@ describe("scripted chat fallback", () => {
   it("returns a multi-voice group room with disagreement", () => {
     const result = scriptedChat("group", "What do you think about AI?", "en");
     expect(result.speakerId).toBe("group");
-    const lines = result.reply.split("\n");
-    expect(lines.length).toBeGreaterThanOrEqual(3);
+    expect(result.reply.split("\n").length).toBeGreaterThanOrEqual(3);
     expect(result.reply).toContain("Confucius");
     expect(result.reply).toContain("Ada Lovelace");
     expect(result.followUps).toHaveLength(3);
@@ -49,6 +48,42 @@ describe("scripted chat fallback", () => {
   it("does not pretend to be live inference", () => {
     const result = scriptedChat("confucius", "hello", "en");
     expect(result.source).toBe("scripted");
+  });
+});
+
+describe("scripted keyword matching", () => {
+  it("does not match short Latin keys inside longer words", () => {
+    // "said" must not trigger the "ai" beat.
+    const result = scriptedChat("confucius", "I said hello to my neighbour", "en");
+    expect(result.reply).toContain("in a hurry");
+    expect(result.contextCard).toBeUndefined();
+  });
+
+  it('does not match "war" inside "warm"', () => {
+    const result = scriptedChat("napoleon", "It was warm yesterday", "en");
+    expect(result.reply).not.toContain("Ambition");
+  });
+
+  it("matches inflected forms at word boundaries", () => {
+    const result = scriptedChat("napoleon", "Were you defeated at Waterloo?", "en");
+    expect(result.reply).toContain("mud");
+  });
+
+  it("prefers the strongest beat over the first listed one", () => {
+    const result = scriptedChat("dufu", "How do I write a poem?", "en");
+    expect(result.reply).toContain("most concrete thing");
+  });
+
+  it("routes the group room by topic", () => {
+    const ai = scriptedChat("group", "What do you think about AI?", "en");
+    expect(ai.reply).toContain("calculate");
+    const food = scriptedChat("group", "我们今天去食堂吃饭", "zh");
+    expect(food.reply).toContain("市场");
+  });
+
+  it("falls back when nothing matches", () => {
+    const result = scriptedChat("ibnbattuta", "Nice weather today", "en");
+    expect(result.reply).toContain("opens first");
   });
 });
 
@@ -70,6 +105,22 @@ describe("scripted studio critique", () => {
       }
     },
   );
+
+  it.each(PERSONAS.map((p) => [p.id, p] as const))(
+    "%s shows rubric labels in the UI language",
+    (id, persona) => {
+      const en = scriptedStudio(persona, "A draft long enough to be reviewed properly.", "en");
+      expect(en.criteria.map((c) => c.label)).toEqual(RUBRIC[id].map((l) => l.en));
+      const zh = scriptedStudio(persona, "这一段草稿已经足够长，可以认真评一评了。", "zh");
+      expect(zh.criteria.map((c) => c.label)).toEqual(RUBRIC[id].map((l) => l.zh));
+    },
+  );
+
+  it("gives English feedback with no Chinese labels or comments", () => {
+    const feedback = scriptedStudio(PERSONA_MAP.napoleon, "Article I. Article II. Article III. The cost is three soldiers.", "en");
+    const text = [feedback.verdict, feedback.coachNote, ...feedback.criteria.flatMap((c) => [c.label, c.comment])].join(" ");
+    expect(text).not.toMatch(/[\u4e00-\u9fff]/);
+  });
 
   it("scores a compliant Napoleon decree above a thin one", () => {
     const persona = PERSONA_MAP.napoleon;

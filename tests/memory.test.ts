@@ -2,17 +2,11 @@ import { describe, expect, it } from "vitest";
 import { extractMemory, mergeMemory, memoryToPrompt } from "@/lib/memory";
 import type { MemoryNote } from "@/lib/types";
 
-describe("memory extraction", () => {
-  it("captures a Chinese name", () => {
+describe("memory extraction (Chinese)", () => {
+  it("captures a name", () => {
     const note = extractMemory("我叫林然，很高兴见到你。");
     expect(note?.label.en).toBe("Name");
     expect(note?.value).toBe("林然");
-  });
-
-  it("captures an English name", () => {
-    const note = extractMemory("Hi, my name is Alice Chen.");
-    expect(note?.label.en).toBe("Name");
-    expect(note?.value?.toLowerCase()).toContain("alice");
   });
 
   it("captures what the user studies", () => {
@@ -29,6 +23,40 @@ describe("memory extraction", () => {
   it("returns null for small talk", () => {
     expect(extractMemory("你好，今天天气不错。")).toBeNull();
     expect(extractMemory("")).toBeNull();
+  });
+});
+
+describe("memory extraction (English)", () => {
+  it("captures a name without trailing punctuation", () => {
+    expect(extractMemory("Hi, my name is Alice Chen.")?.value).toBe("Alice Chen");
+    expect(extractMemory("Please call me Xiao Ming")?.value).toBe("Xiao Ming");
+  });
+
+  it("stops a name capture before the rest of the sentence", () => {
+    expect(extractMemory("My name is Lin and I study history.")?.value).toBe("Lin");
+    expect(extractMemory("I'm Lin.")?.value).toBe("Lin");
+  });
+
+  it("does not treat a feeling as a name", () => {
+    expect(extractMemory("I'm tired of homework")).toBeNull();
+    expect(extractMemory("I'm a student")).toBeNull();
+  });
+
+  it("captures what the user studies", () => {
+    expect(extractMemory("I study computer science at SCU")?.value).toContain("computer");
+    expect(extractMemory("My major is history")?.value).toBe("history");
+    expect(extractMemory("I'm a computer science student")?.value).toBe("computer science");
+    expect(extractMemory("I'm a student at Sichuan University")?.label.en).toBe("Based in");
+  });
+
+  it("captures likes and location", () => {
+    expect(extractMemory("I like weaving and old maps")?.label.en).toBe("Likes");
+    expect(extractMemory("I'm from Chengdu")?.value).toBe("Chengdu");
+    expect(extractMemory("I live in Beijing")?.label.en).toBe("Based in");
+  });
+
+  it("returns null for small talk", () => {
+    expect(extractMemory("Hello, nice weather today.")).toBeNull();
   });
 });
 
