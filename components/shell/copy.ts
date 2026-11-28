@@ -24,6 +24,7 @@ const LOCAL: Record<string, L> = {
   aboutHeading: { zh: "简介", en: "About" },
   typing: { zh: "对方正在输入…", en: "Typing…" },
   pinned: { zh: "置顶", en: "Pinned" },
+  mention: { zh: "@ 群成员", en: "Mention a member" },
 };
 
 /** Starter lines for the group room (the personas carry their own DM starters). */
