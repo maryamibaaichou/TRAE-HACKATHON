@@ -151,9 +151,11 @@ function ThreadCell({
 export function WeavingStudio({
   persona,
   lang,
+  showCommission = true,
 }: {
   persona: Persona;
   lang: Lang;
+  showCommission?: boolean;
 }) {
   const ada = persona.id === "ada";
   const [intention, setIntention] = useState("");
@@ -468,7 +470,7 @@ export function WeavingStudio({
       </aside>
 
       <div className="min-w-0 space-y-5">
-        <div
+        {showCommission ? <div
           className={`${cardClass} p-5 sm:p-6 ${
             achieved ? "border-[#07C160]" : ""
           }`}
@@ -528,7 +530,7 @@ export function WeavingStudio({
               {goal.success[lang]}
             </p>
           ) : null}
-        </div>
+        </div> : null}
 
         <div className={`${cardClass} p-5 sm:p-6`}>
           <div className="flex flex-wrap items-center justify-between gap-3">

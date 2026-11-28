@@ -7,6 +7,7 @@ import { pick, t } from "@/lib/i18n";
 import { useApp } from "@/lib/store";
 import { ChoiceWorkshop } from "./ChoiceWorkshop";
 import { AdaWorkshop } from "./AdaWorkshop";
+import { AjinWorkshop } from "./AjinWorkshop";
 import { WeavingStudio } from "./WeavingStudio";
 import { STUDIO_COPY, eyebrowClass, nameClass } from "./ui";
 
@@ -85,6 +86,7 @@ export function CreateScreen({
         </div>
       </div>
 
+
       <div className="mt-8">
         {PERSONAS.filter((item) => item.track === "text").map((item) => (
           <div key={item.id} hidden={persona.id !== item.id}>
@@ -95,8 +97,13 @@ export function CreateScreen({
           <AdaWorkshop persona={PERSONAS.find((item) => item.id === "ada")!} lang={lang} />
         </div>
         <div hidden={persona.id !== "artisan"}>
-          <WeavingStudio persona={PERSONAS.find((item) => item.id === "artisan")!} lang={lang} />
+          <AjinWorkshop persona={PERSONAS.find((item) => item.id === "artisan")!} lang={lang} />
+          <details className="mt-5">
+            <summary className="cursor-pointer text-[14px] text-[#576B95]">{STUDIO_COPY.freeWeaving[lang]}</summary>
+            <div className="mt-4"><WeavingStudio persona={PERSONAS.find((item) => item.id === "artisan")!} lang={lang} showCommission={false} /></div>
+          </details>
         </div>
+
       </div>
     </section>
   );

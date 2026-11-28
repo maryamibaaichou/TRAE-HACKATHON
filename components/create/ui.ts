@@ -6,6 +6,7 @@ import type { L } from "@/lib/types";
  * shared dictionary lives here as data and is read through `pick()`.
  */
 export const STUDIO_COPY = {
+  freeWeaving: { zh: "自由织造与导出作品（可选）", en: "Free weaving and export (optional)" },
   commission: { zh: "委托书", en: "Commission" },
   criteria: { zh: "三项标准", en: "Three criteria" },
   copy: { zh: "复制", en: "Copy" },
@@ -36,6 +37,11 @@ export const STUDIO_COPY = {
   seeEnding: { zh: "看结语", en: "Read the ending" },
   pickCard: { zh: "选一张卡，让机器跑", en: "Pick a card and run the machine" },
   pickThread: { zh: "换一批丝", en: "Change the thread" },
+  chooseMotif: { zh: "挑纹样", en: "Choose a motif" },
+  chooseColour: { zh: "配丝色", en: "Choose a colour" },
+  askAjin: { zh: "请阿锦过目", en: "Ask A-Jin to look" },
+  deliver: { zh: "交付这段锦", en: "Deliver this brocade" },
+  nextCustomer: { zh: "下一位客人", en: "Next customer" },
   noResult: { zh: "还没有点评。写完草稿，请 TA 读一读。", en: "No critique yet. Write a draft and ask for a reading." },
 } satisfies Record<string, L>;
 

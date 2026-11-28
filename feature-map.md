@@ -55,10 +55,10 @@ Owners: **D1** = AI/Content/Integration · **D2** = Frontend/Social · **D3** = 
 | C2 | Shared choice workshop: dilemma / command / poem / travel, reaction + note + artefact | `components/create/ChoiceWorkshop.tsx`, `lib/workshops/index.ts` | done |
 | C3 | Critique renderer, reused in the optional free-writing corner (`/api/studio`) | `components/create/FeedbackPanel.tsx`, `components/create/OptionalReview.tsx` | done |
 | C4 | Deterministic weaving engine | `lib/weaving/index.ts` | done |
-| C5 | Weaving canvas (SVG threads, palette, motif) | `components/create/WeavingStudio.tsx` | done |
-| C6 | Punch cards + lift plan visualisation | `components/create/PunchCards.tsx` | done |
+| C5 | A-Jin: three customer commissions (motif + colour, live brocade preview) | `components/create/AjinWorkshop.tsx`, `lib/workshops/ajin.ts` | done |
+| C6 | Brocade swatch renderer on the shared weaving engine | `components/create/AjinWorkshop.tsx`, `lib/weaving/index.ts` | done |
 | C7 | Ada: three-level punched-card puzzle (instructions, data, debugging) | `components/create/AdaWorkshop.tsx`, `lib/workshops/ada.ts` | done |
-| C8 | Save pattern (PNG/SVG download) | `components/create/WeavingStudio.tsx` | done |
+| C8 | Optional free weaving with PNG/SVG export and lift plan | `components/create/WeavingStudio.tsx`, `components/create/PunchCards.tsx` | done |
 | C9 | Workshop reflection → persona chat with choices / edited poem | `components/create/ChoiceWorkshop.tsx`, `components/create/AdaWorkshop.tsx` | done; automatic chat → studio draft transfer deferred |
 
 ## Cross-cutting (coordinate in group chat before editing)
