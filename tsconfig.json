@@ -40,7 +40,9 @@
     ".next-ux-review/types/**/*.ts",
     ".next-ux-review/dev/types/**/*.ts",
     ".next-final-verified/types/**/*.ts",
-    ".next-final-verified/dev/types/**/*.ts"
+    ".next-final-verified/dev/types/**/*.ts",
+    ".next-competition/types/**/*.ts",
+    ".next-competition/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
