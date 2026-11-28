@@ -17,9 +17,8 @@ export function TopBar() {
           className="flex min-w-0 items-center gap-2.5 text-left"
           aria-label={t("appName", lang)}
         >
-          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--wx-green)] text-[15px] font-semibold text-white">
-            时
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static brand mark */}
+          <img src="/brand/logo.png" alt="" width={34} height={34} className="size-[34px] shrink-0" />
           <span className="flex min-w-0 flex-col leading-tight">
             <span className="text-[17px] font-semibold">时空知己</span>
             <span className="text-[10px] tracking-[0.28em] text-[var(--wx-sub)]">TIMEBRIDGE</span>

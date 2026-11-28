@@ -69,3 +69,17 @@ export function GroupAvatar({ personas, lang, size = 44 }: { personas: Persona[]
     </span>
   );
 }
+
+/** The user's own avatar (same engraved style as the personas). */
+export function MyAvatar({ size = 40, alt, className = "" }: { size?: number; alt: string; className?: string }) {
+  return (
+    <img
+      src="/moments/me.jpg"
+      alt={alt}
+      width={size}
+      height={size}
+      className={`shrink-0 rounded-[6px] bg-[var(--wx-bg)] object-cover ${className}`}
+      style={{ width: size, height: size }}
+    />
+  );
+}

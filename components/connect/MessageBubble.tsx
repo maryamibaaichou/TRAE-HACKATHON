@@ -3,7 +3,7 @@
 import type { ChatMessage, Lang, Persona } from "@/lib/types";
 import { PERSONAS, PERSONA_MAP } from "@/lib/personas";
 import { pick, t } from "@/lib/i18n";
-import { Avatar, GroupAvatar } from "@/components/discover/Portrait";
+import { Avatar, GroupAvatar, MyAvatar } from "@/components/discover/Portrait";
 import { FactCardView } from "@/components/discover/FactCard";
 
 /** Every way a speaker may be named in a group line: full names, Latin name, short forms. */
@@ -88,9 +88,7 @@ export function MessageBubble({ msg, lang, showName }: { msg: ChatMessage; lang:
         <div className="wx-bubble out max-w-[72%] min-[600px]:max-w-[64%]">
           <Text text={msg.text} />
         </div>
-        <span className="grid size-10 shrink-0 place-items-center rounded-[6px] bg-[var(--wx-green)] text-[15px] font-semibold text-white" aria-hidden>
-          {t("you", lang).slice(0, 1)}
-        </span>
+        <MyAvatar size={40} alt={t("you", lang)} />
       </div>
     );
   }
