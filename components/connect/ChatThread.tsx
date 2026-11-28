@@ -6,7 +6,8 @@ import type { ChatTarget, L, Lang } from "@/lib/types";
 import { PERSONAS, PERSONA_MAP, GROUP_INTRO } from "@/lib/personas";
 import { useApp, GROUP_TITLE } from "@/lib/store";
 import { pick, t } from "@/lib/i18n";
-import { MessageBubble } from "@/components/connect/MessageBubble";
+import { MessageBubble, splitGroupReply } from "@/components/connect/MessageBubble";
+import { Avatar } from "@/components/discover/Portrait";
 import { GROUP_STARTERS, tx } from "@/components/shell/copy";
 
 function SourceBadge({ lang, source }: { lang: Lang; source?: "live" | "scripted" }) {
@@ -53,6 +54,13 @@ export function ChatThread({ target }: { target: ChatTarget }) {
     if (!v || thinking) return;
     setDraft("");
     void send(target, v);
+  };
+
+  /** Insert "@Name " once at the start of the draft and focus the input. */
+  const mention = (name: string) => {
+    const tag = `@${name}`;
+    setDraft((d) => (d.includes(tag) ? d : `${tag} ${d}`));
+    inputRef.current?.focus();
   };
 
   const userCount = messages.filter((m) => m.role === "user").length;
@@ -112,7 +120,7 @@ export function ChatThread({ target }: { target: ChatTarget }) {
                       type="button"
                       onClick={() => submit(f)}
                       className="wx-msg rounded-full border border-[#d6d6d6] bg-white px-3 py-1.5 text-[14px] text-[var(--wx-blue)] transition-colors duration-150 hover:bg-[var(--wx-soft)]"
-                      style={{ animationDelay: `${k * 50}ms` }}
+                      style={{ animationDelay: `${(persona ? 0 : splitGroupReply(m.text).length * 650) + k * 50}ms` }}
                     >
                       {f}
                     </button>
@@ -147,6 +155,22 @@ export function ChatThread({ target }: { target: ChatTarget }) {
                 className="shrink-0 rounded-full border border-[#d6d6d6] bg-white px-3 py-1.5 text-[13.5px] text-[var(--wx-text)] transition-colors duration-150 hover:border-[var(--wx-green)] hover:text-[var(--wx-green)]"
               >
                 {pick(s, lang)}
+              </button>
+            ))}
+          </div>
+        ) : null}
+        {!persona ? (
+          <div className="tb-strip mb-2 flex items-center gap-1.5 overflow-x-auto" aria-label={tx("mention", lang)}>
+            <span className="shrink-0 text-[13px] font-medium text-[var(--wx-sub)]">@</span>
+            {PERSONAS.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => mention(pick(p.name, lang))}
+                className="flex shrink-0 items-center gap-1.5 rounded-full bg-white py-0.5 pl-0.5 pr-2.5 text-[13px] transition-colors duration-150 hover:text-[var(--wx-blue)]"
+              >
+                <Avatar persona={p} lang={lang} size={22} round />
+                {pick(p.name, lang)}
               </button>
             ))}
           </div>
