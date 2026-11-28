@@ -7,6 +7,7 @@ import type {
   StudioFeedback,
 } from "@/lib/types";
 import { PERSONA_MAP } from "@/lib/personas";
+import { RUBRIC } from "./prompt";
 import type { L } from "@/lib/types";
 
 /**
@@ -156,7 +157,7 @@ const SCRIPTED: Record<PersonaId, { beats: Beat[]; fallback: Beat }> = {
         ],
       },
       {
-        keys: ["法", "制度", "规则", "law", "code", "rule", "legal", "manage"],
+        keys: ["法律", "法典", "制度", "规则", "law", "code", "rule", "legal", "manage"],
         text: {
           zh: "法典比战役长寿。战役靠一个人，条款靠所有人反复使用。你要立规矩，先问三件事：谁执行、谁付钱、违反了怎么办。你想管的是什么？",
           en: "A code outlives a battle. A battle depends on one man; a clause is used again by everyone. Before you write a rule, answer three things: who enforces it, who pays, and what happens when it breaks. What are you trying to govern?",
@@ -227,7 +228,7 @@ const SCRIPTED: Record<PersonaId, { beats: Beat[]; fallback: Beat }> = {
         ],
       },
       {
-        keys: ["写", "诗", "写作", "poem", "poetry", "write", "how"],
+        keys: ["写", "诗", "写作", "poem", "poetry", "write", "verse"],
         text: {
           zh: "先写你手边最具体的东西：一只裂了口的碗，或楼道里那盏总是晚亮三秒的灯。具体的物件会替你说话。你现在能看见什么？",
           en: "Start with the most concrete thing within reach: a chipped bowl, or the stairwell light that is always three seconds late. Objects will speak for you. What can you see right now?",
@@ -299,7 +300,7 @@ const SCRIPTED: Record<PersonaId, { beats: Beat[]; fallback: Beat }> = {
         ],
       },
       {
-        keys: ["游记", "写", "真假", "rihla", "book", "really", "口述"],
+        keys: ["游记", "记录", "真假", "rihla", "book", "invent", "exaggerat", "口述", "true"],
         text: {
           zh: "我说，书记官写。他写得比我漂亮，也删去我一部分夸张。你问哪句是真的？我只能说：我走过的路是真的，我讲的故事需要打一点折扣。你愿意听哪一种？",
           en: "I dictated; the clerk wrote. He wrote better than I spoke and cut some of my exaggeration. Which sentence is true? I can only say: the road was real, my stories need a discount. Which would you rather hear?",
@@ -331,7 +332,7 @@ const SCRIPTED: Record<PersonaId, { beats: Beat[]; fallback: Beat }> = {
         ],
       },
       {
-        keys: ["旅行", "公里", "travel", "journey", "路", "累"],
+        keys: ["旅行", "公里", "travel", "journey", "累", "far"],
         text: {
           zh: "你们把三个月的路压成三个时辰。快是好事，但快到没有路上的故事，就亏了。旅行不是从一地到另一地，是让一地改变你。哪一次出发改变过你？",
           en: "You compress three months of road into three hours. Speed is good, but if it is so fast that the road tells no stories, you lose. Travel is not moving between places; it is letting a place move you. Which departure changed you?",
@@ -380,7 +381,7 @@ const SCRIPTED: Record<PersonaId, { beats: Beat[]; fallback: Beat }> = {
         ],
       },
       {
-        keys: ["织", "织机", "布", "weav", "loom", "jacquard", "提花", "丝"],
+        keys: ["织", "织机", "织布", "布料", "weav", "loom", "jacquard", "提花", "丝绸", "丝线"],
         text: {
           zh: "我借织机说明分析机：打孔卡片抬起经线，正如指令改变符号。织机不“理解”花，却织出了花。你的想法里，哪一部分可以被写成卡片？",
           en: "I borrowed the loom to explain the Engine: a punched card lifts a warp, just as an instruction changes a symbol. The loom does not understand a flower, yet weaves one. Which part of your idea could become a card?",
@@ -479,7 +480,7 @@ const SCRIPTED: Record<PersonaId, { beats: Beat[]; fallback: Beat }> = {
         ],
       },
       {
-        keys: ["虚构", "真的", "真", "fictional", "real", "历史", "谁"],
+        keys: ["虚构", "真实", "fictional", "genuine", "authentic", "real historical", "real person", "历史", "谁"],
         text: {
           zh: "我是阿锦，一个虚构的人。有人把我从汉代的作坊里写出来，让我替那些没有留下名字的织工说话。我的话不是史料，但我手里的活计是真的。你想问哪一件？",
           en: "I am A-Jin, a fictional person. Someone wrote me out of a Han workshop so that weavers who left no names might speak. My words are not a historical source, but the craft in my hands is real. What would you ask?",
@@ -637,7 +638,7 @@ const GROUP_BEATS: GroupBeat[] = [
     ],
   },
   {
-    keys: ["后人", "未来", "future", "我们", "student", "学生", "年轻人"],
+    keys: ["后人", "未来", "future", "年轻人", "next generation", "advice"],
     lines: [
       {
         personaId: "ada",
@@ -700,9 +701,45 @@ const GROUP_FALLBACK: GroupBeat = {
   ],
 };
 
-function matchBeat<T extends { keys?: string[] }>(beats: T[], text: string): T | null {
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Scores one beat against the user's message.
+ * Latin keys match at word boundaries (short keys must be exact words, so
+ * "ai" no longer matches "said"); Chinese keys match as substrings.
+ */
+function scoreBeat(keys: string[] | undefined, text: string): number {
+  if (!keys) return 0;
   const lower = text.toLowerCase();
-  return beats.find((b) => b.keys?.some((k) => lower.includes(k.toLowerCase()))) ?? null;
+  let score = 0;
+  for (const key of keys) {
+    if (/^[a-z0-9\s]+$/i.test(key)) {
+      const exact = escapeRe(key);
+      const stem = key.endsWith("e") ? `|${escapeRe(key.slice(0, -1))}ing` : "";
+      const re = new RegExp(
+        `\\b(?:${exact}(?:s|es|ed|ing|er|ers|ly|ion|ions|al)?${stem})\\b`,
+        "gi",
+      );
+      const hits = lower.match(re);
+      if (hits) score += hits.length;
+    } else if (lower.includes(key.toLowerCase())) {
+      score += 1;
+    }
+  }
+  return score;
+}
+
+function matchBeat<T extends { keys?: string[] }>(beats: T[], text: string): T | null {
+  let best: T | null = null;
+  let bestScore = 0;
+  for (const beat of beats) {
+    const s = scoreBeat(beat.keys, text);
+    if (s > bestScore) {
+      best = beat;
+      bestScore = s;
+    }
+  }
+  return best;
 }
 
 function factCardFrom(personaId: PersonaId, factId: string | undefined, lang: Lang) {
@@ -756,56 +793,115 @@ export function scriptedChat(
 
 const STUDIO_COPY: Record<
   PersonaId,
-  {
-    criteria: [string, string, string];
-    coach: string;
-    concrete: string;
-    thin: string;
-    voice: string;
-  }
+  { coach: L; concrete: L; thin: L; voice: L }
 > = {
   confucius: {
-    criteria: ["具体可感", "约束执行", "对话声口"],
-    coach:
-      "别急着给结论。让一个动作先说话，读者会自己走到你的道理前面。",
-    concrete: "那个动作已经有了，很好；把它放在开头，比解释更有力。",
-    thin: "现在还像解释，不像对话。加一个具体的“递、让、等、问”，让人物动起来。",
-    voice: "“子曰”不是格言堆叠，而是一问一答之间的停顿。",
+    coach: {
+      zh: "别急着给结论。让一个动作先说话，读者会自己走到你的道理前面。",
+      en: "Do not rush to the moral. Let one action speak first, and the reader will arrive at the meaning ahead of you.",
+    },
+    concrete: {
+      zh: "那个动作已经有了，很好；把它放在开头，比解释更有力。",
+      en: "The gesture is already there; move it to the opening and it will say more than an explanation.",
+    },
+    thin: {
+      zh: "现在还像解释，不像对话。加一个具体的“递、让、等、问”，让人物动起来。",
+      en: "This still explains rather than converses. Add one concrete gesture (handing over, yielding, waiting, asking) so the people move.",
+    },
+    voice: {
+      zh: "“子曰”不是格言堆叠，而是一问一答之间的停顿。",
+      en: "“The Master said” is not a stack of maxims; it lives in the pause between a question and an answer.",
+    },
   },
   napoleon: {
-    criteria: ["目标清晰", "三条措施可执行", "代价写得出来"],
-    coach: "法令不是愿望清单。删掉形容词，留下动词和代价。",
-    concrete: "措施写得干净；把代价再具体到人和钱，它就成立了。",
-    thin: "措施有了，但缺一条真实的代价。没有代价的法令，没人执行。",
-    voice: "公报不解释动机，只宣布后果。句号要短。",
+    coach: {
+      zh: "法令不是愿望清单。删掉形容词，留下动词和代价。",
+      en: "A decree is not a wish list. Delete the adjectives and keep the verbs and the cost.",
+    },
+    concrete: {
+      zh: "措施写得干净；把代价再具体到人和钱，它就成立了。",
+      en: "The measures are clean. Make the cost concrete in people and money and it holds.",
+    },
+    thin: {
+      zh: "措施有了，但缺一条真实的代价。没有代价的法令，没人执行。",
+      en: "There are measures but no real cost. A decree without a cost is never enforced.",
+    },
+    voice: {
+      zh: "公报不解释动机，只宣布后果。句号要短。",
+      en: "A bulletin does not explain motives; it announces consequences. Keep the full stops short.",
+    },
   },
   dufu: {
-    criteria: ["意象具体", "三行结构", "留白与转折"],
-    coach: "把手收回来一点。最后一行不要替读者说出情绪。",
-    concrete: "物件选得准；试着让最后一行落在动作上，而不是感受上。",
-    thin: "抽象词太多了。换成一盏灯、一层水汽、一个没关紧的门。",
-    voice: "悲悯不是喊出来的，是让细节自己发冷。",
+    coach: {
+      zh: "把手收回来一点。最后一行不要替读者说出情绪。",
+      en: "Pull your hand back a little. Do not let the last line name the feeling for the reader.",
+    },
+    concrete: {
+      zh: "物件选得准；试着让最后一行落在动作上，而不是感受上。",
+      en: "The object is well chosen. Try letting the last line land on an action rather than a feeling.",
+    },
+    thin: {
+      zh: "抽象词太多了。换成一盏灯、一层水汽、一个没关紧的门。",
+      en: "Too many abstract words. Swap one for a lamp, a film of vapour, a door left unlatched.",
+    },
+    voice: {
+      zh: "悲悯不是喊出来的，是让细节自己发冷。",
+      en: "Compassion is not declared; you let the detail grow cold on its own.",
+    },
   },
   ibnbattuta: {
-    criteria: ["感官细节", "价格与交易", "承认误解"],
-    coach: "把“我以为”留在最后。先让市场和气味说话。",
-    concrete: "气味和价格都到位了；结尾再退一步，承认你原先看错了什么。",
-    thin: "还像游记简介。加一个气味、一个数字，再写你怎么闹了笑话。",
-    voice: "旅行者先问市价，再谈风景。",
+    coach: {
+      zh: "把“我以为”留在最后。先让市场和气味说话。",
+      en: "Save “I assumed” for the end. Let the market and its smells speak first.",
+    },
+    concrete: {
+      zh: "气味和价格都到位了；结尾再退一步，承认你原先看错了什么。",
+      en: "The smell and the price are both there. Step back at the end and admit what you first misread.",
+    },
+    thin: {
+      zh: "还像游记简介。加一个气味、一个数字，再写你怎么闹了笑话。",
+      en: "It still reads like a guidebook. Add one smell, one number, and the joke you became.",
+    },
+    voice: {
+      zh: "旅行者先问市价，再谈风景。",
+      en: "A traveller asks the price first and admires the view second.",
+    },
   },
   ada: {
-    criteria: ["意图清楚", "步骤可重复", "可被机器读取"],
-    coach: "把心意翻译成条件和顺序。不能重复的，是情绪，不是设计。",
-    concrete: "步骤清楚；再补一句：什么情况下它必须停下来。",
-    thin: "意图太散。先写输入，再写允许的动作，最后写如何判断结果。",
-    voice: "精确不排斥诗意，但诗意必须可以被执行。",
+    coach: {
+      zh: "把心意翻译成条件和顺序。不能重复的，是情绪，不是设计。",
+      en: "Translate the intention into conditions and order. What cannot be repeated is a mood, not a design.",
+    },
+    concrete: {
+      zh: "步骤清楚；再补一句：什么情况下它必须停下来。",
+      en: "The steps are clear. Add one line: under what condition must it stop.",
+    },
+    thin: {
+      zh: "意图太散。先写输入，再写允许的动作，最后写如何判断结果。",
+      en: "The intention is scattered. Write the input, then the permitted actions, then how the result is judged.",
+    },
+    voice: {
+      zh: "精确不排斥诗意，但诗意必须可以被执行。",
+      en: "Precision does not exclude poetry, but the poetry must be executable.",
+    },
   },
   artisan: {
-    criteria: ["心意具体", "花本逻辑", "为谁而织"],
-    coach: "先定经线，再谈花纹。心意若说不清，就从一根线开始。",
-    concrete: "给的对象很清楚；再说明哪一段留白是给对方的。",
-    thin: "现在只有愿望，没有花本。写清先抬哪几根经线，纹样才会出现。",
-    voice: "手记得的，比嘴懂得的牢。",
+    coach: {
+      zh: "先定经线，再谈花纹。心意若说不清，就从一根线开始。",
+      en: "Set the warp before the pattern. If the intention will not come clear, begin with one thread.",
+    },
+    concrete: {
+      zh: "给的对象很清楚；再说明哪一段留白是给对方的。",
+      en: "It is clear whom this is for. Now say which stretch of plain cloth is left for them.",
+    },
+    thin: {
+      zh: "现在只有愿望，没有花本。写清先抬哪几根经线，纹样才会出现。",
+      en: "There is a wish here but no pattern book. Write which warps lift first and the motif will appear.",
+    },
+    voice: {
+      zh: "手记得的，比嘴懂得的牢。",
+      en: "What the hands remember outlasts what the mouth understands.",
+    },
   },
 };
 
@@ -831,7 +927,9 @@ export function scriptedStudio(
   let bonus = 0;
 
   const hasDigit = /\d/.test(draft);
-  const hasConcrete = /[，。].{0,6}(灯|水|手|门|碗|雨|线|盐|面包|桌|杯|鞋|窗|伞|菜|汤)/.test(draft);
+  const hasConcrete =
+    /[，。].{0,6}(灯|水|手|门|碗|雨|线|盐|面包|桌|杯|鞋|窗|伞|菜|汤)/.test(draft) ||
+    /\b(lamp|rain|door|cup|bowl|thread|salt|bread|window|stair|bag|light|leaf)\b/i.test(draft);
   if (hasDigit || hasConcrete) {
     bonus += 6;
   }
@@ -851,8 +949,8 @@ export function scriptedStudio(
     if (/(递|让|等|问|hand|yield|wait|ask)/i.test(draft)) bonus += 6;
   }
   if (persona.id === "ibnbattuta") {
-    if (/\d|块|元|price|yuan|dollar/i.test(draft)) bonus += 5;
-    if (/(以为|原以为|assumed|thought)/i.test(draft)) bonus += 5;
+    if (/\d|块|元|price|yuan|dollar|cents/i.test(draft)) bonus += 5;
+    if (/(以为|原以为|assumed|thought|i was wrong)/i.test(draft)) bonus += 5;
   }
 
   const base = lengthScore(draft) + bonus;
@@ -860,10 +958,10 @@ export function scriptedStudio(
 
   const specificityComment = zh
     ? chars < 30
-      ? copy.thin
+      ? copy.thin.zh
       : hasDigit || hasConcrete
-        ? copy.concrete
-        : copy.voice
+        ? copy.concrete.zh
+        : copy.voice.zh
     : chars < 30
       ? "Still a sketch. Add one concrete object before asking for meaning."
       : hasDigit || hasConcrete
@@ -904,34 +1002,48 @@ export function scriptedStudio(
           ? "还缺一个具体动作：递、让、等、问。"
           : "Add one gesture: hand over, yield, wait, ask.";
     }
-    return /(以为|原以为|assumed|thought)/i.test(draft)
+    if (persona.id === "ibnbattuta") {
+      return /(以为|原以为|assumed|thought|i was wrong)/i.test(draft)
+        ? zh
+          ? "结尾承认了误解，这是旅行者的诚实。"
+          : "The ending admits a misjudgement — that is a traveller's honesty."
+        : zh
+          ? "结尾还没有承认误解。"
+          : "The ending does not yet admit a misjudgement.";
+    }
+    if (persona.id === "ada") {
+      return /(第一步|首先|步骤|如果|step \d|first,|if )/i.test(draft)
+        ? zh
+          ? "步骤有了顺序。再写清它什么时候必须停。"
+          : "The steps have an order. Now say when it must stop."
+        : zh
+          ? "还没有写成可以重复的步骤。"
+          : "Not yet written as repeatable steps.";
+    }
+    return /(给|为|送|for |gift)/i.test(draft)
       ? zh
-        ? "结尾承认了误解，这是旅行者的诚实。"
-        : "The ending admits a misjudgement — that is a traveller's honesty."
+        ? "看得出这是为谁织的。"
+        : "It is clear whom this is woven for."
       : zh
-        ? "结尾还没有承认误解。"
-        : "The ending does not yet admit a misjudgement.";
+        ? "还不知道这块锦是给谁的。"
+        : "It is not yet clear who this cloth is for.";
   })();
 
-  const voiceComment = zh
-    ? copy.voice
-    : "The persona's voice is recognisable; trim one abstraction and let the last line do less.";
-
-  const criteria = copy.criteria.map((label, i) => ({
-    label,
+  const criteria = RUBRIC[persona.id].map((label, i) => ({
+    label: label[lang],
     score: Math.max(45, Math.min(96, score + (i === 0 ? 2 : i === 2 ? -3 : 0))),
-    comment: i === 0 ? specificityComment : i === 1 ? constraintComment : voiceComment,
+    comment:
+      i === 0 ? specificityComment : i === 1 ? constraintComment : copy.voice[lang],
   }));
 
   return {
     score,
-    verdict:
-      zh
-        ? `${persona.name.zh}读完了，停了一下。“${draft.slice(0, 12)}……”这个开头值得留下。`
-        : `${persona.name.en} reads it, pauses. “${draft.slice(0, 14)}…” That opening is worth keeping.`,
+    verdict: zh
+      ? `${persona.name.zh}读完了，停了一下。“${draft.slice(0, 12)}……”这个开头值得留下。`
+      : `${persona.name.en} reads it, pauses. “${draft.slice(0, 14)}…” That opening is worth keeping.`,
     criteria,
-    coachNote: zh ? copy.coach : "Cut one abstraction, keep one object, and let the last line do less.",
-    revision: persona.challenge?.example[lang] ?? (zh ? "（暂无示范）" : "(no example yet)"),
+    coachNote: copy.coach[lang],
+    revision: persona.challenge?.example[lang] ?? "",
     source: "scripted",
   };
 }

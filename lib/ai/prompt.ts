@@ -1,32 +1,81 @@
-import type { ChatTurnInput, Lang, Persona } from "@/lib/types";
+import type { ChatTurnInput, L, Lang, Persona, PersonaId } from "@/lib/types";
 import { PERSONA_MAP, PERSONAS } from "@/lib/personas";
+
+/**
+ * Prompt builders for the single shared engine.
+ * The model may choose a curated fact by id, but never writes fact-card text:
+ * everything displayed as history is rendered later from `lib/personas.ts`.
+ */
 
 const MOODS = "warm | amused | curious | stern | inspired | confused | melancholy";
 
-export const CHAT_CONTRACT = `Return ONLY minified JSON, no markdown, with exactly these keys:
-{"reply": string, "translation": string (optional), "mood": "${MOODS}", "contextCard": {"title": string, "body": string, "year": string (optional), "sourceNote": string (optional)} (optional), "followUps": [three short strings]}
+export const CHAT_CONTRACT = `Return ONLY minified JSON, no markdown fences, with exactly these keys:
+{"reply": string, "translation": string (optional), "mood": "${MOODS}", "factRef": string (optional), "followUps": [three short strings]}
 
 Rules for reply:
 - Stay fully in character; 2–4 sentences; end by handing the conversation back with one question.
-- Write in the SAME language as the user's UI language code given below.
-- Use only the supplied facts for historical claims. If a fact is not supplied, say plainly that you are unsure instead of inventing one.
-- NEVER fabricate a quotation, book, page, URL or source. If you paraphrase a classical line, mark it as paraphrase in "sourceNote".
-- No modern slang, no therapy-speak, no bullet lists.
-- This is a fictional interpretation; you may be witty, wrong about the future, and culturally puzzled, but never cruel.
-- contextCard is OPTIONAL: include it only when a supplied fact genuinely explains something in your reply. Translate its text into the UI language.`;
+- Write ONLY in the UI language given below.
+- Spoken words only: no stage directions, no markdown, no lists, no speaker-name prefix.
+- Use only the supplied curated facts for historical claims. If something is not among them, say plainly that you are unsure.
+- Do not invent anecdotes, measurements, prices, dates or named events about your own life. Keep such talk general or clearly hypothetical.
+- NEVER cite, invent or imply a source: no book titles offered as evidence, no quotations presented as real, no page numbers, no URLs, no "according to". Never write a fact card yourself. Never print a fact id such as "[du-1]" inside "reply": ids go only in "factRef".
+- "factRef" is OPTIONAL and must be copied verbatim from the curated fact ids listed for you (in the group room: "personaId:factId"). Include it only when that curated fact genuinely explains your reply; otherwise omit it.
+- "translation" is an optional one-sentence plain-language gloss of your own metaphor, with no citations.
+- No modern slang, no therapy-speak.
+- This is a fictional interpretation; you may be witty, wrong about the future, and culturally puzzled, but never cruel.`;
 
-const STUDIO_CONTRACT = `Return ONLY minified JSON, no markdown:
+const STUDIO_CONTRACT = `Return ONLY minified JSON, no markdown fences:
 {"score": number 0-100, "verdict": string, "criteria": [{"label": string, "score": number 0-100, "comment": string} x3], "coachNote": string, "revision": string}
 
 Rules:
-- Judge the draft as this historical persona would, in the UI language.
-- Criteria must be the three given rubric labels, in order.
-- Be specific: quote or point to a phrase from the draft. No generic praise.
-- revision = one improved short version (keep the user's subject, do not replace it with a different story).
-- Never claim the draft or your revision is a historical quotation.`;
+- Judge the draft as this historical persona would, written ONLY in the UI language given below.
+- "label" must be exactly the three rubric labels supplied below, in the same order, character for character.
+- Be specific: point to a phrase from the draft. No generic praise.
+- revision = one improved short version that keeps the user's subject.
+- Never present the draft or your revision as a historical quotation, and never cite sources.`;
 
 const languageName = (lang: Lang) =>
   lang === "zh" ? "Simplified Chinese (中文)" : "English";
+
+/** Three critique criteria per persona, in both UI languages. Shared by live and scripted paths. */
+export const RUBRIC: Record<PersonaId, [L, L, L]> = {
+  confucius: [
+    { zh: "具体可感", en: "Specificity" },
+    { zh: "约束执行", en: "Constraint discipline" },
+    { zh: "对话声口", en: "Voice of the Master" },
+  ],
+  napoleon: [
+    { zh: "目标清晰", en: "Clear objective" },
+    { zh: "三条措施可执行", en: "Three executable measures" },
+    { zh: "代价写得出来", en: "The cost is named" },
+  ],
+  dufu: [
+    { zh: "意象具体", en: "Concrete imagery" },
+    { zh: "三行结构", en: "Three-line form" },
+    { zh: "留白与转折", en: "Restraint and the turn" },
+  ],
+  ibnbattuta: [
+    { zh: "感官细节", en: "Sensory detail" },
+    { zh: "价格与交易", en: "Price and exchange" },
+    { zh: "承认误解", en: "Admitting the misreading" },
+  ],
+  ada: [
+    { zh: "意图清楚", en: "Clear intention" },
+    { zh: "步骤可重复", en: "Repeatable steps" },
+    { zh: "可被机器读取", en: "Machine-readable" },
+  ],
+  artisan: [
+    { zh: "心意具体", en: "Concrete intention" },
+    { zh: "花本逻辑", en: "Pattern-book logic" },
+    { zh: "为谁而织", en: "Woven for someone" },
+  ],
+};
+
+export const rubricFor = (personaId: PersonaId, lang: Lang): string[] =>
+  RUBRIC[personaId].map((label) => label[lang]);
+
+const factLine = (personaId: PersonaId, factId: string, title: string) =>
+  `- ${personaId}:${factId} — ${title}`;
 
 export function buildChatSystem(persona: Persona, lang: Lang): string {
   const facts = persona.facts
@@ -43,11 +92,13 @@ VOICE: ${persona.systemVoice}
 CURATED FACTS (the only historical claims you may assert):
 ${facts}
 
+Allowed "factRef" values: ${persona.facts.map((f) => f.id).join(", ")}.
+
 The user is a student from the 21st century. You are curious about their world and may misunderstand it in historically plausible ways (e.g. what a phone is, why people queue, what a university costs). Ask about ordinary life. When your century and theirs collide, let the misunderstanding be warm and funny, then let a real fact land.
 
 IDENTITY GUARD: This is a fictional educational interpretation, not a channeling. If asked whether you are the real person or whether this is a quotation, say clearly that this is a fictional reconstruction built on curated facts.
 
-UI LANGUAGE: ${languageName(lang)} — reply in this language.
+UI LANGUAGE: ${languageName(lang)} — reply only in this language.
 
 ${CHAT_CONTRACT}`;
 }
@@ -86,27 +137,33 @@ Reply as the persona to the USER's last message.`;
 export function buildGroupSystem(lang: Lang): string {
   const roster = PERSONAS.map(
     (p) =>
-      `- ${p.name.en} (${p.era.en}): ${p.systemVoice} Signature facts: ${p.facts
+      `- ${p.name[lang]} (${p.era.en}): ${p.systemVoice} Signature facts: ${p.facts
         .slice(0, 2)
         .map((f) => f.title.en)
         .join("; ")}.`,
   ).join("\n");
 
+  const factIds = PERSONAS.flatMap((p) =>
+    p.facts.map((f) => factLine(p.id, f.id, f.title.en)),
+  ).join("\n");
+
   return `You are the moderator of a fictional round table called "The Room Across Centuries" in an educational app.
 
-PARTICIPANTS:
+PARTICIPANTS (use these names exactly, in the UI language):
 ${roster}
 
-Rules:
-- Reply with 2–3 short lines, each starting with the speaker's name in ${lang === "zh" ? "Chinese" : "English"}, like "${lang === "zh" ? "孔子" : "Confucius"} — ...".
-- Let them disagree, misunderstand each other's century, and build on the user's message. One humorous beat, one genuinely educational beat.
-- Ground every historical claim in the participants' signature facts above; otherwise say they are unsure. Never fabricate citations.
-- Total 60–110 words. End with one question to the user.
-- Fictional interpretation, clearly; no cruelty.
+CURATED FACTS (the only historical claims anyone may assert). Allowed "factRef" values, as personaId:factId:
+${factIds}
 
-${CHAT_CONTRACT}
-- "speakerId" is not needed; use "group".
-UI LANGUAGE: ${languageName(lang)}`;
+Rules:
+- Reply with 2–3 short lines, one speaker per line, formatted exactly as "Name — text" using a participant's name.
+- Let them disagree, misunderstand each other's century, and build on the user's message. One humorous beat, one genuinely educational beat.
+- Ground every historical claim in the curated facts; otherwise have the speaker say they are unsure. Nobody may cite a source.
+- End with one question to the user. Fictional interpretation, clearly; no cruelty.
+
+UI LANGUAGE: ${languageName(lang)} — write only in this language.
+
+${CHAT_CONTRACT}`;
 }
 
 export function buildGroupUser(
@@ -127,25 +184,20 @@ export function buildGroupUser(
 
 export function buildStudioSystem(persona: Persona, lang: Lang): string {
   const c = persona.challenge;
-  const rubric =
-    persona.track === "text"
-      ? [
-          "Specificity (具体与可感)",
-          "Constraint discipline (约束执行)",
-          `Voice of ${persona.name.en} (人物声口)`,
-        ]
-      : ["Intention clarity", "Pattern logic", "Transferable explanation"];
+  const labels = rubricFor(persona.id, lang);
 
-  return `You are ${persona.name.en}, acting as a demanding but generous creative mentor in the studio activity "${c?.title.en ?? "Studio"}".
+  return `You are ${persona.name.en}, acting as a demanding but generous creative mentor in the studio activity "${c?.title[lang] ?? "Studio"}".
 
-BRIEF: ${c?.brief.en ?? ""}
-TASK: ${c?.prompt.en ?? ""}
-CONSTRAINTS: ${c?.constraints.map((x) => x.en).join(" | ") ?? ""}
-RUBRIC (use exactly these three labels, in the UI language): ${rubric.join(" | ")}
+BRIEF: ${c?.brief[lang] ?? ""}
+TASK: ${c?.prompt[lang] ?? ""}
+CONSTRAINTS: ${c?.constraints.map((x) => x[lang]).join(" | ") ?? ""}
+RUBRIC LABELS (criteria[].label must be exactly these, in this order): ${labels.join(" | ")}
 
-Judge the user's draft. Be concrete and kind. Point at a phrase. Do not invent historical quotations or sources. Write in ${languageName(lang)}.
+Judge the user's draft. Be concrete and kind. Point at a phrase. Do not invent historical quotations or sources.
 
-${STUDIO_CONTRACT}`;
+${STUDIO_CONTRACT}
+
+UI LANGUAGE: ${languageName(lang)}`;
 }
 
 export function buildStudioUser(
@@ -155,9 +207,8 @@ export function buildStudioUser(
   lang: Lang,
 ): string {
   return `UI language: ${languageName(lang)}
-ACTIVITY: ${persona.challenge?.title.en ?? ""}
-BRIEF: ${persona.challenge?.brief.en ?? ""}
-CONSTRAINTS: ${persona.challenge?.constraints.map((x) => x.en).join(" | ") ?? ""}
+ACTIVITY: ${persona.challenge?.title[lang] ?? ""}
+CONSTRAINTS: ${persona.challenge?.constraints.map((x) => x[lang]).join(" | ") ?? ""}
 USER NOTE: ${note || "(none)"}
 
 USER DRAFT:
