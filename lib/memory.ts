@@ -29,7 +29,7 @@ const NOT_A_NAME = new Set([
   "learning", "studying", "working", "reading", "writing", "into", "currently", "very",
 ]);
 
-const NAME_WORDS = "([A-Za-z][A-Za-z'’.-]*(?:\\s+[A-Za-z][A-Za-z'’.-]*){0,2})";
+const NAME_WORDS = "([A-Za-z][A-Za-z'’-]*(?:\\s+[A-Za-z][A-Za-z'’-]*){0,2})";
 /** Greedy: for captures that run to the end of a clause. */
 const CLAUSE = "([^.,!?;，。！？；]{1,48})";
 /** Lazy: for captures that must stop at an anchor that follows. */

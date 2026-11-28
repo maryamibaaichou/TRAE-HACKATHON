@@ -37,7 +37,7 @@ Use separate worktrees for simultaneous builds. If using `TIMEBRIDGE_DIST_DIR`, 
 - Thirty persona posts and three explicitly fictional fun moments; guest Li Bai has no invented seventh DM persona. User comments receive bounded, validated replies with live/scripted provenance, and interrupted loading does not survive reload.
 - Four choice workshops: Confucius's dilemma, Napoleon's decisions, Du Fu's four-line pastiche and Ibn Battuta's imagined route. Optional writing remains available. Progress and drafts survive navigation and persona switches.
 - Ada's weaving objective is an 18 × 12 lozenge sample. A-Jin's commission is cloud/cinnabar. Both use one deterministic engine with punch cards, lift plans and SVG/PNG export. The Han/Jacquard comparison does not assert direct historical lineage or equate a loom with a stored-program computer.
-- The final gate is 127 Vitest tests plus 10 Node tests: **137 total**, with typecheck, lint, production build, secret audit and a production browser journey. Exact source/build identifiers and observations are recorded with the final release evidence.
+- The final gate is 128 Vitest tests plus 10 Node tests: **138 total**, with typecheck, lint, production build, secret audit and a production browser journey. Exact source/build identifiers and observations are recorded with the final release evidence.
 
 Historical review and test scope: [content integration](docs/content-integration.md). P0 fault-injection evidence: [chat blocker verification](docs/chat-blocker-verification.json). Earlier production evidence is retained in [verification.json](docs/verification.json); it predates the final enhanced release and must not be mistaken for a measurement of the newest build.
 
