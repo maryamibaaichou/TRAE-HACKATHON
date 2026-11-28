@@ -285,7 +285,7 @@ export function WeavingStudio({
     <div className="grid gap-6 lg:grid-cols-[minmax(0,330px)_minmax(0,1fr)]">
       <aside className={`${cardClass} p-5 sm:p-6`}>
         <div className="flex items-center gap-3">
-          <span className="size-11 shrink-0 overflow-hidden rounded-full border border-gold/40">
+          <span className="size-11 shrink-0 overflow-hidden rounded-full border border-[#E5E5E5]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={persona.portrait}
@@ -294,17 +294,17 @@ export function WeavingStudio({
             />
           </span>
           <div className="min-w-0">
-            <p className="font-display text-lg leading-tight text-ink">
+            <p className="text-lg leading-tight text-[#191919]">
               {pick(persona.name, lang)}
             </p>
-            <p className="truncate text-[11px] text-muted">
+            <p className="truncate text-[11px] text-[#888888]">
               {pick(persona.title, lang)}
             </p>
           </div>
         </div>
 
         {persona.weavingFraming ? (
-          <p className="mt-3 border-l border-gold/40 pl-3 text-xs leading-relaxed text-ink-soft">
+          <p className="mt-3 border-l border-[#E5E5E5] pl-3 text-xs leading-relaxed text-[#3d3d3d]">
             {pick(persona.weavingFraming, lang)}
           </p>
         ) : null}
@@ -318,8 +318,8 @@ export function WeavingStudio({
             <span
               className={`text-[10px] tabular-nums ${
                 intentionLimit > 0 && intentionCount > intentionLimit
-                  ? "text-silk"
-                  : "text-muted"
+                  ? "text-[#E6A23C]"
+                  : "text-[#888888]"
               }`}
             >
               {intentionCount}
@@ -333,7 +333,7 @@ export function WeavingStudio({
             onChange={(event) => setIntention(event.target.value)}
             rows={3}
             placeholder={t("intentionPlaceholder", lang)}
-            className={`${inputClass} mt-2 resize-y font-display text-sm leading-6`}
+            className={`${inputClass} mt-2 resize-y text-sm leading-6`}
           />
         </div>
 
@@ -352,7 +352,7 @@ export function WeavingStudio({
                 >
                   {t(control.key, lang)}
                 </label>
-                <span className="text-xs tabular-nums text-ink">
+                <span className="text-xs tabular-nums text-[#191919]">
                   {control.value}
                 </span>
               </div>
@@ -364,7 +364,7 @@ export function WeavingStudio({
                 step={1}
                 value={control.value}
                 onChange={(event) => control.set(Number(event.target.value))}
-                className="mt-1 w-full accent-gold"
+                className="mt-1 w-full accent-[#07C160]"
               />
             </div>
           ))}
@@ -379,10 +379,10 @@ export function WeavingStudio({
                 type="button"
                 onClick={() => setMotif(item)}
                 aria-pressed={motif === item}
-                className={`rounded-full border px-3 py-1 font-display text-[13px] transition-colors duration-200 ${
+                className={`rounded-full border px-3 py-1 text-[13px] transition-colors duration-200 ${
                   motif === item
-                    ? "border-jade bg-jade text-[#f7f2e6]"
-                    : "border-gold/40 bg-ivory/70 text-ink-soft hover:border-jade hover:text-jade"
+                    ? "border-[#07C160] bg-[#07C160] text-[#f7f2e6]"
+                    : "border-[#E5E5E5] bg-white text-[#3d3d3d] hover:border-[#07C160] hover:text-[#07C160]"
                 }`}
               >
                 {t(MOTIF_LABEL[item], lang)}
@@ -402,8 +402,8 @@ export function WeavingStudio({
                 aria-pressed={paletteId === item.id}
                 className={`flex items-center gap-2 rounded-sm border px-2 py-1.5 text-left transition-colors duration-200 ${
                   paletteId === item.id
-                    ? "border-gold bg-gold/10"
-                    : "border-gold/25 bg-ivory/60 hover:border-jade/60"
+                    ? "border-[#07C160] bg-[#07C160]/10"
+                    : "border-[#E5E5E5] bg-white hover:border-[#07C160]"
                 }`}
               >
                 <span className="flex shrink-0 gap-0.5">
@@ -415,7 +415,7 @@ export function WeavingStudio({
                     />
                   ))}
                 </span>
-                <span className="truncate text-[11px] text-ink-soft">
+                <span className="truncate text-[11px] text-[#3d3d3d]">
                   {item.name[lang]}
                 </span>
               </button>
@@ -438,7 +438,7 @@ export function WeavingStudio({
               />
             </>
           ) : conflict[2] ? (
-            <p className="rounded-[2px] border border-silk/25 bg-silk/5 p-3 text-xs leading-relaxed text-ink-soft">
+            <p className="rounded-[2px] border border-[#E5E5E5] bg-[#F7F7F7] p-3 text-xs leading-relaxed text-[#3d3d3d]">
               {pick(conflict[2], lang)}
             </p>
           ) : null}
@@ -469,18 +469,18 @@ export function WeavingStudio({
       <div className="space-y-5">
         <div
           className={`${cardClass} p-5 sm:p-6 ${
-            achieved ? "border-jade/60" : ""
+            achieved ? "border-[#07C160]" : ""
           }`}
         >
           <p className={eyebrowClass}>{goal.title[lang]}</p>
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+          <p className="mt-2 text-sm leading-relaxed text-[#3d3d3d]">
             {goal.objective[lang]}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-4">
             {ada && targetPattern ? (
               <svg
                 viewBox={`0 0 ${targetPattern.cols} ${targetPattern.rows}`}
-                className="h-24 w-24 shrink-0 rounded-[2px] border border-gold/40 bg-paper"
+                className="h-24 w-24 shrink-0 rounded-[2px] border border-[#E5E5E5] bg-white"
                 role="img"
                 aria-label={goal.title[lang]}
               >
@@ -505,12 +505,12 @@ export function WeavingStudio({
                 <li
                   key={check.label}
                   className={`flex items-center gap-2 text-[13px] ${
-                    check.ok ? "text-jade" : "text-muted"
+                    check.ok ? "text-[#07C160]" : "text-[#888888]"
                   }`}
                 >
                   <span
                     className={`size-1.5 rounded-full ${
-                      check.ok ? "bg-jade" : "bg-gold/40"
+                      check.ok ? "bg-[#07C160]" : "bg-[#E5E5E5]"
                     }`}
                     aria-hidden
                   />
@@ -523,7 +523,7 @@ export function WeavingStudio({
             </ul>
           </div>
           {achieved ? (
-            <p className="mt-4 border-l-2 border-jade bg-jade/5 p-3 text-sm leading-relaxed text-ink">
+            <p className="mt-4 border-l-2 border-[#07C160] bg-[#07C160]/5 p-3 text-sm leading-relaxed text-[#191919]">
               {goal.success[lang]}
             </p>
           ) : null}
@@ -709,9 +709,9 @@ export function WeavingStudio({
             </g>
           </svg>
 
-          <div className="mt-4 border-t border-gold/25 pt-3">
+          <div className="mt-4 border-t border-[#E5E5E5] pt-3">
             <p className={eyebrowClass}>{t("inscription", lang)}</p>
-            <p className="mt-1 font-display text-sm leading-6 text-ink">
+            <p className="mt-1 text-sm leading-6 text-[#191919]">
               {pick(pattern.inscription, lang)}
             </p>
           </div>
@@ -724,10 +724,10 @@ export function WeavingStudio({
           onHoverCol={setHoverCol}
         />
 
-        <div className="space-y-1.5 px-1 text-[11px] leading-relaxed text-muted">
+        <div className="space-y-1.5 px-1 text-[11px] leading-relaxed text-[#888888]">
           <p>{t("cardsExplainer", lang)}</p>
           <p>{t("loomExplainer", lang)}</p>
-          <p className="text-gold">
+          <p className="text-[#888888]">
             {ada ? t("weavingNoteAda", lang) : t("weavingNoteArtisan", lang)}
           </p>
         </div>

@@ -23,25 +23,26 @@ export const STUDIO_COPY = {
 } satisfies Record<string, L>;
 
 /**
- * Shared studio chrome, aligned with Dev 2's shell:
- * gold 44px primary buttons with light text, ivory ghost buttons with a jade
- * hover, ivory inputs that turn paper-white on focus, paper-panel cards.
+ * Shared studio chrome, aligned with Dev 2's WeChat Moments shell:
+ * green 44px primary buttons, white cards with hairline dividers, grey grouped
+ * surfaces, link-blue names, fact cards with a 3px coloured left border.
  */
 export const primaryButton =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-sm bg-gold px-4 font-display text-[15px] text-[#fffaf0] transition-colors duration-200 hover:bg-[#9a7234] disabled:cursor-not-allowed disabled:opacity-45";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#07C160] px-4 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#06ad56] disabled:cursor-not-allowed disabled:opacity-45";
 
 export const ghostButton =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-sm border border-gold/40 bg-ivory/70 px-4 font-display text-[14px] text-ink-soft transition-colors duration-200 hover:border-jade hover:text-jade disabled:cursor-not-allowed disabled:opacity-45";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-[#E5E5E5] bg-white px-4 text-[14px] text-[#191919] transition-colors duration-200 hover:border-[#07C160] hover:text-[#07C160] disabled:cursor-not-allowed disabled:opacity-45";
 
 export const quietButton =
-  "inline-flex items-center justify-center gap-1.5 rounded-sm px-2 py-1.5 text-[12px] text-muted transition-colors duration-200 hover:bg-ivory-deep/60 hover:text-jade disabled:cursor-not-allowed disabled:opacity-45";
+  "inline-flex items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-[12px] text-[#888888] transition-colors duration-200 hover:bg-[#F7F7F7] hover:text-[#07C160] disabled:cursor-not-allowed disabled:opacity-45";
 
-export const cardClass = "paper-panel rounded-sm";
+export const cardClass = "rounded-lg border border-[#E5E5E5] bg-white";
 
-export const eyebrowClass = "text-[10.5px] uppercase tracking-[0.3em] text-gold";
+export const eyebrowClass = "text-[12px] font-medium text-[#888888]";
 
 export const inputClass =
-  "w-full rounded-sm border border-input bg-ivory/60 px-3.5 py-2.5 text-[15px] leading-[1.6] text-ink outline-none transition-colors duration-200 placeholder:text-muted focus:border-gold focus:bg-paper disabled:opacity-60";
+  "w-full rounded-md border border-[#E5E5E5] bg-[#F7F7F7] px-3.5 py-2.5 text-[15px] leading-[1.6] text-[#191919] outline-none transition-colors duration-200 placeholder:text-[#B2B2B2] focus:border-[#07C160] focus:bg-white disabled:opacity-60";
 
-export const factCardClass =
-  "rounded-r-sm border-l-2 border-gold bg-ivory-deep/45";
+export const factCardClass = "rounded border-l-[3px] border-[#576B95] bg-[#F7F7F7]";
+
+export const nameClass = "text-[#576B95]";
