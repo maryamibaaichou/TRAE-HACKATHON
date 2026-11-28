@@ -51,14 +51,14 @@ Owners: **D1** = AI/Content/Integration · **D2** = Frontend/Social · **D3** = 
 
 | # | Feature | Files | Status |
 | --- | --- | --- | --- |
-| C1 | Studio shell + persona picker + track routing | `components/create/*` | todo |
-| C2 | Reusable text studio (brief, constraints, draft, submit) | `components/create/TextStudio.tsx` | todo |
-| C3 | Critique renderer (score, 3 criteria, revision) | `components/create/FeedbackPanel.tsx` | todo |
-| C4 | Deterministic weaving engine | `lib/weaving/index.ts` | todo |
-| C5 | Weaving canvas (SVG threads, palette, motif) | `components/create/WeavingStudio.tsx` | todo |
-| C6 | Punch cards + lift plan visualisation | `components/create/PunchCards.tsx` | todo |
-| C7 | Ada ⇄ A-Jin framing switch | `components/create/WeavingStudio.tsx` | todo |
-| C8 | Save pattern (PNG/SVG download) | `components/create/WeavingStudio.tsx` | todo |
+| C1 | Studio shell + persona picker + track routing | `components/create/*` | done |
+| C2 | Reusable text studio (brief, constraints, draft, submit) | `components/create/TextStudio.tsx` | done |
+| C3 | Critique renderer (score, 3 criteria, revision) | `components/create/FeedbackPanel.tsx` | done |
+| C4 | Deterministic weaving engine | `lib/weaving/index.ts` | done |
+| C5 | Weaving canvas (SVG threads, palette, motif) | `components/create/WeavingStudio.tsx` | done |
+| C6 | Punch cards + lift plan visualisation | `components/create/PunchCards.tsx` | done |
+| C7 | Ada ⇄ A-Jin framing switch | `components/create/WeavingStudio.tsx` | done |
+| C8 | Save pattern (PNG/SVG download) | `components/create/WeavingStudio.tsx` | done |
 | C9 | Studio integration with chat (optional "take it to the studio") | `components/create/*` | todo |
 
 ## Cross-cutting (coordinate in group chat before editing)
