@@ -1,59 +1,80 @@
 {
-  "testedSourceCommit": "d475c05f4f16becbc18953e8573bc5d80b31fba0",
-  "productionOutput": ".next-final-verified",
-  "buildId": "WbRO7OBUED_TVPdnb1Oe6",
+  "applicationSourceCommit": "4335d9267630ddb60a47d2eee4d001f91aae5328",
+  "productionOutput": ".next-final",
+  "buildId": "2UZDHIiWkwEiyj0yjWjDV",
   "productionUrl": "http://127.0.0.1:3017",
   "checks": {
     "typecheck": "passed",
     "lint": "passed",
-    "vitest": 128,
-    "node": 14,
-    "total": 142,
+    "vitest": 130,
+    "node": 17,
+    "total": 147,
     "webpackProductionBuild": "passed",
     "diffCheck": "passed"
   },
+  "buildCommand": "TIMEBRIDGE_DIST_DIR=.next-final npm run build -- --webpack",
   "defaultTurbopack": "Blocked by environment worker-port permission; not reported as passing",
   "includedTips": {
     "dev1": "e63ef14",
-    "social": "f56bc6b",
-    "maryam": "ec8e955",
+    "social": "26eca7b",
+    "maryam": "a173788",
     "p0": "9ce702c",
     "groupCorrection": "4581124"
   },
+  "allIncludedTipsAreAncestors": true,
   "browser": {
-    "realInference": [
-      "Discover first-question CTA returned live Confucius reply",
-      "Exact Ada prompt Can a machine think? returned live reply and recovered composer",
-      "Ada completed-puzzle handoff returned live reply",
-      "Group debate rendered three distinct speakers"
-    ],
+    "finalIndependentAudit": "4335d92: final A-Jin handoff, explicit colour preference and darker labels passed; all three delivered designs reached chat, live reply rendered, composer usable, zero errors/warnings.",
     "workshops": [
-      "Ada all three puzzles completed through actual card and thread selection plus hole correction",
-      "Independent audit confirmed neutral Confucius and Napoleon endings, editable Du Fu poem, starting comparison, persistent edits and choice-to-chat handoff",
-      "Separate optional commission showed its instructions and empty draft; independent audit obtained a live critique"
+      "All four choice workshops complete; neutral outcomes, reflection and actual-choice handoff verified",
+      "Du Fu poem can be edited and compared; drafts/edits survive guide switches",
+      "Separate writing commission shows its own brief, constraints and rubric before an empty draft; live critique verified",
+      "Ada card selection, thread choice and three wrong-hole corrections all complete against the actual matrix",
+      "A-Jin three customers: wrong choices get feedback, correct designs deliver, delivered controls disable, three matching swatches appear; guide switching retains progress",
+      "Optional existing free loom retains SVG/PNG export and lift-plan inspection"
     ],
-    "faultProxy": {
-      "scope": "Local-only deliberate faults through the actual production client; not live provider success",
-      "malformedComment200": "recovered with labelled scripted error",
+    "liveAndPrepared": [
+      "Exact offered persona starters and sequential scenario turns are prepared/scripted, including the legacy Napoleon canteen question",
+      "Novel exact Ada prompt Can a machine think? returns live inference when provider is available",
+      "Live group renders separate speakers; group dialogue depth remains limited",
+      "Latest social comment prompt returned a live Du Fu reply with visible provenance and cleared pending state"
+    ],
+    "responsive": "Full HD1920x1080 inspected; 390px mobile screens fit without page overflow; new Ada cells usable; optional legacy loom cells remain small.",
+    "providerFailureUI": {
+      "source": "same production output, separate local instance with dummy key and deliberately stalled local provider",
+      "result": "Scripted demo reply rendered; composer enabled; entering a new draft enabled Send; zero browser errors",
+      "latency": "No new end-to-end latency claim; eight-second provider / ten-second client bounds have regression coverage"
+    },
+    "otherFaultUI": {
+      "scope": "Local-only deliberate faults through actual production client",
+      "malformedComment200": "recovered with labelled prepared fallback",
       "stalledCommentJSONBodyAbortMs": 9996,
-      "reloadPendingComment": "restored text without stuck pending state",
+      "reloadPendingComment": "restored text without stuck pending",
       "resetLateChatAbortMs": 296,
       "nextScriptedDM": "rendered and composer recovered",
-      "scriptedGroup": "Ada/A-Jin/Ada correctly attributed with curated source"
+      "scriptedGroup": "Ada/A-Jin/Ada attribution and curated source retained"
     },
-    "styles": "A missing-utility Webpack build was rejected. Existing Tailwind loader now runs in both build pipelines; corrected CSS and desktop screenshot were inspected.",
+    "assets": "Final page and all ten referenced Next assets returned200; stable3011 and recording3016 remained200.",
     "consoleErrors": []
   },
-  "historicalReviewScope": "Selected high-risk claims and references reviewed; no claim that all 71 supplied entries are independently authenticated. Traditions and unverified locators are explicit.",
+  "sourceIntegrity": {
+    "realEnvironmentFilesTracked": [],
+    "privateCredentialPaths": [],
+    "configuredSecretsAndTokenPatterns": "no findings in tracked source, additional history and23client JavaScript files",
+    "exampleTemplateOnly": true
+  },
+  "historicalReviewScope": "Selected high-risk claims and references reviewed earlier; no claim that all71 supplied entries are independently authenticated. Debated traditions and unverified locators are explicit. No further historical research in the final consumer integration.",
   "limitations": [
-    "Live model wording varies; a formatted three-speaker response does not prove a sustained debate.",
-    "Localhost preview is not a public deployment. Repository judge access is restricted or unverified.",
-    "No measured learning gains, formal grading validity or broad accessibility certification."
+    "Novel live historical prose can be inaccurate; curated cards support their own text, not every generated sentence.",
+    "Group replies can remain parallel monologues.",
+    "Ethics, strategy and travel workshops are short choice activities.",
+    "Some metadata and optional legacy loom cells remain small; no broad accessibility certification.",
+    "No measured learning gains or formal grading validity.",
+    "Localhost is not a public deployment; unauthenticated repository access is restricted or unverified."
   ],
   "stableFallback": {
     "commit": "f209845",
     "url": "http://127.0.0.1:3011",
-    "remoteBranch": "backup/ui-fallback unchanged"
+    "existingRemoteBranch": "backup/ui-fallback unchanged"
   },
-  "submission": "No organiser form submitted; product audit remains active."
+  "operatorActions": "No organiser submission, public deployment, presentation preparation or product-freeze declaration."
 }

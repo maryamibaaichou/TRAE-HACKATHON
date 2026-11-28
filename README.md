@@ -2,7 +2,7 @@
 
 History without borders. A bilingual educational social experience with Confucius, Napoleon, Du Fu, Ibn Battuta, Ada Lovelace and A-Jin, a fictional Han-era Chengdu weaver. Li Bai appears as a fictional guest in the social feed.
 
-Discover their posts and historical context, compare perspectives in DMs and the group room, then make something in a choice workshop, Ada’s card puzzles or A-Jin’s weaving studio. Dialogue is fictional interpretation. Fact cards resolve from curated data; the model cannot supply their text. A source reporting an episode is distinguished from independent confirmation, and debated traditions are labelled.
+Discover their posts and historical context, compare perspectives in DMs and the group room, then make something in a choice workshop, Ada’s card puzzles or A-Jin’s weaving studio. Dialogue is fictional interpretation. Fact cards resolve from curated data; the model cannot supply their text. Live fictional prose can still make mistakes; a source card supports its own curated text, not every generated sentence. A source reporting an episode is distinguished from independent confirmation, and debated traditions are labelled.
 
 ## Run
 
@@ -22,8 +22,8 @@ npm run dev
 npm run typecheck
 npm run lint
 npm test
-TIMEBRIDGE_DIST_DIR=.next-final-verified npm run build -- --webpack
-TIMEBRIDGE_DIST_DIR=.next-final-verified npm run start -- --port 3017 --hostname 127.0.0.1
+TIMEBRIDGE_DIST_DIR=.next-final npm run build -- --webpack
+TIMEBRIDGE_DIST_DIR=.next-final npm run start -- --port 3017 --hostname 127.0.0.1
 ```
 
 `npm test` includes AI, memory, DOM/store, comment lifecycle, content, weaving and workshop suites. Provider configuration is not proof of live inference: use the source on the actual reply. Provider operations are bounded at eight seconds; the browser request and optional critique have a ten-second deadline. Reset and unmount cancel abandoned chat requests.
@@ -34,12 +34,12 @@ Use separate worktrees for simultaneous builds. If using `TIMEBRIDGE_DIST_DIR`, 
 
 ## Competition integration — 28 November 2026
 
-- Includes Dev 1 `e63ef14`, Dev 2 `f56bc6b`, Maryam `ec8e955`, P0 reliability `9ce702c` and the reviewed content/group correction `4581124`.
-- Six bilingual scenarios, eighteen supplied humorous interactions, twelve new social posts, ten discoveries, 71 source-registry entries and six voice prompts. The actual registry exceeds the advertised 60 entries. A specific Ada/A-Jin fallback also explains external cards versus instructions in computer memory.
+- Includes Dev 1 `e63ef14`, Dev 2 `26eca7b`, Maryam `a173788`, P0 reliability `9ce702c` and the reviewed content/group correction `4581124`.
+- Six bilingual scenarios, eighteen supplied humorous interactions, twelve new social posts, ten discoveries, 71 source-registry entries and six voice prompts. Exact offered persona starters and sequential scenario turns use prepared scripts with a truthful mode label; new questions can use live inference. The actual registry exceeds the advertised 60 entries. A specific Ada/A-Jin fallback also explains external cards versus instructions in computer memory.
 - Thirty persona posts and nine explicitly fictional moments, including photo grids and comic posts; guest Li Bai has no invented seventh DM persona. User comments receive bounded, validated replies with live/scripted provenance, and interrupted loading does not survive reload.
 - Four choice workshops: Confucius's dilemma, Napoleon's decisions, Du Fu's four-line pastiche and Ibn Battuta's imagined route. Du Fu’s assembled poem can be revised and compared with its starting pastiche. Each ending offers reflection and a conversation about the selected choices. A separate optional writing commission shows its own brief before an empty draft. Progress and drafts survive navigation and persona switches.
-- Ada’s three puzzles select an instruction card, separate thread material from instructions, then correct three wrong holes using a true pattern comparison. A-Jin’s cloud/cinnabar commission retains the adjustable deterministic loom, punch cards, lift plans and SVG/PNG export. The Han/Jacquard comparison does not assert direct historical lineage or equate a loom with a stored-program computer.
-- The final gate is 128 Vitest tests plus 14 Node tests: **142 total**, with typecheck, lint, production build, secret audit and a production browser journey. Exact source/build identifiers and observations are recorded with the final release evidence.
+- Ada’s three puzzles select an instruction card, separate thread material from instructions, then correct three wrong holes using a true pattern comparison. A-Jin interprets three fictional customer commissions, selects motif and colour, receives feedback and delivers three swatches. An optional free-weaving panel retains the adjustable deterministic loom, punch cards, lift plans and SVG/PNG export. The Han/Jacquard comparison does not assert direct historical lineage or equate a loom with a stored-program computer.
+- The final gate is 130 Vitest tests plus 17 Node tests: **147 total**, with typecheck, lint, production build, secret audit and a production browser journey. Exact source/build identifiers and observations are recorded with the final release evidence.
 
 Historical review and test scope: [content integration](docs/content-integration.md). P0 fault-injection evidence: [chat blocker verification](docs/chat-blocker-verification.json). Earlier production evidence is retained in [verification.json](docs/verification.json); it predates the final enhanced release and must not be mistaken for a measurement of the newest build.
 
@@ -49,7 +49,7 @@ Historical review and test scope: [content integration](docs/content-integration
 2. **0:35–1:15 — Connect:** give Ada a name, ask “Can a machine think?”, then use a follow-up. Show actual live/scripted provenance and memory.
 3. **1:15–1:45 — Group:** invite Ada and A-Jin to compare a loom with a computer. Show distinct speaker bubbles and one meaningful difference.
 4. **1:45–2:15 — Choice workshop:** make two decisions with Confucius, see reactions and the resulting artefact. Toggle languages.
-5. **2:15–2:55 — Weaving:** choose Ada’s matching card and correct a wrong hole; switch to A-Jin’s cloud/cinnabar commission and export the cloth.
+5. **2:15–2:55 — Weaving:** choose Ada’s matching card and correct a wrong hole; complete an A-Jin customer commission, then open optional free weaving to export a cloth.
 6. **2:55–3:00 — Close:** ask the learner to explain which instruction changed the pattern.
 
 ## Stable fallback and submission
