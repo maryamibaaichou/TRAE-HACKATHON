@@ -166,6 +166,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   }, [lang]);
 
+  // Show which engine is answering before the first reply, so a scripted
+  // demo is labelled from the start rather than only after one message.
+  useEffect(() => {
+    if (!ready) return;
+    let cancelled = false;
+    fetch("/api/chat")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((status: { live?: boolean } | null) => {
+        if (!cancelled && status) setSource(status.live ? "live" : "scripted");
+      })
+      .catch(() => {
+        /* status is cosmetic: a failed probe leaves the label hidden */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [ready]);
+
   const setLang = useCallback((next: Lang) => {
     setLangState(next);
     langRef.current = next;
@@ -217,7 +235,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const withUser = [...(convRef.current[target] ?? []), userMsg];
     commit(target, withUser);
     setThinking((prev) => ({ ...prev, [target]: true }));
-    const epoch = epochRef.current[target] ?? 0;
+    // Every send starts a new epoch and writes it into the ref, so the
+    // "was this thread reset meanwhile?" check below compares real numbers.
+    const epoch = (epochRef.current[target] ?? 0) + 1;
+    epochRef.current = { ...epochRef.current, [target]: epoch };
 
     const history = withUser.slice(-16).map((m) => ({
       role: m.role,
