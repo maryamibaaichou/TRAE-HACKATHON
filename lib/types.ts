@@ -191,8 +191,8 @@ export interface WeavePattern {
   cells: number[][];
   /** Punch-card rows (Jacquard framing) as binary strings. */
   cards: string[];
-  /** Heddle lift plan for the Han loom framing. */
-  liftPlan: number[];
+  /** Heddle lift plan for the Han loom framing: per row, the lifted warp indices. */
+  liftPlan: number[][];
   /** Human-readable reading of the intention, generated deterministically. */
   inscription: L;
 }
