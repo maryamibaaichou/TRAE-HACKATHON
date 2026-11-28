@@ -7,6 +7,7 @@ import { useApp, GROUP_TITLE } from "@/lib/store";
 import { pick, t } from "@/lib/i18n";
 import { Avatar, GroupAvatar } from "@/components/discover/Portrait";
 import { tx } from "@/components/shell/copy";
+import { isVoice } from "@/components/connect/VoiceBubble";
 
 function excerpt(text: string | undefined, n = 28): string {
   if (!text) return "";
@@ -50,7 +51,11 @@ export function ConversationRail() {
   };
 
   const groupLast = messagesFor("group").at(-1);
-  const preview = (m?: { role: string; text: string }) => (m ? `${m.role === "user" ? t("you", lang) + colon : ""}${excerpt(m.text)}` : "");
+  const preview = (m?: { id: string; role: string; text: string; personaId?: string }) => {
+    if (!m) return "";
+    if (m.role === "persona" && m.personaId && isVoice(m.id)) return `[${tx("voice", lang)}]`;
+    return `${m.role === "user" ? t("you", lang) + colon : ""}${excerpt(m.text)}`;
+  };
 
   return (
     <nav aria-label={t("conversations", lang)} className="tb-strip flex overflow-x-auto bg-white min-[900px]:flex-col min-[900px]:overflow-visible">
