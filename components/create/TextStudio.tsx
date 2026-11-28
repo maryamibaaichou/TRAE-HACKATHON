@@ -91,7 +91,7 @@ export function TextStudio({
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
+    <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
       <aside className={`${cardClass} relative p-6 sm:p-7`}>
         <span className="seal-stamp absolute right-5 top-5 size-10 rounded-[2px] text-lg">
           {persona.seal}
@@ -138,7 +138,7 @@ export function TextStudio({
         </details>
       </aside>
 
-      <div className="space-y-5">
+      <div className="min-w-0 space-y-5">
         <div className={`${cardClass} p-5 sm:p-6`}>
           <div className="flex items-center justify-between gap-3">
             <label

@@ -1,0 +1,27 @@
+{
+  "provider": "Alibaba DashScope via OpenAI-compatible adapter",
+  "model": "qwen-plus",
+  "browserErrors": [],
+  "liveChecks": [
+    {
+      "test": "dufu-zh",
+      "source": "live",
+      "latencyMs": 4607
+    },
+    {
+      "test": "memory-recall-en",
+      "source": "live",
+      "latencyMs": 4305
+    },
+    {
+      "test": "group-en",
+      "source": "live",
+      "latencyMs": 4475
+    },
+    {
+      "test": "studio-en",
+      "source": "live",
+      "latencyMs": 6077
+    }
+  ]
+}

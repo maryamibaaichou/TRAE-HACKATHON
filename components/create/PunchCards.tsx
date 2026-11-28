@@ -24,7 +24,7 @@ export function PunchCards({
   const [view, setView] = useState<"cards" | "lift">("cards");
 
   return (
-    <div className={`${cardClass} p-5`}>
+    <div className={`${cardClass} min-w-0 p-5`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className={eyebrowClass}>{t("punchCards", lang)}</p>
         <div className="inline-flex rounded-full border border-gold/40 bg-paper p-0.5">

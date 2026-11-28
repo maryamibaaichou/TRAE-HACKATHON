@@ -31,7 +31,7 @@ export function CreateScreen({
   const persona = PERSONAS.find((item) => item.id === activeId) ?? PERSONAS[0];
 
   return (
-    <section>
+    <section className="min-w-0 px-4 py-6 min-[900px]:px-0 min-[900px]:py-0">
       <header>
         <p className="text-[11px] uppercase tracking-[0.42em] text-gold">
           TIMEBRIDGE
@@ -72,7 +72,7 @@ export function CreateScreen({
                 role="radio"
                 aria-checked={selected}
                 onClick={() => setActiveId(item.id)}
-                className="group flex flex-col text-left"
+                className="group flex min-w-0 flex-col text-left"
               >
                 <span
                   className={`relative block aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-ivory-deep transition-all duration-200 ${

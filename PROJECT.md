@@ -5,7 +5,7 @@
 
 Track: **屏幕里的故人 — Interactive AI Humanities Experience**
 Team: Sichuan University TRAE Hackathon · 3 developers
-Status: foundation published · modules in parallel development
+Status: integrated release · production build and live browser journey verified
 
 ---
 

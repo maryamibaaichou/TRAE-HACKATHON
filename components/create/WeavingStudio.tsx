@@ -246,7 +246,7 @@ export function WeavingStudio({
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,330px)_minmax(0,1fr)]">
+    <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,330px)_minmax(0,1fr)]">
       <aside className={`${cardClass} p-5 sm:p-6`}>
         <div className="flex items-center gap-3">
           <span className="size-11 shrink-0 overflow-hidden rounded-full border border-gold/40">
@@ -430,7 +430,7 @@ export function WeavingStudio({
         </div>
       </aside>
 
-      <div className="space-y-5">
+      <div className="min-w-0 space-y-5">
         <div className={`${cardClass} p-5 sm:p-6`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className={eyebrowClass}>
