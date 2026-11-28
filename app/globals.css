@@ -253,9 +253,36 @@
 /* components */
 /* Developer 2: add shell/feed/chat styles below this line only. */
 
-/* ---- shell ---- */
+/* WeChat-Moments style (team choice, docs/design/style-01-wechat-moments.md).
+   Component-scoped variables only; the locked brand tokens above are untouched. */
+@layer components {
+.wx {
+  --wx-bg: #ededed;
+  --wx-soft: #f7f7f7;
+  --wx-text: #191919;
+  --wx-sub: #888888;
+  --wx-faint: #b2b2b2;
+  --wx-line: #e5e5e5;
+  --wx-blue: #576b95;
+  --wx-green: #07c160;
+  --wx-bubble: #95ec69;
+  --wx-red: #fa5151;
+  --wx-amber: #e6a23c;
+  color: var(--wx-text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: var(--wx-soft);
+}
+.wx h1,
+.wx h2,
+.wx h3,
+.wx h4 {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+/* screen entrance */
 .tb-screen {
-  animation: tb-screen-in 240ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: tb-screen-in 220ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 @keyframes tb-screen-in {
   from {
@@ -267,14 +294,8 @@
     transform: none;
   }
 }
-.tb-nav-item:hover svg {
-  transform: translateY(-1px);
-}
-.tb-nav-item svg {
-  transition: transform 200ms ease-out;
-}
 
-/* Horizontal strips (persona plates, conversation chips, starters) scroll without a visible bar. */
+/* horizontal strips scroll without a visible bar */
 .tb-strip {
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -283,46 +304,72 @@
   display: none;
 }
 
-/* ---- discover ---- */
-.tb-plate-frame {
-  box-shadow:
-    0 1px 0 rgba(30, 27, 22, 0.05),
-    0 14px 30px -22px rgba(30, 27, 22, 0.55);
-  transition:
-    transform 220ms ease-out,
-    box-shadow 220ms ease-out;
+/* Moments: like/comment box with the little notch */
+.wx-reactions {
+  position: relative;
+  background: var(--wx-soft);
+  border-radius: 4px;
 }
-.tb-plate:hover .tb-plate-frame,
-.tb-plate:focus-visible .tb-plate-frame {
-  transform: translateY(-2px);
-  box-shadow:
-    0 1px 0 rgba(30, 27, 22, 0.05),
-    0 22px 40px -24px rgba(30, 27, 22, 0.6);
-}
-.tb-post {
-  transition: box-shadow 220ms ease-out;
-}
-.tb-post:hover {
-  box-shadow:
-    0 1px 0 rgba(30, 27, 22, 0.04),
-    0 22px 48px -30px rgba(30, 27, 22, 0.5);
+.wx-reactions::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 12px;
+  border: 6px solid transparent;
+  border-top: 0;
+  border-bottom-color: var(--wx-soft);
 }
 
-/* ---- connect ---- */
-.tb-letter {
-  background-image: linear-gradient(rgba(176, 132, 63, 0.035) 1px, transparent 1px);
-  background-size: 100% 32px;
+/* chat bubbles with tails */
+.wx-bubble {
+  position: relative;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: break-word;
 }
-.tb-msg {
-  animation: tb-fade-up 220ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+.wx-bubble::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  border: 6px solid transparent;
 }
-.tb-thread {
+.wx-bubble.in {
+  background: #fff;
+}
+.wx-bubble.in::before {
+  left: -11px;
+  border-right-color: #fff;
+}
+.wx-bubble.out {
+  background: var(--wx-bubble);
+}
+.wx-bubble.out::before {
+  right: -11px;
+  border-left-color: var(--wx-bubble);
+}
+
+.wx-cell {
+  transition: background-color 150ms ease-out;
+}
+.wx-cell:hover {
+  background: #f2f2f2;
+}
+.wx-cell:active {
+  background: #e8e8e8;
+}
+.wx-msg {
+  animation: tb-fade-up 200ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.wx-thread {
   overscroll-behavior: contain;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tb-screen,
-  .tb-msg {
+  .wx-msg {
     animation: none !important;
   }
+}
 }

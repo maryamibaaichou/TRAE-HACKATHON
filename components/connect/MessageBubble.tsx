@@ -3,14 +3,14 @@
 import type { ChatMessage, Lang } from "@/lib/types";
 import { PERSONAS, PERSONA_MAP } from "@/lib/personas";
 import { pick, t } from "@/lib/i18n";
-import { Avatar } from "@/components/discover/Portrait";
+import { Avatar, GroupAvatar } from "@/components/discover/Portrait";
 import { FactCardView } from "@/components/discover/FactCard";
 
-/** All persona names in both languages, used to bold "Name — line" in the group room. */
+/** All persona names in both languages, used to highlight "Name — line" in the group room. */
 const SPEAKERS = new Set(PERSONAS.flatMap((p) => [p.name.zh, p.name.en, p.latin]));
 const LINE_RE = /^\s*([^—–:：\-]{1,28}?)\s*(?:——|—|–|-|:|：)\s*(.+)$/;
 
-function Lines({ text }: { text: string }) {
+function Lines({ text, lang }: { text: string; lang: Lang }) {
   return (
     <>
       {text.split("\n").map((line, i) => {
@@ -18,8 +18,8 @@ function Lines({ text }: { text: string }) {
         if (m && SPEAKERS.has(m[1].trim())) {
           return (
             <span key={i} className="block">
-              <b className="font-display font-semibold text-jade">{m[1].trim()}</b>
-              <span className="mx-1.5 text-gold">—</span>
+              <b className="font-semibold text-[var(--wx-blue)]">{m[1].trim()}</b>
+              {lang === "zh" ? "：" : ": "}
               {m[2]}
             </span>
           );
@@ -34,38 +34,31 @@ function Lines({ text }: { text: string }) {
   );
 }
 
-export function MessageBubble({ msg, lang }: { msg: ChatMessage; lang: Lang }) {
+/** WeChat bubbles: incoming white on the left, outgoing green on the right, avatars beside. */
+export function MessageBubble({ msg, lang, showName }: { msg: ChatMessage; lang: Lang; showName: boolean }) {
   if (msg.role === "user") {
     return (
-      <div className="tb-msg flex justify-end">
-        <div className="max-w-[82%] rounded-[14px] rounded-br-[3px] bg-jade px-4 py-2.5 text-[15px] leading-[1.7] text-[#f7f2e6] shadow-[0_8px_20px_-14px_rgba(19,48,41,0.8)]">
-          <Lines text={msg.text} />
+      <div className="wx-msg flex justify-end gap-2.5">
+        <div className="wx-bubble out max-w-[72%] min-[600px]:max-w-[64%]">
+          <Lines text={msg.text} lang={lang} />
         </div>
+        <span className="grid size-10 shrink-0 place-items-center rounded-[6px] bg-[var(--wx-green)] text-[15px] font-semibold text-white" aria-hidden>
+          {t("you", lang).slice(0, 1)}
+        </span>
       </div>
     );
   }
 
   const persona = msg.personaId ? PERSONA_MAP[msg.personaId] : null;
   return (
-    <div className="tb-msg flex gap-3">
-      {persona ? (
-        <Avatar persona={persona} lang={lang} size={36} className="mt-5" />
-      ) : (
-        <span className="seal-stamp mt-5 size-9 shrink-0 rounded-full text-[15px]" aria-hidden>
-          会
-        </span>
-      )}
-      <div className="min-w-0 max-w-[86%] flex-1">
-        <p className="mb-1 text-[12px] text-muted">
-          {persona ? <span className="font-display text-[13.5px] text-ink">{pick(persona.name, lang)}</span> : null}
-          {persona?.id === "artisan" ? <span className="ml-2 text-silk">{t("fictionalTag", lang)}</span> : null}
-        </p>
-        <div className="w-fit max-w-full rounded-[14px] rounded-tl-[3px] border border-gold/25 bg-paper px-4 py-2.5 font-display text-[15.5px] leading-[1.8] text-ink shadow-[0_10px_24px_-20px_rgba(30,27,22,0.6)]">
-          <Lines text={msg.text} />
+    <div className="wx-msg flex gap-2.5">
+      {persona ? <Avatar persona={persona} lang={lang} size={40} /> : <GroupAvatar personas={PERSONAS} lang={lang} size={40} />}
+      <div className="flex min-w-0 max-w-[76%] flex-col items-start min-[600px]:max-w-[68%]">
+        {showName && persona ? <p className="mb-1 text-[12.5px] text-[var(--wx-sub)]">{pick(persona.name, lang)}</p> : null}
+        <div className="wx-bubble in max-w-full">
+          <Lines text={msg.text} lang={lang} />
           {msg.translation ? (
-            <p className="mt-2 border-t border-gold/25 pt-2 font-sans text-[13px] italic leading-relaxed text-ink-soft">
-              {msg.translation}
-            </p>
+            <p className="mt-1.5 border-t border-[var(--wx-line)] pt-1.5 text-[13.5px] text-[var(--wx-sub)]">{msg.translation}</p>
           ) : null}
         </div>
         {msg.contextCard ? (
@@ -75,7 +68,7 @@ export function MessageBubble({ msg, lang }: { msg: ChatMessage; lang: Lang }) {
             year={msg.contextCard.year}
             sourceNote={msg.contextCard.sourceNote}
             lang={lang}
-            className="mt-2.5 max-w-[520px]"
+            className="mt-2 w-full max-w-[420px] bg-white"
           />
         ) : null}
       </div>

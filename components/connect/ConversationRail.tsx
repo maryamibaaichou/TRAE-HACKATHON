@@ -1,94 +1,78 @@
 "use client";
 
+import type { ReactNode } from "react";
 import type { ChatTarget } from "@/lib/types";
 import { PERSONAS } from "@/lib/personas";
 import { useApp, GROUP_TITLE } from "@/lib/store";
 import { pick, t } from "@/lib/i18n";
-import { Avatar, AvatarStack } from "@/components/discover/Portrait";
+import { Avatar, GroupAvatar } from "@/components/discover/Portrait";
+import { tx } from "@/components/shell/copy";
 
-function excerpt(text: string | undefined, n = 30): string {
+function excerpt(text: string | undefined, n = 28): string {
   if (!text) return "";
   const one = text.replace(/\s+/g, " ").trim();
   return one.length > n ? `${one.slice(0, n)}…` : one;
 }
 
-/** Group room pinned on top, then six DMs. Becomes a horizontal strip under 900px. */
+/** WeChat conversation list: pinned group on top, then the six DMs. Horizontal strip under 900px. */
 export function ConversationRail() {
   const { lang, activeTarget, openConversation, messagesFor, isThinking } = useApp();
+  const colon = lang === "zh" ? "：" : ": ";
 
-  const item = (target: ChatTarget, body: React.ReactNode) => {
+  const row = (target: ChatTarget, avatar: ReactNode, name: string, preview: string, tag?: ReactNode, pinned = false) => {
     const active = activeTarget === target;
+    const busy = isThinking(target);
     return (
       <button
         key={target}
         type="button"
         onClick={() => openConversation(target)}
         aria-current={active ? "true" : undefined}
-        className={`tb-rail-item relative flex shrink-0 items-center gap-3 rounded-sm px-3 py-2.5 text-left transition-colors duration-200 min-[900px]:w-full ${
-          active ? "bg-jade/[0.07] text-ink" : "text-ink-soft hover:bg-ivory-deep/50"
-        }`}
+        className={`wx-cell relative flex shrink-0 items-center gap-3 px-3 py-2.5 text-left min-[900px]:w-full min-[900px]:px-4 min-[900px]:py-3 ${
+          active ? "bg-[#dedede] hover:bg-[#dedede]" : pinned ? "bg-[var(--wx-soft)]" : "bg-white"
+        } max-[899px]:flex-col max-[899px]:gap-1 max-[899px]:rounded-lg max-[899px]:px-2 max-[899px]:py-2`}
       >
-        <span
-          aria-hidden
-          className={`absolute left-0 top-2 bottom-2 w-[2px] rounded-full bg-gold transition-opacity duration-200 ${active ? "opacity-100" : "opacity-0"}`}
-        />
-        {body}
-        {isThinking(target) ? (
-          <span className="thinking-dot absolute right-2.5 top-2.5 size-2 rounded-full bg-gold" aria-label={t("thinking", lang)} />
-        ) : null}
+        <span className="relative">
+          {avatar}
+          {busy ? <span className="absolute -right-1 -top-1 size-2.5 rounded-full border-2 border-white bg-[var(--wx-green)]" aria-label={tx("typing", lang)} /> : null}
+        </span>
+        <span className="min-w-0 flex-1 max-[899px]:w-[64px] max-[899px]:flex-none max-[899px]:text-center">
+          <span className="flex items-center gap-1.5">
+            <span className="truncate text-[15.5px] max-[899px]:text-[12px]">{name}</span>
+            <span className="max-[899px]:hidden">{tag}</span>
+          </span>
+          <span className="block truncate text-[13px] text-[var(--wx-faint)] max-[899px]:hidden">
+            {busy ? <span className="text-[var(--wx-green)]">{tx("typing", lang)}</span> : preview}
+          </span>
+        </span>
       </button>
     );
   };
 
   const groupLast = messagesFor("group").at(-1);
+  const preview = (m?: { role: string; text: string }) => (m ? `${m.role === "user" ? t("you", lang) + colon : ""}${excerpt(m.text)}` : "");
 
   return (
-    <nav aria-label={t("conversations", lang)} className="flex flex-col">
-      <p className="hidden px-3 pb-2 text-[10.5px] uppercase tracking-[0.32em] text-gold min-[900px]:block">
-        {t("conversations", lang)}
-      </p>
-      <div className="tb-strip flex gap-1 overflow-x-auto pb-1 min-[900px]:flex-col min-[900px]:overflow-visible min-[900px]:pb-0">
-        {item(
-          "group",
-          <>
-            <span className="hidden min-[900px]:block">
-              <AvatarStack personas={PERSONAS.slice(0, 3)} lang={lang} size={26} />
-            </span>
-            <span className="min-[900px]:hidden">
-              <AvatarStack personas={PERSONAS.slice(0, 2)} lang={lang} size={30} />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate font-display text-[15px] text-ink">{pick(GROUP_TITLE, lang)}</span>
-              <span className="hidden truncate text-[12px] text-muted min-[900px]:block">
-                {groupLast?.role === "user" ? `${t("you", lang)}${lang === "zh" ? "：" : ": "}` : ""}
-                {excerpt(groupLast?.text) || t("groupSub", lang)}
-              </span>
-            </span>
-          </>,
-        )}
-        <div className="gold-rule mx-3 my-2 hidden min-[900px]:block" />
-        {PERSONAS.map((p) => {
-          const last = messagesFor(p.id).at(-1);
-          return item(
-            p.id,
-            <>
-              <Avatar persona={p} lang={lang} size={38} />
-              <span className="min-w-0 flex-1">
-                <span className="flex items-baseline gap-2">
-                  <span className="truncate font-display text-[15px] text-ink">{pick(p.name, lang)}</span>
-                  <span className="hidden truncate text-[10px] uppercase tracking-[0.16em] text-gold min-[900px]:inline">
-                    {p.id === "artisan" ? t("fictionalTag", lang) : t("dmSub", lang)}
-                  </span>
-                </span>
-                <span className="hidden truncate text-[12px] text-muted min-[900px]:block">
-                  {last?.role === "user" ? `${t("you", lang)}${lang === "zh" ? "：" : ": "}` : ""}
-                  {excerpt(last?.text)}
-                </span>
-              </span>
-            </>,
-          );
-        })}
-      </div>
+    <nav aria-label={t("conversations", lang)} className="tb-strip flex overflow-x-auto bg-white min-[900px]:flex-col min-[900px]:overflow-visible">
+      {row(
+        "group",
+        <GroupAvatar personas={PERSONAS} lang={lang} size={46} />,
+        pick(GROUP_TITLE, lang),
+        preview(groupLast) || t("groupSub", lang),
+        <span className="rounded-[3px] bg-[var(--wx-bg)] px-1 text-[10.5px] text-[var(--wx-sub)]">{tx("pinned", lang)}</span>,
+        true,
+      )}
+      {PERSONAS.map((p) =>
+        row(
+          p.id,
+          <Avatar persona={p} lang={lang} size={46} />,
+          pick(p.name, lang),
+          preview(messagesFor(p.id).at(-1)),
+          p.id === "artisan" ? (
+            <span className="rounded-[3px] bg-[#fdf1e0] px-1 text-[10.5px] text-[var(--wx-amber)]">{t("fictionalTag", lang)}</span>
+          ) : undefined,
+        ),
+      )}
     </nav>
   );
 }

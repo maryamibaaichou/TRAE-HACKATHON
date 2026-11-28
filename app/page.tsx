@@ -13,16 +13,16 @@ import { ConnectScreen } from "@/components/connect/ConnectScreen";
 function CreatePlaceholder() {
   const { lang } = useApp();
   return (
-    <div>
-      <p className="text-[11px] uppercase tracking-[0.42em] text-gold">TIMEBRIDGE</p>
-      <h1 className="mt-2 font-display text-[40px] leading-none text-ink min-[600px]:text-[46px]">{t("createTitle", lang)}</h1>
-      <p className="mt-3 max-w-2xl font-display text-[16px] leading-relaxed text-ink-soft">{t("createSub", lang)}</p>
-      <div className="paper-panel mt-8 flex flex-col items-center gap-3 rounded-sm px-6 py-16 text-center">
-        <Feather className="size-7 text-gold" strokeWidth={1.5} aria-hidden />
-        <p className="font-display text-[18px] text-ink">
+    <div className="mx-auto w-full max-w-[680px] overflow-hidden bg-white min-[900px]:rounded-xl">
+      <div className="flex h-12 items-center justify-center border-b border-[var(--wx-line)]">
+        <h1 className="text-[17px] font-semibold">{t("createTitle", lang)}</h1>
+      </div>
+      <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
+        <Feather className="size-8 text-[var(--wx-green)]" strokeWidth={1.6} aria-hidden />
+        <p className="text-[16px] font-medium">
           {t("textTrack", lang)} · {t("weavingTrack", lang)}
         </p>
-        <p className="text-[13px] text-muted">{t("loading", lang)}…</p>
+        <p className="text-[14px] text-[var(--wx-sub)]">{t("createSub", lang)}</p>
       </div>
     </div>
   );
