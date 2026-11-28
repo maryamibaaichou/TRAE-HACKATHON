@@ -11,7 +11,7 @@ Status: integrated release · production build and live browser journey verified
 
 ## 1. The product in one paragraph
 
-Students do not lack historical facts; they lack **connection** between civilisations and discoveries. TimeBridge turns history into a social feed you can enter: you scroll a WeChat-style feed of Confucius, Napoleon, Du Fu, Ibn Battuta, Ada Lovelace and a fictional Han-era Chengdu weaver; you open a chat where they answer in character, misunderstand your century, and leave a checked **fact card** behind; and you make something with them in one reusable studio — a text challenge or an interactive weaving engine that compares Han pattern weaving with Jacquard punch cards and computation.
+Students do not lack historical facts; they lack **connection** between civilisations and discoveries. TimeBridge turns history into a social feed you can enter: you scroll a WeChat-style feed of Confucius, Napoleon, Du Fu, Ibn Battuta, Ada Lovelace and a fictional Han-era Chengdu weaver; you open a chat where they answer in character, misunderstand your century, and leave a curated **fact card** with a stated basis behind; and you make something with them in one reusable studio — a text challenge or an interactive weaving engine that compares Han pattern weaving with Jacquard punch cards and computation.
 
 Every historical conversation is a **fictional interpretation**, labelled in the UI. Fact cards name their basis and never invent citations.
 
@@ -19,7 +19,7 @@ Every historical conversation is a **fictional interpretation**, labelled in the
 
 | Criterion | How TimeBridge answers it |
 | --- | --- |
-| Real-world relevance (40%) | Two concrete classroom problems: fragmented civilisation history, and abstract "computational thinking". The studio produces a graded artefact a teacher can collect; fact cards give teachers a verifiable anchor. |
+| Real-world relevance (40%) | Two concrete classroom problems: fragmented civilisation history, and abstract "computational thinking". The studio produces an observable learner artefact for formative classroom discussion; fact cards give teachers references to inspect. Formal grading validity and learning gains have not been established. |
 | Innovation (25–30%) | The historical **group chat** (cross-century misunderstanding as pedagogy) + the **weaving ↔ binary** bridge, where Han pattern books and Ada's punch cards share one interactive engine. |
 | Completeness (20%) | Three connected screens, six personas, two studio tracks, bilingual UI, persistent memory, live/scripted AI paths, mobile-safe layout. |
 | Technical (10–15%) | One typed AI engine for six personas, one structured JSON request per turn, strict shared contracts, deterministic weaving engine, fallback that keeps the demo alive without keys. |

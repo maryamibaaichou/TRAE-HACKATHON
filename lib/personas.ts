@@ -1050,6 +1050,6 @@ export const GROUP_TITLE = {
 };
 
 export const GROUP_INTRO = {
-  zh: "六个人，两千余年，一张长桌。这里的每一句话都是虚构的相遇，但每一个事实都经过核对。",
-  en: "Six people, more than two millennia, one long table. Every line here is a fictional meeting; every fact has been checked.",
+  zh: "六个人，两千余年，一张长桌。这里的相遇为虚构再创作；历史背景取自精选资料，有争议的传统说法另作说明。",
+  en: "Six people, more than two millennia, one long table. The meeting is fictional; historical context uses curated references, with debated traditions identified.",
 };

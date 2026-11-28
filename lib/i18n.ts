@@ -21,8 +21,8 @@ export const UI: Dict = {
   navCreate: { zh: "共创", en: "Create" },
   track: { zh: "屏幕里的故人", en: "The People on the Screen" },
   disclaimerShort: {
-    zh: "历史对话为虚构再创作 · 史实卡片经核对",
-    en: "Fictional historical dialogue · fact cards checked",
+    zh: "历史对话为虚构再创作 · 史实卡片标注依据",
+    en: "Fictional historical dialogue · curated references",
   },
   disclaimerLong: {
     zh: "本产品中的历史人物对话均为虚构再创作，用于教育与想象，不代表史实原话。每张史实卡片标注依据类型；我们不伪造史料出处。",

@@ -180,6 +180,7 @@ export function PostCard({
                       <span className="font-medium text-[var(--wx-blue)]">{myName}</span>
                       {colon}
                       {c.reply.text}
+                      {c.reply.source ? <span className="ml-2 text-[11px] text-[var(--wx-sub)]">{t(c.reply.source === "live" ? "live" : "scripted", lang)}</span> : null}
                     </p>
                   ) : null}
                 </li>
@@ -201,6 +202,7 @@ export function PostCard({
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={(e) => e.key === "Escape" && setComposing(false)}
+              aria-label={tx("commentPlaceholder", lang)}
               placeholder={tx("commentPlaceholder", lang)}
               maxLength={200}
               className="h-9 min-w-0 flex-1 rounded-md bg-[var(--wx-soft)] px-3 text-[15px] outline-none placeholder:text-[var(--wx-faint)] focus:bg-[#efefef]"
