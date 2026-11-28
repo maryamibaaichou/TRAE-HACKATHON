@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { Lang, Persona } from "@/lib/types";
 import { pick, t } from "@/lib/i18n";
+import { useApp } from "@/lib/store";
 import { generatePattern } from "@/lib/weaving";
 import {
   AJIN_FINALE,
@@ -37,6 +38,7 @@ const MOTIFS = Object.keys(MOTIF_LABEL) as AjinMotif[];
  * deliver. No sliders, no typing — the craft is in listening to the customer.
  */
 export function AjinWorkshop({ persona, lang }: { persona: Persona; lang: Lang }) {
+  const { openConversation, send } = useApp();
   const [index, setIndex] = useState(0);
   const [motif, setMotif] = useState<AjinMotif>("wave");
   const [paletteId, setPaletteId] = useState("ink");
@@ -135,6 +137,15 @@ export function AjinWorkshop({ persona, lang }: { persona: Persona; lang: Lang }
               {AJIN_FINALE.takeaway[lang]}
             </p>
           </div>
+          <button type="button" className={`${primaryButton} mt-4 mr-2`} onClick={() => {
+            const choices = delivered.map((item) => {
+              const customer = COMMISSIONS.find((entry) => entry.id === item.id)!;
+              const colour = AJIN_PALETTES.find((entry) => entry.id === item.paletteId)!;
+              return `${customer.customer[lang]}: ${t(MOTIF_LABEL[item.motif], lang)}, ${colour.name[lang]}`;
+            }).join("; ");
+            openConversation(persona.id);
+            void send(persona.id, `${choices}\n${STUDIO_COPY.discussPrompt[lang]}`);
+          }}>{STUDIO_COPY.discussChoices[lang]}</button>
           <button type="button" onClick={restart} className={`${ghostButton} mt-4`}>
             {STUDIO_COPY.restart[lang]}
           </button>
@@ -214,7 +225,7 @@ export function AjinWorkshop({ persona, lang }: { persona: Persona; lang: Lang }
             <ClothSvg cells={cloth.cells} warp={palette.warp} weft={palette.weft} accent={palette.accent} />
             <div className="mt-3 min-h-16">
               {phase === "choose" ? (
-                <p className="text-[13px] text-[#888888]">
+                <p className="text-[13px] text-[#666666]">
                   {lang === "zh"
                     ? "先听听客人要什么，再挑纹样和丝色，织好了请阿锦看一眼。"
                     : "Listen to the customer, choose motif and colour, then ask A-Jin to look."}

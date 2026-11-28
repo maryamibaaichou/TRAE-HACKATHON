@@ -76,7 +76,7 @@ export function CreateScreen({
                 <span className={`mt-2 text-[12px] font-medium ${nameClass}`}>
                   {pick(item.name, lang)}
                 </span>
-                <span className="mt-0.5 text-[10px] text-[#B2B2B2]">
+                <span className="mt-0.5 text-[11px] text-[#777777]">
                   {STUDIO_COPY[MODE_LABELS[item.id]][lang]}
                   {item.id === "artisan" ? ` · ${t("fictionalTag", lang)}` : ""}
                 </span>

@@ -40,8 +40,8 @@ export const COMMISSIONS: Commission[] = [
     id: "farewell",
     customer: { zh: "第一位客人：送行的姐姐", en: "First customer: a sister saying goodbye" },
     request: {
-      zh: "「妹妹要去很远的河西。我想送她一段锦，愿她像天上的云一样，走到哪里都自在。颜色清爽些，别太沉。」",
-      en: "“My sister is travelling far west. I want to give her a length of brocade — may she be as free as the clouds, wherever she goes. Keep the colour fresh, not too heavy.”",
+      zh: "「妹妹要去很远的河西。我想送她一段锦，愿她像天上的云一样，走到哪里都自在。她喜欢青金色，清爽些，别太沉。」",
+      en: "“My sister is travelling far west. I want to give her a length of brocade — may she be as free as the clouds, wherever she goes. She likes indigo gold: keep it fresh, not too heavy.”",
     },
     want: { motif: "cloud", palette: "indigo" },
     hint: {

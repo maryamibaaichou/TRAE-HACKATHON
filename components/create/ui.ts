@@ -61,7 +61,7 @@ export const quietButton =
 
 export const cardClass = "rounded-lg border border-[#E5E5E5] bg-white";
 
-export const eyebrowClass = "text-[12px] font-medium text-[#888888]";
+export const eyebrowClass = "text-[12px] font-medium text-[#666666]";
 
 export const inputClass =
   "w-full rounded-md border border-[#E5E5E5] bg-[#F7F7F7] px-3.5 py-2.5 text-[15px] leading-[1.6] text-[#191919] outline-none transition-colors duration-200 placeholder:text-[#B2B2B2] focus:border-[#07C160] focus:bg-white disabled:opacity-60";
