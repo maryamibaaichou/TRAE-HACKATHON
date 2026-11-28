@@ -1,0 +1,92 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import type { ChatResult, Lang, PersonaId } from "@/lib/types";
+import { t } from "@/lib/i18n";
+import type { FeedPost } from "@/components/discover/feed";
+
+const KEY = "timebridge.comments.v1";
+
+export interface UserComment {
+  id: string;
+  text: string;
+  at: number;
+  reply?: { authorId: PersonaId; text: string };
+  pending?: boolean;
+}
+
+type Store = Record<string, UserComment[]>;
+
+const uid = () => Math.random().toString(36).slice(2, 10);
+
+function load(): Store {
+  try {
+    return JSON.parse(localStorage.getItem(KEY) || "{}") as Store;
+  } catch {
+    return {};
+  }
+}
+
+/** Ask the post's author (through the shared /api/chat route) to answer a comment, Moments-style. */
+async function askReply(post: FeedPost, replier: PersonaId, comment: string, lang: Lang, memory: string[]): Promise<string> {
+  const body = post.body[lang];
+  const own = replier === post.authorId;
+  const text =
+    lang === "zh"
+      ? `（这里是朋友圈评论区，不是私聊。）${own ? "你刚发了一条朋友圈" : "你的朋友刚发了一条朋友圈"}：「${body}」\n同学在下面评论：「${comment}」\n请像朋友圈里"回复"别人一样，用一两句口语化、俏皮的话回复这条评论。不要提问清单，不要长篇大论。`
+      : `(This is a Moments comment thread, not a private chat.) ${own ? "You just posted" : "Your friend just posted"}: "${body}"\nThe student commented: "${comment}"\nReply to the comment the way people reply on social media: one or two casual, playful sentences. No lists, no long speech.`;
+  const res = await fetch("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ target: replier, history: [{ role: "user", text }], lang, memory }),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = (await res.json()) as ChatResult;
+  return data.reply.trim();
+}
+
+/** User comments per post, persisted in localStorage, each answered by the post's author. */
+export function useComments(lang: Lang, memory: string[]) {
+  const [store, setStore] = useState<Store>({});
+
+  /* eslint-disable react-hooks/set-state-in-effect -- one-time sync with localStorage */
+  useEffect(() => {
+    setStore(load());
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  const update = useCallback((fn: (s: Store) => Store) => {
+    setStore((prev) => {
+      const next = fn(prev);
+      try {
+        localStorage.setItem(KEY, JSON.stringify(next));
+      } catch {
+        // storage full or private mode: keep in memory only
+      }
+      return next;
+    });
+  }, []);
+
+  const add = useCallback(
+    async (post: FeedPost, raw: string) => {
+      const text = raw.trim().slice(0, 200);
+      if (!text) return;
+      const replier: PersonaId = post.replier ?? (post.authorId as PersonaId);
+      const c: UserComment = { id: uid(), text, at: Date.now(), pending: true };
+      update((s) => ({ ...s, [post.id]: [...(s[post.id] ?? []), c] }));
+      let reply: string;
+      try {
+        reply = await askReply(post, replier, text, lang, memory);
+      } catch {
+        reply = t("errorGeneric", lang);
+      }
+      update((s) => ({
+        ...s,
+        [post.id]: (s[post.id] ?? []).map((x) => (x.id === c.id ? { ...x, pending: false, reply: { authorId: replier, text: reply } } : x)),
+      }));
+    },
+    [lang, memory, update],
+  );
+
+  return { comments: store, add };
+}
