@@ -1,22 +1,22 @@
 {
-  "applicationSourceCommit": "4335d9267630ddb60a47d2eee4d001f91aae5328",
-  "productionOutput": ".next-final",
-  "buildId": "2UZDHIiWkwEiyj0yjWjDV",
-  "productionUrl": "http://127.0.0.1:3017",
+  "applicationSourceCommit": "d5b6343",
+  "productionOutput": ".next-publish",
+  "buildId": "81jUDLoAtFTiqxP6qz5eQ",
+  "productionUrl": "http://127.0.0.1:3016",
   "checks": {
     "typecheck": "passed",
     "lint": "passed",
-    "vitest": 130,
+    "vitest": 131,
     "node": 17,
-    "total": 147,
+    "total": 148,
     "webpackProductionBuild": "passed",
     "diffCheck": "passed"
   },
-  "buildCommand": "TIMEBRIDGE_DIST_DIR=.next-final npm run build -- --webpack",
+  "buildCommand": "TIMEBRIDGE_DIST_DIR=.next-publish npm run build -- --webpack",
   "defaultTurbopack": "Blocked by environment worker-port permission; not reported as passing",
   "includedTips": {
     "dev1": "e63ef14",
-    "social": "26eca7b",
+    "social": "ce7c641",
     "maryam": "a173788",
     "p0": "9ce702c",
     "groupCorrection": "4581124"
@@ -54,7 +54,8 @@
       "scriptedGroup": "Ada/A-Jin/Ada attribution and curated source retained"
     },
     "assets": "Final page and all ten referenced Next assets returned200; stable3011 and recording3016 remained200.",
-    "consoleErrors": []
+    "consoleErrors": [],
+    "finalDiscoverConnect": "Final promoted3016 walkthrough: discovery guidance/cards rendered, Ada returned live reply rememberingLina, composer usable, zero errors."
   },
   "sourceIntegrity": {
     "realEnvironmentFilesTracked": [],
@@ -76,5 +77,6 @@
     "url": "http://127.0.0.1:3011",
     "existingRemoteBranch": "backup/ui-fallback unchanged"
   },
-  "operatorActions": "No organiser submission, public deployment, presentation preparation or product-freeze declaration."
+  "operatorActions": "No organiser submission, public deployment, presentation preparation or product-freeze declaration.",
+  "lateSocialIntegration": "ce7c641 author clarification and exact prepared comment replies integrated with bilingual text and scripted provenance; unused pitch DM helper superseded by the shared reviewed engine."
 }

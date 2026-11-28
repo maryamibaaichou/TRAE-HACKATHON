@@ -36,4 +36,3 @@ export function matchDemoComment(postId: string, text: string, lang: Lang): stri
   const n = normalize(text);
   return DEMO_COMMENTS.find((d) => d.postId === postId && normalize(d.q) === n)?.reply[lang] ?? null;
 }
-
