@@ -11,6 +11,7 @@ import type {
 } from "@/lib/types";
 import { isPersonaId } from "@/lib/types";
 import { PERSONA_MAP } from "@/lib/personas";
+import { normalizeLine } from "@/lib/content";
 import {
   RUBRIC,
   buildChatSystem,
@@ -285,6 +286,9 @@ export async function runChat(req: ChatRequest): Promise<ChatResult> {
   // New questions still take the live path; matching remains exact and history-aware.
   const scenario = scriptedScenario(target, lastUser.text, lang, history);
   if (scenario) return scenario;
+  if (target !== "group" && PERSONA_MAP[target].starters.some((starter) =>
+    [starter.zh, starter.en].some((line) => normalizeLine(line) === normalizeLine(lastUser.text)),
+  )) return scriptedChat(target, lastUser.text, lang, history);
 
   const memory = Array.isArray(req.memory)
     ? req.memory.filter((m): m is string => typeof m === "string").slice(0, 8)

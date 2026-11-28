@@ -39,7 +39,7 @@ afterEach(() => {
 });
 
 describe("live inference path (mocked provider)", () => {
-  it("uses reviewed scenario turns in both languages without requesting live inference", async () => {
+  it("uses offered starters and reviewed scenario turns without requesting live inference", async () => {
     vi.stubEnv("OPENAI_API_KEY", "test-key");
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
@@ -52,6 +52,15 @@ describe("live inference path (mocked provider)", () => {
           expect(result.source).toBe("scripted");
           expect(result.reply).toBe(scenario.steps[i + 1].text[lang]);
           history.push({ role: "persona", text: result.reply });
+        }
+      }
+    }
+    for (const persona of Object.values(PERSONA_MAP)) {
+      for (const starter of persona.starters) {
+        for (const lang of ["zh", "en"] as const) {
+          const result = await runChat({ target: persona.id, lang, history: [{ role: "user", text: starter[lang] }] });
+          expect(result.source).toBe("scripted");
+          expect(result.reply.length).toBeGreaterThan(12);
         }
       }
     }
@@ -207,7 +216,7 @@ describe("live inference path (mocked provider)", () => {
     const result = await runChat({
       target: "napoleon",
       lang: "en",
-      history: [{ role: "user", text: "Were you really short?" }],
+      history: [{ role: "user", text: "Was your height measured differently across borders?" }],
     });
     expect(result.source).toBe("live");
     expect(result.reply).toBe("I was no shorter than a grenadier of my Guard. How tall are you?");
