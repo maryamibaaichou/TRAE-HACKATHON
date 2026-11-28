@@ -16,8 +16,8 @@ import { tx } from "@/components/shell/copy";
 /** Moments page: cover header with the user's avatar, the six personas, then the feed. */
 export function DiscoverScreen() {
   const { lang, openConversation, memory } = useApp();
-  // Show the remembered name on the cover, like a real Moments page.
-  const myName = memory.find((m) => m.label.en === "Name")?.value || t("you", lang);
+  // Display name on the cover and in comments (the remembered real name still goes to the AI as memory).
+  const myName = tx("nickname", lang);
   const memoryLines = memory.map((m) => `${m.label.en}: ${m.value}`);
   const { comments, add } = useComments(lang, memoryLines);
   const [profile, setProfile] = useState<PersonaId | null>(null);

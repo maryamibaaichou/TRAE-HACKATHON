@@ -28,6 +28,7 @@ const LOCAL: Record<string, L> = {
   comment: { zh: "评论", en: "Comment" },
   commentPlaceholder: { zh: "说点什么……", en: "Say something…" },
   replyTo: { zh: "回复", en: "replied to" },
+  nickname: { zh: "孤独风中一匹狼", en: "Lone Wolf in the Wind" },
 };
 
 /** Starter lines for the group room (the personas carry their own DM starters). */
