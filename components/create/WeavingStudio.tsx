@@ -159,8 +159,9 @@ export function WeavingStudio({
   const [intention, setIntention] = useState("");
   const [warp, setWarp] = useState(16);
   const [weft, setWeft] = useState(16);
-  const [motif, setMotif] = useState<WeaveParams["motif"]>("cloud");
-  const [paletteChoice, setPaletteChoice] = useState<PaletteId | null>(null);
+  // Start away from the commission so the learner must choose its motif and colour.
+  const [motif, setMotif] = useState<WeaveParams["motif"]>("wave");
+  const [paletteChoice, setPaletteChoice] = useState<PaletteId | null>("indigo");
   const [seed, setSeed] = useState(20261128);
   const [machineLine, setMachineLine] = useState("");
   const [weaveKey, setWeaveKey] = useState(0);

@@ -18,9 +18,7 @@ const MODE_LABELS: Record<PersonaId, keyof typeof STUDIO_COPY> = {
 /**
  * The single Create screen, rendered inside Dev 2's AppShell <main>.
  * WeChat Moments styling: round avatar row, link-blue names, green active ring.
- * Two tracks, one shell:
- *   text    — Confucius, Napoleon, Du Fu, Ibn Battuta
- *   weaving — Ada Lovelace, A-Jin (fictional Han-era weaver)
+ * Four choice workshops, Ada's card puzzles and A-Jin's exportable loom.
  */
 export function CreateScreen({
   initialPersona,
@@ -96,9 +94,9 @@ export function CreateScreen({
         <div hidden={persona.id !== "ada"}>
           <AdaWorkshop persona={PERSONAS.find((item) => item.id === "ada")!} lang={lang} />
         </div>
-        {persona.id === "artisan" ? (
-          <WeavingStudio persona={persona} lang={lang} />
-        ) : null}
+        <div hidden={persona.id !== "artisan"}>
+          <WeavingStudio persona={PERSONAS.find((item) => item.id === "artisan")!} lang={lang} />
+        </div>
       </div>
     </section>
   );
