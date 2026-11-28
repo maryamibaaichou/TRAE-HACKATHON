@@ -368,17 +368,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tb-screen,
-  /* voice message: arcs pulse while playing */
-  .wx-voice-playing .wx-arc2 {
-    animation: wx-arc 0.9s steps(1) infinite;
-  }
-  .wx-voice-playing .wx-arc3 {
-    animation: wx-arc 0.9s steps(1) infinite 0.3s;
-  }
-  @keyframes wx-arc {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.15; }
-  }
   .wx-msg {
     animation: none !important;
   }

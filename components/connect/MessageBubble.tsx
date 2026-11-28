@@ -5,7 +5,6 @@ import { PERSONAS, PERSONA_MAP } from "@/lib/personas";
 import { pick, t } from "@/lib/i18n";
 import { Avatar, GroupAvatar, MyAvatar } from "@/components/discover/Portrait";
 import { FactCardView } from "@/components/discover/FactCard";
-import { VoiceBubble, isVoice } from "@/components/connect/VoiceBubble";
 
 /** Every way a speaker may be named in a group line: full names, Latin name, short forms. */
 const ALIASES: [string, Persona][] = PERSONAS.flatMap((p) => {
@@ -116,14 +115,10 @@ export function MessageBubble({ msg, lang, showName }: { msg: ChatMessage; lang:
       <div className="flex flex-col gap-4">
         {turns.map((turn, i) => (
           <IncomingRow key={i} persona={turn.persona} lang={lang} showName delay={i * 650}>
-            {turn.persona && isVoice(`${msg.id}-${i}`) ? (
-              <VoiceBubble text={turn.text} personaId={turn.persona.id} lang={lang} />
-            ) : (
-              <div className="wx-bubble in max-w-full">
-                <Text text={turn.text} />
-                {i === turns.length - 1 ? gloss : null}
-              </div>
-            )}
+            <div className="wx-bubble in max-w-full">
+              <Text text={turn.text} />
+              {i === turns.length - 1 ? gloss : null}
+            </div>
             {i === turns.length - 1 ? card : null}
           </IncomingRow>
         ))}
@@ -133,14 +128,10 @@ export function MessageBubble({ msg, lang, showName }: { msg: ChatMessage; lang:
 
   return (
     <IncomingRow persona={persona} lang={lang} showName={showName}>
-      {persona && isVoice(msg.id) ? (
-        <VoiceBubble text={msg.text} personaId={persona.id} lang={lang} />
-      ) : (
-        <div className="wx-bubble in max-w-full">
-          <Text text={msg.text} />
-          {gloss}
-        </div>
-      )}
+      <div className="wx-bubble in max-w-full">
+        <Text text={msg.text} />
+        {gloss}
+      </div>
       {card}
     </IncomingRow>
   );
