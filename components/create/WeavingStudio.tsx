@@ -12,6 +12,7 @@ import {
   cardClass,
   eyebrowClass,
   ghostButton,
+  inputClass,
   primaryButton,
 } from "./ui";
 
@@ -260,7 +261,7 @@ export function WeavingStudio({
             <p className="font-display text-lg leading-tight text-ink">
               {pick(persona.name, lang)}
             </p>
-            <p className="truncate text-[11px] text-muted-foreground">
+            <p className="truncate text-[11px] text-muted">
               {pick(persona.title, lang)}
             </p>
           </div>
@@ -282,7 +283,7 @@ export function WeavingStudio({
               className={`text-[10px] tabular-nums ${
                 intentionLimit > 0 && intentionCount > intentionLimit
                   ? "text-silk"
-                  : "text-muted-foreground"
+                  : "text-muted"
               }`}
             >
               {intentionCount}
@@ -296,7 +297,7 @@ export function WeavingStudio({
             onChange={(event) => setIntention(event.target.value)}
             rows={3}
             placeholder={t("intentionPlaceholder", lang)}
-            className="mt-2 w-full resize-y rounded-[2px] border border-gold/25 bg-ivory/50 p-3 font-display text-sm leading-6 text-ink outline-none transition-colors duration-200 placeholder:text-muted-foreground/70 focus:border-gold/70"
+            className={`${inputClass} mt-2 resize-y font-display text-sm leading-6`}
           />
         </div>
 
@@ -342,10 +343,10 @@ export function WeavingStudio({
                 type="button"
                 onClick={() => setMotif(item)}
                 aria-pressed={motif === item}
-                className={`rounded-[2px] border px-2.5 py-1 text-[11px] transition-colors duration-200 ${
+                className={`rounded-full border px-3 py-1 font-display text-[13px] transition-colors duration-200 ${
                   motif === item
-                    ? "border-gold bg-gold/15 text-ink"
-                    : "border-ink/15 text-ink-soft hover:border-gold/45"
+                    ? "border-jade bg-jade text-[#f7f2e6]"
+                    : "border-gold/40 bg-ivory/70 text-ink-soft hover:border-jade hover:text-jade"
                 }`}
               >
                 {t(MOTIF_LABEL[item], lang)}
@@ -363,10 +364,10 @@ export function WeavingStudio({
                 type="button"
                 onClick={() => setPaletteChoice(item.id)}
                 aria-pressed={paletteId === item.id}
-                className={`flex items-center gap-2 rounded-[2px] border px-2 py-1.5 text-left transition-colors duration-200 ${
+                className={`flex items-center gap-2 rounded-sm border px-2 py-1.5 text-left transition-colors duration-200 ${
                   paletteId === item.id
                     ? "border-gold bg-gold/10"
-                    : "border-ink/15 hover:border-gold/45"
+                    : "border-gold/25 bg-ivory/60 hover:border-jade/60"
                 }`}
               >
                 <span className="flex shrink-0 gap-0.5">
@@ -397,7 +398,7 @@ export function WeavingStudio({
                 value={machineLine}
                 onChange={(event) => setMachineLine(event.target.value)}
                 placeholder={t("machineLinePlaceholder", lang)}
-                className="mt-2 w-full rounded-[2px] border border-gold/25 bg-ivory/50 px-3 py-2 text-xs text-ink outline-none transition-colors duration-200 placeholder:text-muted-foreground/70 focus:border-gold/70"
+                className={`${inputClass} mt-2 text-[13px]`}
               />
             </>
           ) : conflict[2] ? (
@@ -446,7 +447,7 @@ export function WeavingStudio({
               </button>
               <button
                 type="button"
-                className="rounded-[2px] border border-ink/20 px-2 py-2 text-[10px] tracking-[0.12em] text-ink-soft transition-colors duration-200 hover:border-ink/50"
+                className={ghostButton}
                 onClick={() => savePattern("png")}
               >
                 PNG
@@ -625,7 +626,7 @@ export function WeavingStudio({
           onHoverCol={setHoverCol}
         />
 
-        <div className="space-y-1.5 px-1 text-[11px] leading-relaxed text-muted-foreground">
+        <div className="space-y-1.5 px-1 text-[11px] leading-relaxed text-muted">
           <p>{t("cardsExplainer", lang)}</p>
           <p>{t("loomExplainer", lang)}</p>
           <p className="text-gold">

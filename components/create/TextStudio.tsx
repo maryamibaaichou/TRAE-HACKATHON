@@ -13,6 +13,7 @@ import {
   STUDIO_COPY,
   cardClass,
   eyebrowClass,
+  inputClass,
   primaryButton,
   quietButton,
 } from "./ui";
@@ -163,18 +164,18 @@ export function TextStudio({
             onChange={(event) => onDraftChange(event.target.value)}
             placeholder={t("draftPlaceholder", lang)}
             rows={9}
-            className="mt-3 w-full resize-y rounded-[2px] border border-gold/25 bg-ivory/50 p-4 font-display text-[15px] leading-7 text-ink outline-none transition-colors duration-200 placeholder:text-muted-foreground/70 focus:border-gold/70"
+            className={`${inputClass} mt-3 min-h-[220px] resize-y font-display leading-7`}
           />
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-muted">
               <span className={limit > 0 && count > limit ? "text-silk" : ""}>
                 {count}
               </span>
               {limit > 0 ? ` / ${limit}` : null}{" "}
               {STUDIO_COPY.characters[lang]}
               {count < 10 ? (
-                <span className="ml-2 text-muted-foreground/80">
+                <span className="ml-2 text-muted/80">
                   {t("emptyDraft", lang)}
                 </span>
               ) : null}
@@ -207,7 +208,7 @@ export function TextStudio({
           />
         ) : (
           <div className={`${cardClass} border-dashed p-6`}>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-muted">
               {STUDIO_COPY.noResult[lang]}
             </p>
           </div>
