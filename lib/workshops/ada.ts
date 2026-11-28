@@ -123,8 +123,8 @@ export const ADA_LEVELS: AdaLevel[] = [
     },
     success: { zh: "三个错误都修好了，布也对了。", en: "All three fixed — and the cloth is right." },
     concept: {
-      zh: "一个孔打错，花纹就变了。机器不会判断对错，所以指令必须人来检查——这就是调试。",
-      en: "One wrong hole changes the whole pattern. The machine cannot judge right from wrong, so a person must check the instructions — that is debugging.",
+      zh: "一个孔打错，花纹对应的部分就变了。机器不会判断对错，所以指令必须人来检查——这就是调试。",
+      en: "One wrong hole changes the corresponding part of the pattern. The machine cannot judge right from wrong, so a person must check the instructions — that is debugging.",
     },
   },
 ];

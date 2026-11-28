@@ -25,7 +25,7 @@ function expectFact(...refs: (string | undefined)[]) {
 }
 
 describe("source registry", () => {
-  it("has unique ids and a real reference for every fact", () => {
+  it("has unique ids and a bibliographic record for every fact", () => {
     const all = Object.values(SOURCED_FACTS);
     expect(new Set(ids(all)).size).toBe(all.length);
     for (const f of all) {

@@ -1,0 +1,59 @@
+{
+  "testedSourceCommit": "d475c05f4f16becbc18953e8573bc5d80b31fba0",
+  "productionOutput": ".next-final-verified",
+  "buildId": "WbRO7OBUED_TVPdnb1Oe6",
+  "productionUrl": "http://127.0.0.1:3017",
+  "checks": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "vitest": 128,
+    "node": 14,
+    "total": 142,
+    "webpackProductionBuild": "passed",
+    "diffCheck": "passed"
+  },
+  "defaultTurbopack": "Blocked by environment worker-port permission; not reported as passing",
+  "includedTips": {
+    "dev1": "e63ef14",
+    "social": "f56bc6b",
+    "maryam": "ec8e955",
+    "p0": "9ce702c",
+    "groupCorrection": "4581124"
+  },
+  "browser": {
+    "realInference": [
+      "Discover first-question CTA returned live Confucius reply",
+      "Exact Ada prompt Can a machine think? returned live reply and recovered composer",
+      "Ada completed-puzzle handoff returned live reply",
+      "Group debate rendered three distinct speakers"
+    ],
+    "workshops": [
+      "Ada all three puzzles completed through actual card and thread selection plus hole correction",
+      "Independent audit confirmed neutral Confucius and Napoleon endings, editable Du Fu poem, starting comparison, persistent edits and choice-to-chat handoff",
+      "Separate optional commission showed its instructions and empty draft; independent audit obtained a live critique"
+    ],
+    "faultProxy": {
+      "scope": "Local-only deliberate faults through the actual production client; not live provider success",
+      "malformedComment200": "recovered with labelled scripted error",
+      "stalledCommentJSONBodyAbortMs": 9996,
+      "reloadPendingComment": "restored text without stuck pending state",
+      "resetLateChatAbortMs": 296,
+      "nextScriptedDM": "rendered and composer recovered",
+      "scriptedGroup": "Ada/A-Jin/Ada correctly attributed with curated source"
+    },
+    "styles": "A missing-utility Webpack build was rejected. Existing Tailwind loader now runs in both build pipelines; corrected CSS and desktop screenshot were inspected.",
+    "consoleErrors": []
+  },
+  "historicalReviewScope": "Selected high-risk claims and references reviewed; no claim that all 71 supplied entries are independently authenticated. Traditions and unverified locators are explicit.",
+  "limitations": [
+    "Live model wording varies; a formatted three-speaker response does not prove a sustained debate.",
+    "Localhost preview is not a public deployment. Repository judge access is restricted or unverified.",
+    "No measured learning gains, formal grading validity or broad accessibility certification."
+  ],
+  "stableFallback": {
+    "commit": "f209845",
+    "url": "http://127.0.0.1:3011",
+    "remoteBranch": "backup/ui-fallback unchanged"
+  },
+  "submission": "No organiser form submitted; product audit remains active."
+}

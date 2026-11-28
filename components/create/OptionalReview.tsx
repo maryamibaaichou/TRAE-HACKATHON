@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Lang, Persona, StudioFeedback } from "@/lib/types";
 import { pick, t } from "@/lib/i18n";
 import { withDeadline } from "@/lib/ai/deadline";
+import { rubricFor } from "@/lib/ai/prompt";
 import { FeedbackPanel } from "./FeedbackPanel";
 import { STUDIO_COPY, inputClass, primaryButton } from "./ui";
 
@@ -65,10 +66,12 @@ export function OptionalReview({
         {persona.challenge ? (
           <div className="mb-3 space-y-2 text-[13px] leading-relaxed text-[#3d3d3d]">
             <p className="font-medium">{pick(persona.challenge.title, lang)}</p>
+            <p>{pick(persona.challenge.brief, lang)}</p>
             <p>{pick(persona.challenge.prompt, lang)}</p>
             <ul className="list-inside list-disc">
               {persona.challenge.constraints.map((constraint, index) => <li key={index}>{pick(constraint, lang)}</li>)}
             </ul>
+            <p>{STUDIO_COPY.criteria[lang]}: {rubricFor(persona.id, lang).join(" · ")}</p>
           </div>
         ) : null}
         <textarea

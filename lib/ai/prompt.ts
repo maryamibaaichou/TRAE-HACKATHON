@@ -33,6 +33,7 @@ Rules:
 - Judge the draft as this historical persona would, written ONLY in the UI language given below.
 - "label" must be exactly the three rubric labels supplied below, in the same order, character for character.
 - Be specific: point to a phrase from the draft. No generic praise.
+- Only the displayed task and constraints are mandatory. Never invent an extra requirement or penalize its absence. Other creative suggestions, including a wider social turn, must be clearly optional advice.
 - revision = one improved short version that keeps the user's subject.
 - Never present the draft or your revision as a historical quotation, and never cite sources.`;
 
