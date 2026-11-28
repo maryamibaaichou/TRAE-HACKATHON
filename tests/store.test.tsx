@@ -52,18 +52,18 @@ function stubFetch() {
   return { mock, pending, reply: () => pending.shift()?.resolve(liveReply()) };
 }
 
-let api: Api | null = null;
+const state: { api: Api | null } = { api: null };
 let root: Root | null = null;
 let container: HTMLDivElement | null = null;
 
 function Probe() {
-  api = useApp();
+  state.api = useApp();
   return null;
 }
 
 beforeEach(async () => {
   storage.clear();
-  api = null;
+  state.api = null;
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
@@ -86,14 +86,14 @@ const mount = () =>
 
 const send = (text: string) =>
   act(async () => {
-    void api!.send("ada", text);
+    void state.api!.send("ada", text);
   });
 
 it("labels the engine before the first message", async () => {
   const { mock } = stubFetch();
   vi.stubGlobal("fetch", mock);
   await mount();
-  expect(api!.source).toBe("live");
+  expect(state.api!.source).toBe("live");
 });
 
 it("commits the first reply and clears the thinking state", async () => {
@@ -102,17 +102,17 @@ it("commits the first reply and clears the thinking state", async () => {
   await mount();
   await send("Can a machine think?");
 
-  expect(api!.isThinking("ada")).toBe(true);
-  expect(api!.messagesFor("ada").at(-1)?.role).toBe("user");
+  expect(state.api!.isThinking("ada")).toBe(true);
+  expect(state.api!.messagesFor("ada").at(-1)?.role).toBe("user");
 
   await act(async () => {
     reply();
   });
 
-  const last = api!.messagesFor("ada").at(-1);
+  const last = state.api!.messagesFor("ada").at(-1);
   expect(last?.role).toBe("persona");
   expect(last?.text).toBe("A reply from the persona.");
-  expect(api!.isThinking("ada")).toBe(false);
+  expect(state.api!.isThinking("ada")).toBe(false);
 });
 
 it("discards a reply that arrives after the conversation was reset", async () => {
@@ -122,16 +122,16 @@ it("discards a reply that arrives after the conversation was reset", async () =>
   await send("a message that will be abandoned");
 
   await act(async () => {
-    api!.resetConversation("ada");
+    state.api!.resetConversation("ada");
   });
-  expect(api!.isThinking("ada")).toBe(false);
-  const fresh = api!.messagesFor("ada");
+  expect(state.api!.isThinking("ada")).toBe(false);
+  const fresh = state.api!.messagesFor("ada");
 
   await act(async () => {
     reply();
   });
-  expect(api!.messagesFor("ada")).toEqual(fresh);
-  expect(api!.isThinking("ada")).toBe(false);
+  expect(state.api!.messagesFor("ada")).toEqual(fresh);
+  expect(state.api!.isThinking("ada")).toBe(false);
 
   // The next request must be built from the fresh thread, not the abandoned one.
   await send("a new beginning");
@@ -141,5 +141,5 @@ it("discards a reply that arrives after the conversation was reset", async () =>
   await act(async () => {
     reply();
   });
-  expect(api!.messagesFor("ada").at(-1)?.role).toBe("persona");
+  expect(state.api!.messagesFor("ada").at(-1)?.role).toBe("persona");
 });
