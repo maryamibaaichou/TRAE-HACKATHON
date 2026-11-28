@@ -69,3 +69,14 @@ it("clears interrupted pending flags on reload and drops invalid saved speakers"
   await mount();
   expect(state.current!.comments[post.id]).toEqual([{ id: "old", text: "A saved comment", at: 1, pending: false }]);
 });
+
+it("labels a prepared demo comment as scripted in the selected UI language", async () => {
+  const fetchMock = vi.fn();
+  vi.stubGlobal("fetch", fetchMock);
+  await mount();
+  await act(async () => { await state.current!.add(post, "这个角度，中国人能飞"); });
+  expect(latest()?.reply?.source).toBe("scripted");
+  expect(latest()?.reply?.text).toContain("Taibai");
+  expect(latest()?.pending).toBe(false);
+  expect(fetchMock).not.toHaveBeenCalled();
+});
