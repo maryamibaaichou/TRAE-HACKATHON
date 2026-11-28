@@ -50,7 +50,7 @@ export function DiscoverScreen() {
 
       <section className="px-4 pb-2 pt-9 min-[600px]:px-5" aria-labelledby="learning-purpose">
         <h2 id="learning-purpose" className="text-[18px] font-semibold">{t("learningHeading", lang)}</h2>
-        <p className="mt-1 text-[13.5px] leading-relaxed text-[var(--wx-sub)]">{t("learningPurpose", lang)}</p>
+        <p className="mt-1 text-[13.5px] leading-relaxed text-[#666666]">{t("learningPurpose", lang)}</p>
         <ol className="my-3 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-[var(--wx-blue)]">
           {["learningDiscover", "learningConnect", "learningCreate"].map((key, index) => <li key={key}>{index + 1}. {t(key, lang)}</li>)}
         </ol>

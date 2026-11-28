@@ -75,12 +75,12 @@ export function PunchCards({
                   <button
                     key={col}
                     type="button"
-                    aria-label={`row ${row + 1} col ${col + 1}`}
+                    aria-label={lang === "zh" ? `第${row + 1}行，第${col + 1}列，${hole === "1" ? "提经" : "不提经"}` : `row ${row + 1} col ${col + 1}, ${hole === "1" ? "warp lifted" : "warp not lifted"}`}
                     onMouseEnter={() => onHoverCol(col)}
                     onFocus={() => onHoverCol(col)}
                     onMouseLeave={() => onHoverCol(null)}
                     onBlur={() => onHoverCol(null)}
-                    className={`size-[11px] rounded-full border transition-colors duration-150 ${
+                    className={`size-[11px] rounded-full border transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#191919] ${
                       hole === "1"
                         ? "border-[#07C160] bg-[#07C160]"
                         : "border-[#E5E5E5] bg-white"

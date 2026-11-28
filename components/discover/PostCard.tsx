@@ -6,6 +6,7 @@ import { Heart, MapPin, MessageCircle, MessageSquareText, Send } from "lucide-re
 import type { Lang } from "@/lib/types";
 import { pick, t } from "@/lib/i18n";
 import { FactCard } from "@/components/discover/FactCard";
+import { PhotoGrid } from "@/components/discover/PhotoGrid";
 import { authorOf, type FeedPost } from "@/components/discover/feed";
 import type { UserComment } from "@/components/discover/useComments";
 import { compactCount, tx } from "@/components/shell/copy";
@@ -100,6 +101,8 @@ export function PostCard({
             loading="lazy"
           />
         ) : null}
+
+        {post.images?.length ? <PhotoGrid images={post.images} lang={lang} /> : null}
 
         {post.scene ? (
           <p className="mt-1.5 flex items-center gap-1 text-[13px] text-[var(--wx-blue)]">

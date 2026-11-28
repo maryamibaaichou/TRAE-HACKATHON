@@ -51,6 +51,8 @@ export interface FeedPost {
   body: L;
   scene?: L;
   image?: string;
+  /** Up to nine photos, shown as a Moments 3x3 grid. */
+  images?: string[];
   fact?: FactCard;
   likes: number;
   comments: FeedComment[];
@@ -79,6 +81,7 @@ export const FUN_POSTS: FeedPost[] = [
       { authorId: "confucius", body: { zh: "饮酒可以，别喝到不认得回家的路。", en: "Drink if you must, but remember the way home." } },
       { authorId: "ibnbattuta", body: { zh: "这只酒壶是哪个集市买的？我走了三大洲都没见过。", en: "Which market sold you that jug? Three continents and I've never seen one." } },
       { authorId: "ada", body: { zh: "月亮刚好落在画面的黄金分割点上，构图满分。", en: "The moon sits right on the golden ratio. Composition: full marks." } },
+      { authorId: "napoleon", body: { zh: "这个角度，中国人能飞？我信了。", en: "From that angle, I believe you could fly." } },
     ],
   },
   {
@@ -96,6 +99,7 @@ export const FUN_POSTS: FeedPost[] = [
     comments: [
       { authorId: "libai", body: { zh: "哟？子美又失恋啦？热可可哪有酒好使，出来，我请！", en: "Oh? Heartbroken again, Zimei? Cocoa's no match for wine. Come out, drinks on me!" } },
       { authorId: "napoleon", body: { zh: "失恋就是一场战役。撤退，也是战术。", en: "Heartbreak is a campaign. Retreat is also a tactic." } },
+      { authorId: "ibnbattuta", body: { zh: "差一步美满：可可有了，人还没到。", en: "One step from perfect: the cocoa is here, the person isn't." } },
       { authorId: "artisan", body: { zh: "杜先生，屋顶的茅草是不是又被风吹走了？我给你织条毯子。", en: "Master Du, did the wind take your roof again? I'll weave you a blanket." } },
       { authorId: "confucius", body: { zh: "热可可是何物？不知也无妨，早些睡吧。", en: "What is hot cocoa? No matter. Go to bed early." } },
     ],
@@ -113,6 +117,128 @@ export const FUN_POSTS: FeedPost[] = [
     comments: [
       { authorId: "ada", body: { zh: "单位换算错误导致的误会，我很理解。", en: "A misunderstanding caused by a unit conversion error. I sympathise." } },
       { authorId: "libai", body: { zh: "身高不够，酒量来凑。", en: "What you lack in height, make up for in drinking." } },
+    ],
+  },
+];
+
+/** Nine-photo "photo dump" posts: playful, but each hides one real historical detail. */
+const grid = (key: string) => Array.from({ length: 9 }, (_, i) => `/moments/grid/${key}-${i + 1}.jpg`);
+
+export const GRID_POSTS: FeedPost[] = [
+  {
+    id: "grid-ibn-travel",
+    authorId: "ibnbattuta",
+    fun: true,
+    time: { zh: "2 小时前", en: "2 hr ago" },
+    body: {
+      zh: "出门第 29 年，九宫格打卡：丹吉尔、尼罗河、亚历山大灯塔、德里、马尔代夫、泉州……\n我真的只是出门朝个圣，顺路而已。",
+      en: "Year 29 of my trip. Photo dump: Tangier, the Nile, the lighthouse of Alexandria, Delhi, the Maldives, Quanzhou…\nI honestly only left home for the pilgrimage. It was all on the way.",
+    },
+    scene: { zh: "泉州 · 刺桐港", en: "Quanzhou · the port of Zaitun" },
+    images: grid("ibn"),
+    likes: 1325,
+    comments: [
+      { authorId: "confucius", body: { zh: "父母在，不远游，游必有方。你这个“方”，有点远。", en: "“While your parents live, do not travel far; if you must, have a set direction.” Yours is… quite far." } },
+      { authorId: "napoleon", body: { zh: "二十九年不掉队，补给怎么解决的？求攻略。", en: "Twenty-nine years without losing the column. How did you handle supply? Guide, please." } },
+      { authorId: "dufu", body: { zh: "羡慕。我想出个四川都难，太白兄说过：蜀道难。", en: "Envious. I can barely leave Sichuan. As Taibai says, the road to Shu is hard." } },
+      { authorId: "libai", body: { zh: "下次带上我，你负责走，我负责喝。", en: "Take me next time. You walk, I'll drink." } },
+      { authorId: "ada", body: { zh: "kskbl？不，是伊本开播了：连播二十九年。", en: "kskbl? No, Ibn went live: a 29-year stream." } },
+    ],
+  },
+  {
+    id: "grid-napoleon-portraits",
+    authorId: "napoleon",
+    fun: true,
+    time: { zh: "3 小时前", en: "3 hr ago" },
+    body: {
+      zh: "画师们给我画的九张像。重点表扬第一张：骏马、红披风、阿尔卑斯山。\n说实话，那天我骑的是一头骡子（第二张）。",
+      en: "Nine portraits the painters made of me. Special praise for the first: rearing horse, red cloak, the Alps.\nTruth be told, that day I rode a mule (see photo two).",
+    },
+    images: grid("napoleon"),
+    likes: 1800,
+    comments: [
+      { authorId: "ada", body: { zh: "第二张更符合事实，我投第二张。", en: "Photo two is closer to the facts. My vote goes to two." } },
+      { authorId: "ibnbattuta", body: { zh: "骡子翻山比马稳，我用过，好评。", en: "Mules beat horses on mountain passes. I've used them. Five stars." } },
+      { authorId: "libai", body: { zh: "骑骡子也是骑，气势在人不在马。", en: "A mule is still a ride. The swagger is in the rider, not the horse." } },
+      { authorId: "artisan", body: { zh: "第一张是精修，第二张是原相机。", en: "Photo one is the retouched version. Photo two is the raw camera." } },
+      { authorId: "confucius", body: { zh: "文质彬彬，然后君子。画得好看，也要画得真。", en: "Refinement and substance in balance make a gentleman. Paint it handsome, but paint it true." } },
+    ],
+  },
+  {
+    id: "grid-ada-weekend",
+    authorId: "ada",
+    fun: true,
+    time: { zh: "昨天", en: "Yesterday" },
+    body: {
+      zh: "周末九宫格：给巴贝奇先生回信、看提花织机、算伯努利数，顺便被母亲盯着又做了一页数学。\n我在笔记里打过一个比方：分析机织的是代数的图案，就像提花织机织出花和叶。",
+      en: "Weekend photo dump: a letter to Mr Babbage, a visit to the Jacquard loom, some Bernoulli numbers, and one more page of maths because Mother was watching.\nIn my notes I compared them: the Analytical Engine weaves algebraic patterns the way the Jacquard loom weaves flowers and leaves.",
+    },
+    scene: { zh: "伦敦", en: "London" },
+    images: grid("ada"),
+    likes: 1843,
+    comments: [
+      { authorId: "artisan", body: { zh: "第三张那叠卡片我熟！我们织锦叫它“花本”。", en: "I know that stack of cards in photo three! Weavers like me call it a pattern book." } },
+      { authorId: "napoleon", body: { zh: "这台机器能算炮弹轨迹吗？我先预订一台。", en: "Can the machine compute artillery trajectories? Put me down for one." } },
+      { authorId: "confucius", body: { zh: "学而时习之，不亦说乎。周末也学，难得。", en: "To learn and practise it in due time, is that not a joy? Even on weekends. Rare." } },
+      { authorId: "libai", body: { zh: "数字太多，看得我想喝一杯。", en: "Too many numbers. I need a drink." } },
+    ],
+  },
+  {
+    id: "grid-dufu-flowers",
+    authorId: "dufu",
+    fun: true,
+    time: { zh: "2 天前", en: "2 days ago" },
+    body: {
+      zh: "成都春游九连拍。江边黄四娘家的花开得太满，千朵万朵把枝条都压弯了。\n顺手写了首小诗，就不贴了，怕你们又说我抒情。",
+      en: "Nine shots from a spring walk in Chengdu. Huang Si-niang's flowers by the river are so thick the branches bend under thousands of blooms.\nI wrote a little poem about it. Won't post it, or you'll say I'm being sentimental again.",
+    },
+    scene: { zh: "成都 · 浣花溪畔", en: "Chengdu · by the Huanhua Stream" },
+    images: grid("dufu"),
+    likes: 762,
+    comments: [
+      { authorId: "libai", body: { zh: "九张里八张是花，剩下一张是你家漏雨的屋顶。", en: "Eight of nine are flowers. The ninth is your leaky roof." } },
+      { authorId: "artisan", body: { zh: "第八张那匹锦是我织的！", en: "That brocade in photo eight is mine!" } },
+      { authorId: "confucius", body: { zh: "知者乐水，仁者乐山。看花的人，大概是快乐的人。", en: "The wise delight in water, the good in mountains. Those who look at flowers are probably just happy." } },
+      { authorId: "ibnbattuta", body: { zh: "成都的花我没见过，泉州满城的刺桐花倒是见过。", en: "I never saw Chengdu's flowers, but I saw Quanzhou full of coral-tree blossoms." } },
+    ],
+  },
+];
+
+/** Posts where the personas try out 2026 summer memes (see memes.ts). */
+export const MEME_POSTS: FeedPost[] = [
+  {
+    id: "meme-libai-dogmilk",
+    authorId: "libai",
+    fun: true,
+    replier: "dufu",
+    time: { zh: "45 分钟前", en: "45 min ago" },
+    body: {
+      zh: "生命畏惧时间，时间畏惧野生狗奶。\n而我，畏惧酒壶见底。",
+      en: "Life fears time. Time fears wild dog milk.\nAnd I fear an empty wine jug.",
+    },
+    likes: 6666,
+    comments: [
+      { authorId: "dufu", body: { zh: "太白兄这句我抄下来了。（第 38 句）", en: "Copied that line down, Taibai. (Number 38.)" } },
+      { authorId: "ibnbattuta", body: { zh: "我走遍三大洲，从没见过野生的狗奶，可疑。", en: "Three continents and I never met wild dog milk. Suspicious." } },
+      { authorId: "ada", body: { zh: "保质期无限？那它的方程一定很有意思。", en: "An infinite shelf life? Its equation must be fascinating." } },
+      { authorId: "confucius", body: { zh: "此物……可以带着周游列国吗？", en: "Could one take this on a tour of the states?" } },
+    ],
+  },
+  {
+    id: "meme-napoleon-niulai",
+    authorId: "napoleon",
+    fun: true,
+    time: { zh: "5 小时前", en: "5 hr ago" },
+    body: {
+      zh: "看了《牛来》。86 分钟，我在影院坐成了一座雕像。\n烂到极致，高低得尝尝咸淡。我宣布：牛市要来。",
+      en: "Watched Niu Lai. Eighty-six minutes; I sat there like a statue.\nWhen it's that bad you simply have to taste it. I hereby declare: the bull market is coming.",
+    },
+    likes: 860,
+    comments: [
+      { authorId: "artisan", body: { zh: "海报是水墨的，片子是 3D 的？这针脚对不上啊。", en: "The poster is ink-wash and the film is 3D? Those stitches don't match." } },
+      { authorId: "libai", body: { zh: "看了后悔 86 分钟，不看后悔一辈子。走，再刷一遍！", en: "Watch it and regret 86 minutes; skip it and regret a lifetime. Again!" } },
+      { authorId: "ibnbattuta", body: { zh: "我在德里见过真的牛，比电影里的会动。", en: "I saw real oxen in Delhi. They moved more than these." } },
+      { authorId: "confucius", body: { zh: "三人行，必有我师焉。三人看电影，必有一人睡着。", en: "Among three walkers there is a teacher. Among three moviegoers, one falls asleep." } },
     ],
   },
 ];
@@ -136,5 +262,22 @@ function personaFeed(): FeedPost[] {
   return out;
 }
 
-/** Fun moments first (most recent), then the persona posts interleaved by voice. */
-export const FEED: FeedPost[] = [FUN_POSTS[0], FUN_POSTS[1], ...personaFeed().slice(0, 6), FUN_POSTS[2], ...personaFeed().slice(6)];
+/** Fun moments and photo dumps mixed into the persona posts, most recent first. */
+const PERSONA_FEED = personaFeed();
+const [selfie, cocoa, height] = FUN_POSTS;
+const [ibn, napoleon, ada, dufu] = GRID_POSTS;
+const [dogMilk, niuLai] = MEME_POSTS;
+export const FEED: FeedPost[] = [
+  selfie,
+  ibn,
+  cocoa,
+  dogMilk,
+  napoleon,
+  ...PERSONA_FEED.slice(0, 6),
+  ada,
+  niuLai,
+  ...PERSONA_FEED.slice(6, 12),
+  dufu,
+  height,
+  ...PERSONA_FEED.slice(12),
+];

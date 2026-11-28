@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { Lang, Persona } from "@/lib/types";
 import { pick } from "@/lib/i18n";
+import { useApp } from "@/lib/store";
 import {
   ADA_BUGS,
   ADA_FINALE,
@@ -91,6 +92,7 @@ function PunchGrid({
  * No typing, no sliders — pick a card, change the thread, fix the wrong holes.
  */
 export function AdaWorkshop({ persona, lang }: { persona: Persona; lang: Lang }) {
+  const { openConversation, send } = useApp();
   const targetCard = useMemo(() => cardFromRows(ADA_PATTERNS.diamond), []);
   const candidates = useMemo(
     () => (["cross", "checker", "diamond"] as const).map((id) => cardFromRows(ADA_PATTERNS[id])),
@@ -157,13 +159,18 @@ export function AdaWorkshop({ persona, lang }: { persona: Persona; lang: Lang })
           <p className="text-[17px] leading-relaxed text-[#191919]">
             {ADA_FINALE.quote[lang]}
           </p>
-          <p className="mt-2 text-[12px] text-[#888888]">{ADA_FINALE.source[lang]}</p>
+          <a className="mt-2 block text-[12px] text-[#576B95] underline" href="https://en.wikisource.org/wiki/Scientific_Memoirs/3/Sketch_of_the_Analytical_Engine_invented_by_Charles_Babbage,_Esq./Notes_by_the_Translator" target="_blank" rel="noreferrer">{ADA_FINALE.source[lang]}</a>
           <div className={`${factCardClass} mt-4 p-4`}>
             <p className={eyebrowClass}>{STUDIO_COPY.historyNote[lang]}</p>
             <p className="mt-2 text-[13px] leading-relaxed text-[#3d3d3d]">
               {ADA_FINALE.takeaway[lang]}
             </p>
           </div>
+          <p className="mt-4 text-[14px] leading-relaxed">{lang === "zh" ? "改变卡片与改变丝线，会以怎样不同的方式改变布面？这个类比有什么局限？" : "How does changing the card differ from changing the thread, and where does this analogy stop working?"}</p>
+          <button type="button" className={`${primaryButton} mt-3`} onClick={() => {
+            openConversation(persona.id);
+            void send(persona.id, lang === "zh" ? "我完成了卡片选择、换丝线与纠错三关。请帮我比较指令与材料的作用，并指出织机与计算机类比的一个局限。" : "I completed the card selection, thread change and debugging puzzles. Help me compare instructions with materials, and explain one limit of the loom/computer analogy.");
+          }}>{STUDIO_COPY.discussChoices[lang]}</button>
           <button type="button" onClick={restart} className={`${ghostButton} mt-4`}>
             {STUDIO_COPY.restart[lang]}
           </button>
@@ -201,6 +208,8 @@ export function AdaWorkshop({ persona, lang }: { persona: Persona; lang: Lang })
                         key={index}
                         type="button"
                         onClick={() => setPlayerCard(card)}
+                        aria-label={lang === "zh" ? `选择卡片 ${index + 1}` : `Choose card ${index + 1}`}
+                        aria-pressed={playerCard === card}
                         className={`rounded-md border p-2 transition-colors ${
                           playerCard === card
                             ? "border-[#07C160] bg-[#07C160]/5"
