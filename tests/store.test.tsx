@@ -57,6 +57,8 @@ let root: Root | null = null;
 let container: HTMLDivElement | null = null;
 
 function Probe() {
+  // A test probe: capturing the hook value is the whole purpose of this component.
+  // eslint-disable-next-line react-hooks/immutability
   state.api = useApp();
   return null;
 }
