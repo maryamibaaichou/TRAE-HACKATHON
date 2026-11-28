@@ -6,6 +6,18 @@ export const pick = (value: L, lang: Lang) => value[lang];
 type Dict = Record<string, L>;
 
 export const UI: Dict = {
+  learningHeading: { zh: "让历史成为你能追问的对话", en: "History you can question" },
+  learningPurpose: { zh: "向六位故人提一个今天的问题，对照史料看他们为何意见不同，再一起做一件作品。", en: "Ask six historical voices a modern question, compare their answers with referenced history, then make something together." },
+  learningDiscover: { zh: "看动态与依据", en: "Explore the evidence" },
+  learningConnect: { zh: "比较不同观点", en: "Compare perspectives" },
+  learningCreate: { zh: "做出自己的作品", en: "Make an artefact" },
+  startQuestion: { zh: "从一个问题开始", en: "Start with a question" },
+  discoveryCount: { zh: "10 个故事，点开探索", en: "10 stories to explore" },
+  discoveryIndexHint: { zh: "选一个问题，比较不同文明的线索，再动手试试。", en: "Choose a question, compare evidence across cultures, then try a small activity." },
+  discoveries: { zh: "跨越文明的小发现", en: "Discoveries across cultures" },
+  discoveryQuestion: { zh: "想一想", en: "Consider" },
+  discoveryTask: { zh: "动手试试", en: "Try it" },
+  sourceReference: { zh: "查看参考资料", en: "Open reference" },
   appName: { zh: "时空知己", en: "TimeBridge" },
   appLatin: { zh: "TIMEBRIDGE", en: "时空知己" },
   tagline: {
@@ -17,8 +29,8 @@ export const UI: Dict = {
   navCreate: { zh: "共创", en: "Create" },
   track: { zh: "屏幕里的故人", en: "The People on the Screen" },
   disclaimerShort: {
-    zh: "历史对话为虚构再创作 · 史实卡片经核对",
-    en: "Fictional historical dialogue · fact cards checked",
+    zh: "历史对话为虚构再创作 · 史实卡片标注依据",
+    en: "Fictional historical dialogue · curated references",
   },
   disclaimerLong: {
     zh: "本产品中的历史人物对话均为虚构再创作，用于教育与想象，不代表史实原话。每张史实卡片标注依据类型；我们不伪造史料出处。",
@@ -67,12 +79,12 @@ export const UI: Dict = {
   scripted: { zh: "剧本演示模式", en: "Scripted demo" },
   live: { zh: "实时推理", en: "Live inference" },
   scriptedNote: {
-    zh: "实时模型当前不可用，此回复来自预设情景脚本；史实卡片取自整理的人物资料。",
-    en: "Live inference is unavailable for this reply. It uses a scripted scenario and curated historical context.",
+    zh: "此回复使用预设脚本或备用文本；史实卡片标注整理的参考依据。",
+    en: "This reply uses a prepared script or fallback text. Historical cards show curated references.",
   },
   liveNote: {
-    zh: "回复由共享 AI 引擎实时生成，围绕人物设定与下方史实卡片。",
-    en: "Replies are generated live by the shared AI engine, grounded in the persona and the fact cards below.",
+    zh: "AI 实时创作虚构对话；下方卡片提供整理的历史参考依据。",
+    en: "Live AI creates fictional dialogue; the cards below provide curated historical references.",
   },
   memoryRecall: { zh: "它记得", en: "They remember" },
   you: { zh: "你", en: "You" },
@@ -83,8 +95,8 @@ export const UI: Dict = {
 
   createTitle: { zh: "共创", en: "Create" },
   createSub: {
-    zh: "六位故人，两种工坊：文字，和一条会思考的织机。",
-    en: "Six figures, two studios: words, and a loom that thinks.",
+    zh: "六个互动工坊：伦理、策略、诗歌、旅行、指令与织造。每个选择，都留下一个可以解释的作品。",
+    en: "Six interactive workshops: ethics, strategy, poetry, travel, code and weaving. Make choices, create an artefact, and explain what changed.",
   },
   chooseGuide: { zh: "选择一位共作者", en: "Choose a co-author" },
   textTrack: { zh: "文字工坊", en: "Writing studio" },
@@ -128,8 +140,8 @@ export const UI: Dict = {
     en: "The warp sets the road, the pattern book the words. A broken thread is no disaster — unweave to it and begin again.",
   },
   cardsExplainer: {
-    zh: "打孔位置 = 抬起这根经线。把“花本”读成一串 0 与 1，就是 1804 年雅卡尔织机的思路。",
-    en: "A punched hole means “lift this warp”. Read the pattern book as 0s and 1s and you have the idea behind the 1804 Jacquard loom.",
+    zh: "打孔位置 = 抬起这根经线。把“花本”读成一串 0 与 1，可以帮助理解十九世纪初雅卡尔装置的控制思路；它并非存储程序计算机。",
+    en: "A punched hole means “lift this warp”. Read the pattern book as 0s and 1s and you can explore early nineteenth-century Jacquard control; this is not a stored-program computer.",
   },
   loomExplainer: {
     zh: "综片与花本预先记录提经顺序，纹样因此可以重复，而不必每次重画。",

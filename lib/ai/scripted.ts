@@ -1,5 +1,6 @@
 import type {
   ChatResult,
+  ChatTurnInput,
   Lang,
   Mood,
   Persona,
@@ -9,6 +10,9 @@ import type {
 import { PERSONA_MAP } from "@/lib/personas";
 import { RUBRIC } from "./prompt";
 import type { L } from "@/lib/types";
+import { findMisunderstanding, normalizeLine, SCENARIOS, toChatResult } from "@/lib/content";
+import { toContextCard } from "@/lib/content/content.types";
+import { fact } from "@/lib/content/sources";
 
 /**
  * Scripted demo fallback.
@@ -510,6 +514,29 @@ const SCRIPTED: Record<PersonaId, { beats: Beat[]; fallback: Beat }> = {
 
 const GROUP_BEATS: GroupBeat[] = [
   {
+    keys: ["loom", "weaving", "punched", "stored program", "stored-program", "织机", "提花", "打孔", "穿孔", "存储程序"],
+    lines: [
+      { personaId: "ada", text: {
+        zh: "像，但不是同一种机器。穿孔卡把操作从外面送进去；存储程序计算机把指令放进内存。别把一叠卡片都叫作电脑。",
+        en: "Related ideas, different machines. Punched cards feed operations from outside; a stored-program computer keeps instructions in memory. A deck of cards is not, by itself, a computer.",
+      } },
+      { personaId: "artisan", text: {
+        zh: "你管它叫指令，我管它叫该提哪根线。相像的地方是重复；不同的地方，得看机器怎么记。别说我的织机就是你的祖母。",
+        en: "You call it an instruction; I call it which thread to lift. Repetition is the resemblance. How it remembers is the difference. Do not turn my loom into your grandmother.",
+      } },
+      { personaId: "ada", text: {
+        zh: "这句反对我收下。比较能帮助理解，却不能证明直接传承。你能在工坊里指出，哪一行决定下一次提经吗？",
+        en: "Objection accepted. A comparison can teach a mechanism without proving direct transmission. In our workshop, which row decides the next lift?",
+      } },
+    ],
+    fact: { personaId: "ada", factId: "ada-cards-1836" },
+    followUps: [
+      { zh: "带我试试织造工坊。", en: "Let me try the weaving workshop." },
+      { zh: "卡片怎样控制提经？", en: "How does a card control a warp lift?" },
+      { zh: "比较和传承有什么区别？", en: "How does comparison differ from transmission?" },
+    ],
+  },
+  {
     keys: ["ai", "人工智能", "机器", "computer", "algorithm", "算法", "程序", "模型"],
     lines: [
       {
@@ -534,7 +561,7 @@ const GROUP_BEATS: GroupBeat[] = [
         },
       },
     ],
-    fact: { personaId: "ada", factId: "ada-1" },
+    fact: { personaId: "ada", factId: "ada-notoriginate" },
     followUps: [
       { zh: "机器会取代老师吗？", en: "Will machines replace teachers?" },
       { zh: "谁该为算法的错误负责？", en: "Who answers for a bad algorithm?" },
@@ -717,7 +744,7 @@ function scoreBeat(keys: string[] | undefined, text: string): number {
       const exact = escapeRe(key);
       const stem = key.endsWith("e") ? `|${escapeRe(key.slice(0, -1))}ing` : "";
       const re = new RegExp(
-        `\\b(?:${exact}(?:s|es|ed|ing|er|ers|ly|ion|ions|al)?${stem})\\b`,
+        `\\b(?:${exact}${key.length <= 3 ? "" : "(?:s|es|ed|ing|er|ers|ly|ion|ions|al)?"}${key.length <= 3 ? "" : stem})\\b`,
         "gi",
       );
       const hits = lower.match(re);
@@ -754,11 +781,46 @@ function factCardFrom(personaId: PersonaId, factId: string | undefined, lang: La
   };
 }
 
+export function scriptedScenario(
+  target: "group" | PersonaId,
+  userText: string,
+  lang: Lang,
+  history: ChatTurnInput[] = [],
+): ChatResult | undefined {
+  // Exact scripted choices continue a scenario only when the preceding turns agree.
+  // History stays request-local; reset-safe conversation state remains in the store.
+  const turns = history.filter((turn) => turn.role === "user");
+  if (!turns.length || turns.at(-1)?.text !== userText) turns.push({ role: "user", text: userText });
+  for (const scenario of SCENARIOS.filter((s) => s.personaId === target)) {
+    for (let i = 0; i < scenario.steps.length; i += 2) {
+      const sequence = scenario.steps.filter((step, index) => index <= i && step.role === "user");
+      const recent = turns.slice(-sequence.length);
+      if (recent.length !== sequence.length || !sequence.every((step, j) =>
+        [step.text.zh, step.text.en].some((line) => normalizeLine(line) === normalizeLine(recent[j].text)))) continue;
+      const step = scenario.steps[i + 1];
+      const next = scenario.steps[i + 2];
+      return {
+        speakerId: target, reply: step.text[lang], translation: step.gloss?.[lang],
+        mood: step.mood ?? "amused", source: "scripted",
+        contextCard: step.factId ? toContextCard(fact(step.factId), lang) : undefined,
+        followUps: (next ? [next.text, ...scenario.followUps.slice(0, 2)] : scenario.followUps).map((line) => line[lang]),
+      };
+    }
+  }
+  return undefined;
+}
+
 export function scriptedChat(
   target: "group" | PersonaId,
   userText: string,
   lang: Lang,
+  history: ChatTurnInput[] = [],
 ): ChatResult {
+  const scenario = scriptedScenario(target, userText, lang, history);
+  if (scenario) return scenario;
+  const identityQuestion = target === "artisan" && /虚构|真实|\b(?:fictional|genuine|authentic|real (?:historical|person))\b/i.test(userText);
+  const misunderstanding = identityQuestion ? undefined : findMisunderstanding(target, userText, lang);
+  if (misunderstanding) return toChatResult(misunderstanding, lang);
   if (target === "group") {
     const beat = matchBeat(GROUP_BEATS, userText) ?? GROUP_FALLBACK;
     const reply = beat.lines

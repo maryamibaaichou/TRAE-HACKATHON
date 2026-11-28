@@ -20,8 +20,8 @@ export function PersonaPlate({ persona, lang, onOpen }: { persona: Persona; lang
           </span>
         ) : null}
       </span>
-      <span className="w-full truncate text-[13px] font-medium">{pick(persona.name, lang)}</span>
-      <span className="-mt-1 w-full truncate text-[11px] text-[var(--wx-faint)]">{pick(persona.traits[0] ?? persona.era, lang)}</span>
+      <span className="min-h-8 w-full whitespace-normal break-words text-[13px] font-medium leading-4">{pick(persona.name, lang)}</span>
+      <span className="-mt-1 w-full whitespace-normal text-[11px] leading-4 text-[var(--wx-faint)]">{pick(persona.traits[0] ?? persona.era, lang)}</span>
     </button>
   );
 }

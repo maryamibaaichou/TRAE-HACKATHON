@@ -50,7 +50,10 @@ export function ConversationRail() {
   };
 
   const groupLast = messagesFor("group").at(-1);
-  const preview = (m?: { role: string; text: string }) => (m ? `${m.role === "user" ? t("you", lang) + colon : ""}${excerpt(m.text)}` : "");
+  const preview = (m?: { id: string; role: string; text: string; personaId?: string }) => {
+    if (!m) return "";
+    return `${m.role === "user" ? t("you", lang) + colon : ""}${excerpt(m.text)}`;
+  };
 
   return (
     <nav aria-label={t("conversations", lang)} className="tb-strip flex overflow-x-auto bg-white min-[900px]:flex-col min-[900px]:overflow-visible">

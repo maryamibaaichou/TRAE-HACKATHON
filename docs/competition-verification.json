@@ -1,0 +1,82 @@
+{
+  "applicationSourceCommit": "d5b6343",
+  "productionOutput": ".next-publish",
+  "buildId": "81jUDLoAtFTiqxP6qz5eQ",
+  "productionUrl": "http://127.0.0.1:3016",
+  "checks": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "vitest": 131,
+    "node": 17,
+    "total": 148,
+    "webpackProductionBuild": "passed",
+    "diffCheck": "passed"
+  },
+  "buildCommand": "TIMEBRIDGE_DIST_DIR=.next-publish npm run build -- --webpack",
+  "defaultTurbopack": "Blocked by environment worker-port permission; not reported as passing",
+  "includedTips": {
+    "dev1": "e63ef14",
+    "social": "ce7c641",
+    "maryam": "a173788",
+    "p0": "9ce702c",
+    "groupCorrection": "4581124"
+  },
+  "allIncludedTipsAreAncestors": true,
+  "browser": {
+    "finalIndependentAudit": "4335d92: final A-Jin handoff, explicit colour preference and darker labels passed; all three delivered designs reached chat, live reply rendered, composer usable, zero errors/warnings.",
+    "workshops": [
+      "All four choice workshops complete; neutral outcomes, reflection and actual-choice handoff verified",
+      "Du Fu poem can be edited and compared; drafts/edits survive guide switches",
+      "Separate writing commission shows its own brief, constraints and rubric before an empty draft; live critique verified",
+      "Ada card selection, thread choice and three wrong-hole corrections all complete against the actual matrix",
+      "A-Jin three customers: wrong choices get feedback, correct designs deliver, delivered controls disable, three matching swatches appear; guide switching retains progress",
+      "Optional existing free loom retains SVG/PNG export and lift-plan inspection"
+    ],
+    "liveAndPrepared": [
+      "Exact offered persona starters and sequential scenario turns are prepared/scripted, including the legacy Napoleon canteen question",
+      "Novel exact Ada prompt Can a machine think? returns live inference when provider is available",
+      "Live group renders separate speakers; group dialogue depth remains limited",
+      "Latest social comment prompt returned a live Du Fu reply with visible provenance and cleared pending state"
+    ],
+    "responsive": "Full HD1920x1080 inspected; 390px mobile screens fit without page overflow; new Ada cells usable; optional legacy loom cells remain small.",
+    "providerFailureUI": {
+      "source": "same production output, separate local instance with dummy key and deliberately stalled local provider",
+      "result": "Scripted demo reply rendered; composer enabled; entering a new draft enabled Send; zero browser errors",
+      "latency": "No new end-to-end latency claim; eight-second provider / ten-second client bounds have regression coverage"
+    },
+    "otherFaultUI": {
+      "scope": "Local-only deliberate faults through actual production client",
+      "malformedComment200": "recovered with labelled prepared fallback",
+      "stalledCommentJSONBodyAbortMs": 9996,
+      "reloadPendingComment": "restored text without stuck pending",
+      "resetLateChatAbortMs": 296,
+      "nextScriptedDM": "rendered and composer recovered",
+      "scriptedGroup": "Ada/A-Jin/Ada attribution and curated source retained"
+    },
+    "assets": "Final page and all ten referenced Next assets returned200; stable3011 and recording3016 remained200.",
+    "consoleErrors": [],
+    "finalDiscoverConnect": "Final promoted3016 walkthrough: discovery guidance/cards rendered, Ada returned live reply rememberingLina, composer usable, zero errors."
+  },
+  "sourceIntegrity": {
+    "realEnvironmentFilesTracked": [],
+    "privateCredentialPaths": [],
+    "configuredSecretsAndTokenPatterns": "no findings in tracked source, additional history and23client JavaScript files",
+    "exampleTemplateOnly": true
+  },
+  "historicalReviewScope": "Selected high-risk claims and references reviewed earlier; no claim that all71 supplied entries are independently authenticated. Debated traditions and unverified locators are explicit. No further historical research in the final consumer integration.",
+  "limitations": [
+    "Novel live historical prose can be inaccurate; curated cards support their own text, not every generated sentence.",
+    "Group replies can remain parallel monologues.",
+    "Ethics, strategy and travel workshops are short choice activities.",
+    "Some metadata and optional legacy loom cells remain small; no broad accessibility certification.",
+    "No measured learning gains or formal grading validity.",
+    "Localhost is not a public deployment; unauthenticated repository access is restricted or unverified."
+  ],
+  "stableFallback": {
+    "commit": "f209845",
+    "url": "http://127.0.0.1:3011",
+    "existingRemoteBranch": "backup/ui-fallback unchanged"
+  },
+  "operatorActions": "No organiser submission, public deployment, presentation preparation or product-freeze declaration.",
+  "lateSocialIntegration": "ce7c641 author clarification and exact prepared comment replies integrated with bilingual text and scripted provenance; unused pitch DM helper superseded by the shared reviewed engine."
+}

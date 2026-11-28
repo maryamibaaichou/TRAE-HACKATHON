@@ -27,7 +27,7 @@ export function PunchCards({
     <div className={`${cardClass} min-w-0 p-5`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className={eyebrowClass}>{t("punchCards", lang)}</p>
-        <div className="inline-flex rounded-full border border-gold/40 bg-paper p-0.5">
+        <div className="inline-flex rounded-full border border-[#E5E5E5] bg-white p-0.5">
           {(
             [
               { id: "cards", label: t("punchCards", lang) },
@@ -41,8 +41,8 @@ export function PunchCards({
               aria-pressed={view === item.id}
               className={`rounded-full px-3 py-1 text-[11px] transition-colors duration-200 ${
                 view === item.id
-                  ? "bg-jade text-[#f7f2e6]"
-                  : "text-ink-soft hover:text-jade"
+                  ? "bg-[#07C160] text-[#f7f2e6]"
+                  : "text-[#3d3d3d] hover:text-[#07C160]"
               }`}
             >
               {item.label}
@@ -59,7 +59,7 @@ export function PunchCards({
                 <span
                   key={col}
                   className={`w-[11px] text-center text-[8px] tabular-nums transition-colors ${
-                    hoverCol === col ? "text-ink" : "text-muted-foreground/70"
+                    hoverCol === col ? "text-[#191919]" : "text-[#888888]/70"
                   }`}
                 >
                   {col + 1}
@@ -68,23 +68,23 @@ export function PunchCards({
             </div>
             {pattern.cards.map((card, row) => (
               <div key={row} className="flex items-center gap-[3px] py-[1.5px]">
-                <span className="w-7 shrink-0 text-right text-[8px] tabular-nums text-muted-foreground/70">
+                <span className="w-7 shrink-0 text-right text-[8px] tabular-nums text-[#888888]/70">
                   {row + 1}
                 </span>
                 {Array.from(card, (hole, col) => (
                   <button
                     key={col}
                     type="button"
-                    aria-label={`row ${row + 1} col ${col + 1}`}
+                    aria-label={lang === "zh" ? `第${row + 1}行，第${col + 1}列，${hole === "1" ? "提经" : "不提经"}` : `row ${row + 1} col ${col + 1}, ${hole === "1" ? "warp lifted" : "warp not lifted"}`}
                     onMouseEnter={() => onHoverCol(col)}
                     onFocus={() => onHoverCol(col)}
                     onMouseLeave={() => onHoverCol(null)}
                     onBlur={() => onHoverCol(null)}
-                    className={`size-[11px] rounded-full border transition-colors duration-150 ${
+                    className={`size-[11px] rounded-full border transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#191919] ${
                       hole === "1"
-                        ? "border-ink/70 bg-ink"
-                        : "border-gold/25 bg-ivory"
-                    } ${hoverCol === col ? "ring-1 ring-gold ring-offset-[1px]" : ""}`}
+                        ? "border-[#07C160] bg-[#07C160]"
+                        : "border-[#E5E5E5] bg-white"
+                    } ${hoverCol === col ? "ring-1 ring-[#07C160] ring-offset-[1px]" : ""}`}
                   />
                 ))}
               </div>
@@ -98,12 +98,12 @@ export function PunchCards({
               );
               return (
                 <div key={row} className="flex items-center gap-2">
-                  <span className="w-7 shrink-0 text-right text-[9px] tabular-nums text-muted-foreground/70">
+                  <span className="w-7 shrink-0 text-right text-[9px] tabular-nums text-[#888888]/70">
                     {row + 1}
                   </span>
                   <div className="flex flex-wrap gap-[3px]">
                     {lifted.length === 0 ? (
-                      <span className="text-[9px] text-muted-foreground/60">—</span>
+                      <span className="text-[9px] text-[#888888]/60">—</span>
                     ) : (
                       lifted.map((col) => (
                         <button
@@ -115,8 +115,8 @@ export function PunchCards({
                           onBlur={() => onHoverCol(null)}
                           className={`w-[17px] rounded-[1px] border py-[1px] text-center text-[8px] tabular-nums transition-colors duration-150 ${
                             hoverCol === col - 1
-                              ? "border-gold bg-gold/20 text-ink"
-                              : "border-ink/20 text-ink-soft"
+                              ? "border-[#07C160] bg-[#07C160]/10 text-[#191919]"
+                              : "border-ink/20 text-[#3d3d3d]"
                           }`}
                         >
                           {col}

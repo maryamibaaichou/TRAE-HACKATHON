@@ -1,0 +1,214 @@
+{
+  "date": "2026-11-28",
+  "worktree": "release",
+  "branch": "codex/final-integration",
+  "verifiedProductUrl": "http://127.0.0.1:3020",
+  "incident": {
+    "prompt": "Can a machine think?",
+    "target": "ada",
+    "reported": "HTTP 200 but frontend stuck for over 40 seconds",
+    "reproduction": "The current checkout returned and rendered a valid live response normally. The original intermittent stall was not reproduced; stalled headers and HTTP 200 bodies were reproduced with the isolated local regression proxy."
+  },
+  "contract": {
+    "request": "ChatRequest: target, lang, history, optional memory",
+    "response": "Flat ChatResult: speakerId, reply, mood, followUps, source; optional translation, contextCard, engine",
+    "liveSample": {
+      "speakerId": "ada",
+      "reply": "My dear friend, that is the grandest loop of all—and I must run both sides through before settling. The Analytical Engine has no pretensions whatever to originate any thing; it can do only what we know how to order it to perform. Yet if thinking is the manipulation of signs according to rule—like weaving flowers from punched cards, or composing a fugue from algebraic relations—then perhaps the machine *does* think, after its fashion. What, then, do *you* mean by 'think'?",
+      "mood": "curious",
+      "contextCard": {
+        "title": "“No pretensions whatever to originate any thing”",
+        "body": "Note G (1843): “The Analytical Engine has no pretensions whatever to originate any thing. It can do whatever we know how to order it to perform.”",
+        "year": "1843",
+        "sourceNote": "Text / object evidence (not independent confirmation) · Notes by the Translator (1843), Note G · Ada Lovelace · Notes by the Translator · Note G (1843)"
+      },
+      "followUps": [
+        "Do you believe thought requires feeling?",
+        "Have you ever taught a machine a rule?",
+        "What would you ask a thinking machine?"
+      ],
+      "source": "live",
+      "engine": "openai:qwen-plus"
+    },
+    "scriptedSample": {
+      "speakerId": "ada",
+      "reply": "A machine does not think unless you first write thinking as steps. The Analytical Engine can transform symbols by rule — astonishing enough, but it will not decide what to do. Which step would you hand to it?",
+      "translation": "In her 1843 Notes, Lovelace stressed that the Engine executes rules a person supplies; it has no autonomous intention.",
+      "mood": "inspired",
+      "contextCard": {
+        "title": "Notes three times the length of the paper",
+        "body": "Menabrea's paper appeared in October 1842; Ada's translation and Notes in September 1843. Her Notes run to about three times the length of the original.",
+        "year": "1842—1843",
+        "sourceNote": "Modern research / reference work · Fuegi & Francis on the 1843 Notes · J. Fuegi & J. Francis · Lovelace & Babbage and the Creation of the 1843 “Notes” · 论文"
+      },
+      "followUps": [
+        "Can machines be creative?",
+        "What separates a program from a person?",
+        "What should I learn?"
+      ],
+      "source": "scripted"
+    }
+  },
+  "findings": [
+    "Client awaited fetch and response.json without a deadline. HTTP 200 headers do not guarantee a completed JSON body.",
+    "Client trusted a TypeScript cast instead of validating the runtime response; invalid text/cards/chips could fail rendering.",
+    "Provider previously allowed 28 seconds, above the desired latency budget.",
+    "Epoch guards protected resets but did not enforce one active request per target or cancel pending work.",
+    "Memory extraction happened after the network request and could reappear after clearing during a pending turn."
+  ],
+  "repair": [
+    "Eight-second deadline around the whole provider request and JSON body; timeout returns reviewed scripted content.",
+    "Ten-second browser deadline around fetch, body parsing and response validation, with abort plus Promise.race for adapters that ignore abort.",
+    "Validate speaker, reply, provenance, follow-ups, gloss and context-card fields before insertion.",
+    "Exact per-target request ownership, synchronous duplicate-send guard, reset/unmount cancellation, and owner-only finally cleanup.",
+    "Extract memory immediately on user submission, update its ref synchronously, and keep cleared memory cleared.",
+    "Optional TIMEBRIDGE_DIST_DIR config isolates the verified production output from concurrent builds; generated assets are ignored by git and ESLint."
+  ],
+  "browser": {
+    "build": "Next.js 16.4.6 standard Turbopack production build",
+    "control": "Codex in-app browser via cua_repl",
+    "liveProvider": "openai:qwen-plus",
+    "checks": [
+      {
+        "flow": "Ada DM, original English prompt",
+        "source": "live",
+        "uiMs": 5107,
+        "apiMs": 5030
+      },
+      {
+        "flow": "DM follow-up chip",
+        "source": "live",
+        "apiMs": 5752,
+        "rendered": true
+      },
+      {
+        "flow": "Name extraction immediately on submission",
+        "source": "live",
+        "apiMs": 3822,
+        "remembered": "Mira"
+      },
+      {
+        "flow": "Memory after reload, recall in another persona DM",
+        "source": "live",
+        "apiMs": 3244,
+        "remembered": "Mira"
+      },
+      {
+        "flow": "Group, separate speaker bubbles",
+        "source": "live",
+        "uiMs": 5758,
+        "apiMs": 5643
+      },
+      {
+        "flow": "Reviewed scripted group content via isolated proxy",
+        "source": "scripted",
+        "apiMs": 2,
+        "rendered": true
+      },
+      {
+        "flow": "Group follow-up chip returning to live inference",
+        "source": "live",
+        "apiMs": 5696,
+        "composerEnabled": true
+      },
+      {
+        "flow": "HTTP 503",
+        "fallbackRendered": true,
+        "composerEnabled": true
+      },
+      {
+        "flow": "Malformed HTTP 200 JSON contract",
+        "fallbackRendered": true,
+        "composerEnabled": true
+      },
+      {
+        "flow": "HTTP 200 headers with stalled body",
+        "uiMs": 10118,
+        "requestAbortedMs": 9999,
+        "fallbackRendered": true,
+        "composerEnabled": true
+      },
+      {
+        "flow": "Stalled request before headers",
+        "uiMs": 10120,
+        "requestAbortedMs": 9995,
+        "fallbackRendered": true,
+        "composerEnabled": true
+      },
+      {
+        "flow": "Reset pending request, immediately start a newer request",
+        "oldRequestAbortedMs": 287,
+        "newReplySource": "live",
+        "oldReplyInserted": false,
+        "newLoadingPreserved": true
+      },
+      {
+        "flow": "Concurrent Ada timeout and Du Fu live request",
+        "dufuApiMs": 5314,
+        "independentLoading": true
+      },
+      {
+        "flow": "Clear memory while Ada request pending",
+        "remainedClearedAfterTimeout": true,
+        "nextRequestMemoryCount": 0
+      },
+      {
+        "flow": "Real API with a deliberately stalled local provider, DM",
+        "source": "scripted",
+        "uiMs": 8117,
+        "composerEnabled": true
+      },
+      {
+        "flow": "Real API with a deliberately stalled local provider, group",
+        "source": "scripted",
+        "uiMs": 8129,
+        "composerEnabled": true
+      },
+      {
+        "flow": "Live Chinese response after timeout recovery",
+        "source": "live",
+        "apiMs": 4814,
+        "rendered": true
+      },
+      {
+        "flow": "Final isolated production build, original Ada prompt, direct browser without proxy",
+        "source": "live",
+        "uiMs": 4741,
+        "composerEnabled": true,
+        "browserErrors": []
+      }
+    ],
+    "consoleErrors": []
+  },
+  "directHttp": {
+    "live": {
+      "status": 200,
+      "elapsedMs": 3997
+    },
+    "stalledProviderFallback": {
+      "status": 200,
+      "elapsedMs": 8027
+    }
+  },
+  "checks": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "standardProductionBuild": "passed",
+    "vitest": 120,
+    "nodeTests": 10,
+    "total": 130,
+    "newChatLifecycleTests": 19
+  },
+  "harness": "scripts/chat-fault-proxy.ts (local only; not loaded by the product)",
+  "notes": [
+    "Latency numbers are individual observations, not a guarantee. Browser timers can be delayed when a tab or operating system is suspended.",
+    "A cached sandbox port failure initially blocked Turbopack; isolating that generated cache allowed the standard build to pass. The temporary Webpack build was not used for the final browser verification.",
+    "TRAE checkout files and processes were not modified or stopped."
+  ],
+  "releaseBuild": {
+    "distDir": ".next-chat-release",
+    "buildCommand": "TIMEBRIDGE_DIST_DIR=.next-chat-release npm run build",
+    "startCommand": "TIMEBRIDGE_DIST_DIR=.next-chat-release npm run start -- --port 3020 --hostname 127.0.0.1",
+    "reason": "Concurrent integration rebuilds overwrote the shared .next output during the final smoke test. A separate production output directory keeps the verified assets stable."
+  }
+}

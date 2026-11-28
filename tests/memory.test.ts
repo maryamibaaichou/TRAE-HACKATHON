@@ -37,6 +37,11 @@ describe("memory extraction (English)", () => {
     expect(extractMemory("I'm Lin.")?.value).toBe("Lin");
   });
 
+  it("stops at a sentence boundary while preserving compound names", () => {
+    expect(extractMemory("My name is Lina. I study history in Chengdu.")?.value).toBe("Lina");
+    expect(extractMemory("Call me Anne-Marie O'Neill. I enjoy weaving.")?.value).toBe("Anne-Marie O'Neill");
+  });
+
   it("does not treat a feeling as a name", () => {
     expect(extractMemory("I'm tired of homework")).toBeNull();
     expect(extractMemory("I'm a student")).toBeNull();

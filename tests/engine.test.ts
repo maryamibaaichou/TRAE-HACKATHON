@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 /* eslint-disable @typescript-eslint/no-unused-vars -- mock signatures need named params */
 import { runChat, runStudio } from "@/lib/ai/engine";
 import { PERSONA_MAP } from "@/lib/personas";
+import { SCENARIOS } from "@/lib/content/scenarios";
+import type { ChatTurnInput } from "@/lib/types";
 
 /** Exercises the live provider path without a real key or network. */
 
@@ -37,6 +39,46 @@ afterEach(() => {
 });
 
 describe("live inference path (mocked provider)", () => {
+  it("uses offered starters and reviewed scenario turns without requesting live inference", async () => {
+    vi.stubEnv("OPENAI_API_KEY", "test-key");
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    for (const scenario of SCENARIOS) {
+      for (const lang of ["zh", "en"] as const) {
+        const history: ChatTurnInput[] = [];
+        for (let i = 0; i < scenario.steps.length; i += 2) {
+          history.push({ role: "user", text: scenario.steps[i].text[lang] });
+          const result = await runChat({ target: scenario.personaId, lang, history });
+          expect(result.source).toBe("scripted");
+          expect(result.reply).toBe(scenario.steps[i + 1].text[lang]);
+          history.push({ role: "persona", text: result.reply });
+        }
+      }
+    }
+    for (const persona of Object.values(PERSONA_MAP)) {
+      for (const starter of persona.starters) {
+        for (const lang of ["zh", "en"] as const) {
+          const result = await runChat({ target: persona.id, lang, history: [{ role: "user", text: starter[lang] }] });
+          expect(result.source).toBe("scripted");
+          expect(result.reply.length).toBeGreaterThan(12);
+        }
+      }
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("resolves enriched fact ids from curated content while ignoring model card text", async () => {
+    const fetchMock = vi.fn(async () => completion({
+      reply: "A poem can leave a record of asking, without proving the gift arrived.",
+      factRef: "dufu-seedlings", contextCard: { title: "Invented", body: "Model text" },
+    }));
+    const result = await live(fetchMock, null);
+    const fact = PERSONA_MAP.dufu.facts.find((item) => item.id === "dufu-seedlings")!;
+    expect(result.source).toBe("live");
+    expect(result.contextCard?.body).toBe(fact.body.en);
+    expect(result.contextCard?.sourceNote).toContain("Text / object evidence");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
   it("sends exactly one structured request per turn and reports live", async () => {
     const fetchMock = vi.fn(async (_url: string, _init: RequestInit) =>
       completion({ reply: "A live reply from the poet.", mood: "warm", followUps: ["a", "b", "c"] }),
@@ -174,11 +216,24 @@ describe("live inference path (mocked provider)", () => {
     const result = await runChat({
       target: "napoleon",
       lang: "en",
-      history: [{ role: "user", text: "Were you really short?" }],
+      history: [{ role: "user", text: "Was your height measured differently across borders?" }],
     });
     expect(result.source).toBe("live");
     expect(result.reply).toBe("I was no shorter than a grenadier of my Guard. How tall are you?");
     expect(result.contextCard?.title).toBe(PERSONA_MAP.napoleon.facts[1].title.en);
+  });
+
+  it("removes registry ids from group prose while retaining its curated card", async () => {
+    vi.stubEnv("OPENAI_API_KEY", "test-key");
+    vi.stubGlobal("fetch", vi.fn(async () => completion({
+      reply: "Confucius — Let us hear both students (confucius:conf-tuition, confucius:conf-same-question).\nNapoleon Bonaparte — Citizen, compare the measures (napoleon:nap-metre, napoleon:nap-spy).",
+      factRef: "confucius:conf-tuition",
+    })));
+    const result = await runChat({ target: "group", lang: "en", history: [{ role: "user", text: "Discuss learning" }] });
+    expect(result.source).toBe("live");
+    expect(result.reply).not.toMatch(/conf-tuition|conf-same-question|nap-metre|nap-spy|\(\s*,/);
+    expect(result.reply.split("\n")).toHaveLength(2);
+    expect(result.contextCard?.title).toBe(PERSONA_MAP.confucius.facts.find((fact) => fact.id === "conf-tuition")!.title.en);
   });
 
   it("accepts a plain-prose reply when the model skips the JSON contract", async () => {

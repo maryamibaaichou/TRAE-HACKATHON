@@ -1,20 +1,25 @@
 "use client";
 
 import { useState } from "react";
-import type { PersonaId, StudioFeedback } from "@/lib/types";
+import type { PersonaId } from "@/lib/types";
 import { PERSONAS } from "@/lib/personas";
 import { pick, t } from "@/lib/i18n";
 import { useApp } from "@/lib/store";
-import { TextStudio } from "./TextStudio";
+import { ChoiceWorkshop } from "./ChoiceWorkshop";
+import { AdaWorkshop } from "./AdaWorkshop";
+import { AjinWorkshop } from "./AjinWorkshop";
 import { WeavingStudio } from "./WeavingStudio";
-import { STUDIO_COPY, eyebrowClass } from "./ui";
+import { STUDIO_COPY, eyebrowClass, nameClass } from "./ui";
+
+const MODE_LABELS: Record<PersonaId, keyof typeof STUDIO_COPY> = {
+  confucius: "modeEthics", napoleon: "modeStrategy", dufu: "modePoetry",
+  ibnbattuta: "modeTravel", ada: "modeCode", artisan: "modeWeaving",
+};
 
 /**
  * The single Create screen, rendered inside Dev 2's AppShell <main>.
- * Two tracks, one shell:
- *   text    — Confucius, Napoleon, Du Fu, Ibn Battuta
- *   weaving — Ada Lovelace, A-Jin (fictional Han-era weaver)
- * Drafts and critiques are kept per persona so switching never loses work.
+ * WeChat Moments styling: round avatar row, link-blue names, green active ring.
+ * Four choice workshops, Ada's card puzzles and A-Jin's exportable loom.
  */
 export function CreateScreen({
   initialPersona,
@@ -23,45 +28,25 @@ export function CreateScreen({
 } = {}) {
   const { lang } = useApp();
   const [activeId, setActiveId] = useState<PersonaId>(initialPersona ?? "confucius");
-  const [drafts, setDrafts] = useState<Partial<Record<PersonaId, string>>>({});
-  const [critiques, setCritiques] = useState<
-    Partial<Record<PersonaId, StudioFeedback>>
-  >({});
-
   const persona = PERSONAS.find((item) => item.id === activeId) ?? PERSONAS[0];
 
   return (
     <section className="min-w-0 px-4 py-6 min-[900px]:px-0 min-[900px]:py-0">
       <header>
-        <p className="text-[11px] uppercase tracking-[0.42em] text-gold">
-          TIMEBRIDGE
-        </p>
-        <h1 className="mt-2 font-display text-[40px] leading-none text-ink min-[600px]:text-[46px]">
+        <h1 className="text-[20px] font-semibold text-[#191919]">
           {t("createTitle", lang)}
         </h1>
-        <p className="mt-3 max-w-2xl font-display text-[16px] leading-relaxed text-ink-soft">
+        <p className="mt-1.5 max-w-2xl text-[14px] leading-relaxed text-[#666666]">
           {t("createSub", lang)}
         </p>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-ivory/70 px-3 py-1 text-[12px] text-ink-soft">
-            <span className="size-1.5 rounded-full bg-gold" aria-hidden />
-            {t("textTrack", lang)}
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-silk/30 bg-ivory/70 px-3 py-1 text-[12px] text-ink-soft">
-            <span className="size-1.5 rounded-full bg-silk" aria-hidden />
-            {t("weavingTrack", lang)}
-          </span>
-        </div>
       </header>
 
-      <div className="gold-rule my-6" />
-
-      <div>
+      <div className="mt-5 border-t border-[#E5E5E5] pt-5">
         <p className={eyebrowClass}>{t("chooseGuide", lang)}</p>
         <div
           role="radiogroup"
           aria-label={t("chooseGuide", lang)}
-          className="mt-3 grid grid-cols-3 gap-3 min-[900px]:grid-cols-6"
+          className="mt-3 grid grid-cols-3 gap-y-4 min-[900px]:grid-cols-6"
         >
           {PERSONAS.map((item) => {
             const selected = item.id === persona.id;
@@ -72,51 +57,28 @@ export function CreateScreen({
                 role="radio"
                 aria-checked={selected}
                 onClick={() => setActiveId(item.id)}
-                className="group flex min-w-0 flex-col text-left"
+                className="group flex min-w-0 flex-col items-center text-center"
               >
                 <span
-                  className={`relative block aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-ivory-deep transition-all duration-200 ${
+                  className={`relative block size-14 overflow-hidden rounded-full bg-[#F7F7F7] transition-all duration-200 ${
                     selected
-                      ? "shadow-[0_12px_26px_-18px_rgba(30,27,22,0.9)] ring-2 ring-gold"
-                      : "ring-1 ring-gold/25 group-hover:ring-gold/60"
+                      ? "ring-2 ring-[#07C160] ring-offset-2"
+                      : "ring-1 ring-[#E5E5E5] ring-offset-2 group-hover:ring-[#07C160]/60"
                   }`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.portrait}
                     alt={pick(item.name, lang)}
-                    className="size-full object-cover [filter:sepia(0.16)_saturate(0.92)] transition-transform duration-[260ms] ease-out group-hover:scale-[1.025]"
+                    className="size-full object-cover"
                   />
-                  <span
-                    className="pointer-events-none absolute inset-[6px] border border-gold/45"
-                    aria-hidden
-                  />
-                  <span
-                    className="seal-stamp absolute right-2 top-2 size-6 rounded-[2px] text-[12px]"
-                    aria-hidden
-                  >
-                    {item.seal}
-                  </span>
-                  {item.id === "artisan" ? (
-                    <span className="absolute bottom-2 left-2 rounded-[2px] bg-ink/75 px-1.5 py-0.5 text-[9px] tracking-[0.14em] text-[#f7f2e6]">
-                      {t("fictionalTag", lang)}
-                    </span>
-                  ) : null}
                 </span>
-                <span className="mt-2 truncate text-[9px] uppercase tracking-[0.2em] text-gold">
-                  {item.latin}
-                </span>
-                <span className="mt-0.5 truncate font-display text-[15px] leading-tight text-ink">
+                <span className={`mt-2 text-[12px] font-medium ${nameClass}`}>
                   {pick(item.name, lang)}
                 </span>
-                <span
-                  className={`mt-1 text-[10px] ${
-                    item.track === "text" ? "text-gold" : "text-silk"
-                  }`}
-                >
-                  {item.track === "text"
-                    ? STUDIO_COPY.trackText[lang]
-                    : STUDIO_COPY.trackWeaving[lang]}
+                <span className="mt-0.5 text-[11px] text-[#777777]">
+                  {STUDIO_COPY[MODE_LABELS[item.id]][lang]}
+                  {item.id === "artisan" ? ` · ${t("fictionalTag", lang)}` : ""}
                 </span>
               </button>
             );
@@ -124,24 +86,24 @@ export function CreateScreen({
         </div>
       </div>
 
+
       <div className="mt-8">
-        {persona.track === "text" ? (
-          <TextStudio
-            key={persona.id}
-            persona={persona}
-            lang={lang}
-            draft={drafts[persona.id] ?? ""}
-            onDraftChange={(value) =>
-              setDrafts((previous) => ({ ...previous, [persona.id]: value }))
-            }
-            critique={critiques[persona.id]}
-            onCritique={(value) =>
-              setCritiques((previous) => ({ ...previous, [persona.id]: value }))
-            }
-          />
-        ) : (
-          <WeavingStudio persona={persona} lang={lang} />
-        )}
+        {PERSONAS.filter((item) => item.track === "text").map((item) => (
+          <div key={item.id} hidden={persona.id !== item.id}>
+            <ChoiceWorkshop persona={item} lang={lang} />
+          </div>
+        ))}
+        <div hidden={persona.id !== "ada"}>
+          <AdaWorkshop persona={PERSONAS.find((item) => item.id === "ada")!} lang={lang} />
+        </div>
+        <div hidden={persona.id !== "artisan"}>
+          <AjinWorkshop persona={PERSONAS.find((item) => item.id === "artisan")!} lang={lang} />
+          <details className="mt-5">
+            <summary className="cursor-pointer text-[14px] text-[#576B95]">{STUDIO_COPY.freeWeaving[lang]}</summary>
+            <div className="mt-4"><WeavingStudio persona={PERSONAS.find((item) => item.id === "artisan")!} lang={lang} showCommission={false} /></div>
+          </details>
+        </div>
+
       </div>
     </section>
   );

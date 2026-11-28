@@ -3,6 +3,10 @@
  * Keys are read only on the server and never logged or returned.
  */
 
+import { withDeadline } from "./deadline";
+
+export const INFERENCE_TIMEOUT_MS = 8_000;
+
 interface ProviderConfig {
   label: string;
   model: string;
@@ -109,27 +113,29 @@ export async function completeJSON(
       headers["anthropic-version"] = "2023-06-01";
     }
 
-    const res = await fetch(url, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(28_000),
-    });
+    return await withDeadline(async (signal) => {
+      const res = await fetch(url, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(body),
+        signal,
+      });
 
-    if (!res.ok) {
-      // Deliberately do not include the response body: it may echo request data.
-      console.warn(`[timebridge] inference ${cfg.label} failed: HTTP ${res.status}`);
-      return null;
-    }
+      if (!res.ok) {
+        // Deliberately do not include the response body: it may echo request data.
+        console.warn(`[timebridge] inference ${cfg.label} failed: HTTP ${res.status}`);
+        return null;
+      }
 
-    const data = await res.json();
-    const text =
-      cfg.style === "openai"
-        ? data?.choices?.[0]?.message?.content
-        : data?.content?.[0]?.text;
+      const data = await res.json();
+      const text =
+        cfg.style === "openai"
+          ? data?.choices?.[0]?.message?.content
+          : data?.content?.[0]?.text;
 
-    if (typeof text !== "string" || !text.trim()) return null;
-    return { text, engine: `${cfg.label}:${cfg.model}` };
+      if (typeof text !== "string" || !text.trim()) return null;
+      return { text, engine: `${cfg.label}:${cfg.model}` };
+    }, INFERENCE_TIMEOUT_MS);
   } catch (err) {
     console.warn(
       `[timebridge] inference error: ${err instanceof Error ? err.name : "unknown"}`,
