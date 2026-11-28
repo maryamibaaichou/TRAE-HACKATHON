@@ -6,6 +6,16 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  webpack(config) {
+    // The existing Tailwind loader also implements the webpack loader API.
+    // Compile utilities before Next's CSS pipeline when --webpack is selected.
+    config.module.rules.push({
+      test: /globals\.css$/,
+      enforce: "pre",
+      use: [{ loader: "@tailwindcss/turbopack", options: { base: process.cwd() } }],
+    });
+    return config;
+  },
   turbopack: {
     rules: {
       "*.css": {
