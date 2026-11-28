@@ -21,7 +21,7 @@ import {
   buildStudioUser,
 } from "./prompt";
 import { completeJSON, detectProvider, parseJSONLoose } from "./provider";
-import { scriptedChat, scriptedStudio } from "./scripted";
+import { scriptedChat, scriptedScenario, scriptedStudio } from "./scripted";
 
 const MOODS: Mood[] = [
   "warm",
@@ -272,6 +272,11 @@ export async function runChat(req: ChatRequest): Promise<ChatResult> {
   if (!lastUser) {
     throw new ValidationError("A user message is required");
   }
+
+  // Suggested scenario turns use their reviewed text and truthful scripted label.
+  // New questions still take the live path; matching remains exact and history-aware.
+  const scenario = scriptedScenario(target, lastUser.text, lang, history);
+  if (scenario) return scenario;
 
   const memory = Array.isArray(req.memory)
     ? req.memory.filter((m): m is string => typeof m === "string").slice(0, 8)

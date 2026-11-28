@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 /* eslint-disable @typescript-eslint/no-unused-vars -- mock signatures need named params */
 import { runChat, runStudio } from "@/lib/ai/engine";
 import { PERSONA_MAP } from "@/lib/personas";
+import { SCENARIOS } from "@/lib/content/scenarios";
+import type { ChatTurnInput } from "@/lib/types";
 
 /** Exercises the live provider path without a real key or network. */
 
@@ -37,6 +39,25 @@ afterEach(() => {
 });
 
 describe("live inference path (mocked provider)", () => {
+  it("uses reviewed scenario turns in both languages without requesting live inference", async () => {
+    vi.stubEnv("OPENAI_API_KEY", "test-key");
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    for (const scenario of SCENARIOS) {
+      for (const lang of ["zh", "en"] as const) {
+        const history: ChatTurnInput[] = [];
+        for (let i = 0; i < scenario.steps.length; i += 2) {
+          history.push({ role: "user", text: scenario.steps[i].text[lang] });
+          const result = await runChat({ target: scenario.personaId, lang, history });
+          expect(result.source).toBe("scripted");
+          expect(result.reply).toBe(scenario.steps[i + 1].text[lang]);
+          history.push({ role: "persona", text: result.reply });
+        }
+      }
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("resolves enriched fact ids from curated content while ignoring model card text", async () => {
     const fetchMock = vi.fn(async () => completion({
       reply: "A poem can leave a record of asking, without proving the gift arrived.",

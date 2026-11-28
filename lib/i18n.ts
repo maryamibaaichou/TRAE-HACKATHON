@@ -79,12 +79,12 @@ export const UI: Dict = {
   scripted: { zh: "剧本演示模式", en: "Scripted demo" },
   live: { zh: "实时推理", en: "Live inference" },
   scriptedNote: {
-    zh: "实时模型当前不可用，此回复来自预设情景脚本；史实卡片取自整理的人物资料。",
-    en: "Live inference is unavailable for this reply. It uses a scripted scenario and curated historical context.",
+    zh: "此回复使用预设脚本或备用文本；史实卡片标注整理的参考依据。",
+    en: "This reply uses a prepared script or fallback text. Historical cards show curated references.",
   },
   liveNote: {
-    zh: "回复由共享 AI 引擎实时生成，围绕人物设定与下方史实卡片。",
-    en: "Replies are generated live by the shared AI engine, grounded in the persona and the fact cards below.",
+    zh: "AI 实时创作虚构对话；下方卡片提供整理的历史参考依据。",
+    en: "Live AI creates fictional dialogue; the cards below provide curated historical references.",
   },
   memoryRecall: { zh: "它记得", en: "They remember" },
   you: { zh: "你", en: "You" },

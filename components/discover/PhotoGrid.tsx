@@ -50,7 +50,7 @@ export function PhotoGrid({ images, lang }: { images: string[]; lang: Lang }) {
             onClick={(e) => e.stopPropagation()}
           />
           <span className="absolute left-1/2 top-4 -translate-x-1/2 text-[14px] tabular-nums text-white/80">
-            {open + 1} / {n}
+            {lang === "zh" ? "虚构插画" : "Fictional illustration"} · {open + 1} / {n}
           </span>
           <button
             type="button"

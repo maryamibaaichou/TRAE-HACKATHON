@@ -781,12 +781,12 @@ function factCardFrom(personaId: PersonaId, factId: string | undefined, lang: La
   };
 }
 
-export function scriptedChat(
+export function scriptedScenario(
   target: "group" | PersonaId,
   userText: string,
   lang: Lang,
   history: ChatTurnInput[] = [],
-): ChatResult {
+): ChatResult | undefined {
   // Exact scripted choices continue a scenario only when the preceding turns agree.
   // History stays request-local; reset-safe conversation state remains in the store.
   const turns = history.filter((turn) => turn.role === "user");
@@ -807,6 +807,17 @@ export function scriptedChat(
       };
     }
   }
+  return undefined;
+}
+
+export function scriptedChat(
+  target: "group" | PersonaId,
+  userText: string,
+  lang: Lang,
+  history: ChatTurnInput[] = [],
+): ChatResult {
+  const scenario = scriptedScenario(target, userText, lang, history);
+  if (scenario) return scenario;
   const identityQuestion = target === "artisan" && /虚构|真实|\b(?:fictional|genuine|authentic|real (?:historical|person))\b/i.test(userText);
   const misunderstanding = identityQuestion ? undefined : findMisunderstanding(target, userText, lang);
   if (misunderstanding) return toChatResult(misunderstanding, lang);
